@@ -1,4 +1,4 @@
-# Ogmios Arkitektur
+# PAI Arkitektur
 
 [🇬🇧 English](../docs/03-architecture/system-design.md) | [🇸🇪 Svenska](02-ARKITEKTUR.md)
 
@@ -6,7 +6,7 @@
 
 ## Översikt
 
-Ogmios bygger på en **4-lagers arkitektur** där varje lager spelar en specifik roll i att göra din AI-assistent intelligent, kontextmedveten och automatiserad.
+PAI bygger på en **4-lagers arkitektur** där varje lager spelar en specifik roll i att göra din AI-assistent intelligent, kontextmedveten och automatiserad.
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -38,7 +38,7 @@ Ogmios bygger på en **4-lagers arkitektur** där varje lager spelar en specifik
 
 ### Vad är UFC?
 
-UFC är den centrala nervsystemet i Ogmios. Istället för att krama in allt i en enda `claude.md`-fil eller förlita sig på att AI:n kommer ihåg saker, organiserar UFC all kunskap i **logiska, hierarkiska markdown-filer** som laddas **exakt när de behövs**.
+UFC är den centrala nervsystemet i PAI. Istället för att krama in allt i en enda `claude.md`-fil eller förlita sig på att AI:n kommer ihåg saker, organiserar UFC all kunskap i **logiska, hierarkiska markdown-filer** som laddas **exakt när de behövs**.
 
 ### Katalogstruktur
 
@@ -126,7 +126,7 @@ UFC använder **tre nivåer** av kontextdjup:
 
 ### Vad är Hooks?
 
-Hooks är skript (TypeScript/Bash) som körs automatiskt vid specifika händelser i Claude Code. De gör Ogmios **proaktivt** istället för **reaktivt**.
+Hooks är skript (TypeScript/Bash) som körs automatiskt vid specifika händelser i Claude Code. De gör PAI **proaktivt** istället för **reaktivt**.
 
 ### Hook-typer
 
@@ -460,9 +460,9 @@ Markdown är bara ett hopp från ren tanke. Allt är text, allt är versionshant
 
 ---
 
-## Jämförelse: Vanilla Claude vs Ogmios
+## Jämförelse: Vanilla Claude vs PAI
 
-| Aspekt | Vanilla Claude | Ogmios PAI |
+| Aspekt | Vanilla Claude | PAI PAI |
 |--------|----------------|------------|
 | **Context** | Lost between sessions | Persists via UFC |
 | **Specialization** | Generalist | Team of experts (Skills) |

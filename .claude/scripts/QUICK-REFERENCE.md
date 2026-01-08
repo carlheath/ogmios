@@ -1,4 +1,4 @@
-# Ogmios Scripts - Quick Reference Card
+# PAI Scripts - Quick Reference Card
 
 One-page reference for all verification scripts.
 

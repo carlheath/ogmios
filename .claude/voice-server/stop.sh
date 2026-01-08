@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Ogmios Voice Server - Stop Script
+# PAI Voice Server - Stop Script
 # ==================================
 #
 # Simple script to stop the voice server running in background.

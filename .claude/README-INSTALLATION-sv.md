@@ -1,8 +1,8 @@
-# Ogmios PAI - Mallfiler
+# PAI PAI - Mallfiler
 
 **Språk:** [🇬🇧 English](README.md) | 🇸🇪 Svenska
 
-Denna katalog innehåller färdiga mallfiler för att sätta upp din Ogmios Personal AI Infrastructure.
+Denna katalog innehåller färdiga mallfiler för att sätta upp din PAI Personal AI Infrastructure.
 
 ---
 
@@ -12,8 +12,8 @@ Denna katalog innehåller färdiga mallfiler för att sätta upp din Ogmios Pers
 
 ```bash
 # Klona repository
-git clone https://github.com/<username>/ogmios-pai.git
-cd ogmios-pai
+git clone https://github.com/<username>/pai-pai.git
+cd pai-pai
 
 # Kopiera mallar till din Claude-katalog
 cp -r templates/* ~/.claude/.claude/
@@ -145,7 +145,7 @@ nano ~/.claude/.claude/PAI.md  # eller använd din favoritredigerare
 - Loggar och temporära filer
 - OS-specifika filer (`.DS_Store`, etc.)
 
-**Användning:** Kopiera till valfri projektkatalog där du använder Ogmios
+**Användning:** Kopiera till valfri projektkatalog där du använder PAI
 
 ---
 
@@ -502,7 +502,7 @@ nano .env  # Lägg till ELEVENLABS_API_KEY
 # Testa
 curl -X POST http://localhost:8765/speak \
   -H "Content-Type: application/json" \
-  -d '{"text": "Hej från Ogmios", "voice_id": "DIN_VOICE_ID"}'
+  -d '{"text": "Hej från PAI", "voice_id": "DIN_VOICE_ID"}'
 ```
 
 Uppdatera `hooks/stop-voice.ts` med dina voice IDs.
@@ -607,12 +607,12 @@ chmod 600 ~/.claude/.mcp.json        # Skydda API-nycklar
 
 ```bash
 # Skapa krypterad backup
-tar czf ogmios-backup-$(date +%Y%m%d).tar.gz ~/.claude/.claude
-gpg -c ogmios-backup-*.tar.gz  # Kryptera med lösenord
-rm ogmios-backup-*.tar.gz      # Ta bort okrypterad
+tar czf pai-backup-$(date +%Y%m%d).tar.gz ~/.claude/.claude
+gpg -c pai-backup-*.tar.gz  # Kryptera med lösenord
+rm pai-backup-*.tar.gz      # Ta bort okrypterad
 
 # Återställ
-gpg -d ogmios-backup-*.tar.gz.gpg | tar xz -C ~
+gpg -d pai-backup-*.tar.gz.gpg | tar xz -C ~
 ```
 
 ---
@@ -637,8 +637,8 @@ gpg -d ogmios-backup-*.tar.gz.gpg | tar xz -C ~
    - Skills aktiveras inte → Verifiera att `SKILLS-INDEX.md` finns
 
 4. **Få community-hjälp:**
-   - GitHub Discussions: https://github.com/<username>/ogmios-pai/discussions
-   - GitHub Issues: https://github.com/<username>/ogmios-pai/issues
+   - GitHub Discussions: https://github.com/<username>/pai-pai/discussions
+   - GitHub Issues: https://github.com/<username>/pai-pai/issues
 
 ---
 
@@ -654,6 +654,6 @@ gpg -d ogmios-backup-*.tar.gz.gpg | tar xz -C ~
 
 ---
 
-**Lycka till med Ogmios! 🚀**
+**Lycka till med PAI! 🚀**
 
 *Bygger din Personal AI Infrastructure, en mall i taget.*

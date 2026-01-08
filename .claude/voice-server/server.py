@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OGMIOS VOICE SERVER
+PAI VOICE SERVER
 ===================
 
 Production-ready Flask server for ElevenLabs text-to-speech integration.
@@ -17,7 +17,7 @@ Features:
 Architecture:
     Hook (stop-voice.ts) → POST /notify → ElevenLabs API → Audio Player
 
-Author: Ogmios Development Team
+Author: PAI Development
 License: MIT
 """
 
@@ -458,7 +458,7 @@ def check_configuration():
 def main():
     """Main entry point for the voice server."""
     logger.info("=" * 70)
-    logger.info("OGMIOS VOICE SERVER")
+    logger.info("PAI VOICE SERVER")
     logger.info("=" * 70)
     logger.info(f"Version: 1.0.0")
     logger.info(f"Platform: {platform.system()}")

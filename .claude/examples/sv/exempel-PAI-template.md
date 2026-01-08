@@ -151,7 +151,7 @@ T.ex. "Akademisk stringens" eller "Security First"
 - Editor: <T.EX. "NeoVim">
 - Shell: <T.EX. "zsh med oh-my-zsh">
 - Package Manager: <T.EX. "bun (Node.js/TypeScript)">
-- Cloud: <T.EX. "OneDrive för personligt, GitHub för kod">
+- Cloud: <T.EX. "<CLOUD_STORAGE> för personligt, GitHub för kod">
 
 ---
 

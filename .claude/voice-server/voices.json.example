@@ -1,5 +1,5 @@
 {
-  "description": "Ogmios Voice Configuration - Maps skills and agents to ElevenLabs voice IDs",
+  "description": "PAI Voice Configuration - Maps skills and agents to ElevenLabs voice IDs",
   "instructions": [
     "1. Copy this file to voices.json: cp voices.json.example voices.json",
     "2. Get your voice IDs from https://elevenlabs.io/app/voice-library",
@@ -162,7 +162,7 @@
   "popular_elevenlabs_voices": {
     "comment": "Popular pre-made voices from ElevenLabs (IDs may change - verify on ElevenLabs website)",
     "rachel": {
-      "id": "21m00Tcm4TlvDq8ikWAM",
+      "id": "<VOICE_ID>",
       "description": "Young American female"
     },
     "domi": {
@@ -190,7 +190,7 @@
       "description": "Middle-aged American male"
     },
     "adam": {
-      "id": "pNInz6obpgDQGcFmaJgB",
+      "id": "<VOICE_ID>",
       "description": "Middle-aged American male"
     },
     "sam": {

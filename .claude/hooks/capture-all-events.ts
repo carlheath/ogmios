@@ -10,7 +10,7 @@
  * 3. Make this file executable: chmod +x capture-all-events.ts
  * 4. Configure in settings.json under "hooks" section
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - Configure for your needs
  */
 

@@ -1,6 +1,6 @@
-# Quick Start Guide - Get Ogmios Running in 5 Minutes
+# Quick Start Guide - Get PAI Running in 5 Minutes
 
-This guide gets you from zero to running Ogmios in one terminal session.
+This guide gets you from zero to running PAI in one terminal session.
 
 ---
 
@@ -34,15 +34,15 @@ If anything is missing:
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ogmios.git ~/.claude-ogmios
+git clone https://github.com/YOUR_USERNAME/pai.git ~/.claude-pai
 ```
 
-**What this does**: Downloads Ogmios to `~/.claude-ogmios` (hidden directory in your home folder)
+**What this does**: Downloads PAI to `~/.claude-pai` (hidden directory in your home folder)
 
 ### Step 2: Run Installation Script
 
 ```bash
-cd ~/.claude-ogmios && ./install.sh
+cd ~/.claude-pai && ./install.sh
 ```
 
 **What this does**:
@@ -54,7 +54,7 @@ cd ~/.claude-ogmios && ./install.sh
 
 **Expected output**:
 ```
-🚀 Installing Ogmios Personal AI Infrastructure...
+🚀 Installing PAI Personal AI Infrastructure...
 ✅ Created directory structure
 ✅ Installed 20 skills
 ✅ Configured 12 hooks
@@ -72,7 +72,7 @@ claude
 **What happens**:
 1. Session starts
 2. Core context loads automatically (UFC.md, PAI.md, SKILLS-INDEX.md)
-3. Ogmios greets you with system status
+3. PAI greets you with system status
 4. You're ready to work!
 
 ---
@@ -137,7 +137,7 @@ Try this:
 
 ### UFC Context System
 
-Behind the scenes, Ogmios loaded these files:
+Behind the scenes, PAI loaded these files:
 
 ```
 ~/.claude/.claude/context/
@@ -258,7 +258,7 @@ nano claude.md
 **BEFORE doing ANY work, load:**
 - ~/.claude/.claude/context/projects/my-project.md
 
-This ensures Ogmios knows your project conventions.
+This ensures PAI knows your project conventions.
 ```
 
 ### Enable Voice System (Optional)
@@ -292,10 +292,10 @@ bun run start
 ```bash
 curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
-  -d '{"message":"Ogmios voice system active","voice_enabled":true}'
+  -d '{"message":"PAI voice system active","voice_enabled":true}'
 ```
 
-You should hear Ogmios say "Ogmios voice system active"
+You should hear PAI say "PAI voice system active"
 
 ---
 
@@ -314,7 +314,7 @@ cat ~/.claude/settings.json | grep hooks
 Should show multiple hooks. If missing, re-run installation:
 
 ```bash
-cd ~/.claude-ogmios && ./install.sh
+cd ~/.claude-pai && ./install.sh
 ```
 
 ### Issue: Context not loading
@@ -356,7 +356,7 @@ cd ~/.claude/.claude/voice-server && bun run start
 Run this comprehensive test:
 
 ```
-"Test Ogmios system:
+"Test PAI system:
 1. Build a simple calculator function (engineering)
 2. Research best practices for error handling (research)
 3. Document the calculator API (technical-writing)
@@ -370,7 +370,7 @@ Run this comprehensive test:
 3. Three completion messages with [SKILL:name] tags
 4. Summary showing: engineering → research → technical-writing
 
-**If this works**, Ogmios is fully operational.
+**If this works**, PAI is fully operational.
 
 ---
 
@@ -378,7 +378,7 @@ Run this comprehensive test:
 
 ### Understand the System
 
-- [Architecture Overview](architecture.md) - How Ogmios works
+- [Architecture Overview](architecture.md) - How PAI works
 - [UFC Context System](ufc-system.md) - Persistent memory
 - [Skills System](skills-system.md) - Meet the 20+ specialists
 
@@ -406,9 +406,9 @@ Run this comprehensive test:
 
 ### Community Support
 
-- [GitHub Discussions](https://github.com/YOUR_USERNAME/ogmios/discussions) - Ask questions
-- [GitHub Issues](https://github.com/YOUR_USERNAME/ogmios/issues) - Report bugs
-- [Discord Community](https://discord.gg/ogmios) - Real-time chat (coming soon)
+- [GitHub Discussions](https://github.com/YOUR_USERNAME/pai/discussions) - Ask questions
+- [GitHub Issues](https://github.com/YOUR_USERNAME/pai/issues) - Report bugs
+- [Discord Community](https://discord.gg/pai) - Real-time chat (coming soon)
 
 ---
 
@@ -416,7 +416,7 @@ Run this comprehensive test:
 
 You now have:
 
-✅ Ogmios installed and running
+✅ PAI installed and running
 ✅ 20+ specialists available
 ✅ Persistent context system active
 ✅ Skills auto-activating on tasks

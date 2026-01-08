@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Statistics Counter Script
+# PAI PAI - Statistics Counter Script
 ################################################################################
 #
 # Generates statistics for README and documentation
@@ -45,7 +45,7 @@ for arg in "$@"; do
             MODE="markdown"
             ;;
         --help)
-            echo "Ogmios Statistics Counter Script v${VERSION}"
+            echo "PAI Statistics Counter Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/count-stats.sh              # Display stats"
@@ -235,7 +235,7 @@ generate_stats() {
 ################################################################################
 
 output_display() {
-    print_header "Ogmios PAI - Repository Statistics"
+    print_header "PAI PAI - Repository Statistics"
 
     echo ""
     info "📦 Components"
@@ -308,7 +308,7 @@ EOF
 
 output_markdown() {
     cat <<EOF
-# Ogmios PAI - Repository Statistics
+# PAI PAI - Repository Statistics
 
 Generated: $(date)
 

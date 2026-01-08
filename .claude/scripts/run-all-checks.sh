@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Run All Quality Checks
+# PAI PAI - Run All Quality Checks
 ################################################################################
 #
 # Convenience script to run all validation scripts in sequence
@@ -52,7 +52,7 @@ for arg in "$@"; do
             CI_MODE=true
             ;;
         --help)
-            echo "Ogmios Run All Checks v${VERSION}"
+            echo "PAI Run All Checks v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/run-all-checks.sh           # Run all checks"
@@ -128,7 +128,7 @@ run_check() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios PAI - Quality Control Suite v${VERSION}"
+print_header "PAI PAI - Quality Control Suite v${VERSION}"
 
 if [ "$QUICK_MODE" = true ]; then
     echo -e "${BLUE}Running in QUICK mode${NC}"

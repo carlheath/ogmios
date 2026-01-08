@@ -1,4 +1,4 @@
-# Installationsguide - Ogmios PAI
+# Installationsguide - PAI PAI
 
 [🇬🇧 English](../docs/01-getting-started/installation.md) | [🇸🇪 Svenska](08-INSTALLATION.md)
 
@@ -23,7 +23,7 @@
 
 ### Vad du kommer installera
 
-Ogmios PAI är ett **Personal AI Infrastructure** som lägger till kraftfulla funktioner till Claude Code:
+PAI PAI är ett **Personal AI Infrastructure** som lägger till kraftfulla funktioner till Claude Code:
 
 - **UFC-systemet** - Unified Function Context för intelligent kontexthantering
 - **Skills-systemet** - Specialiserade AI-personligheter för olika uppgifter
@@ -146,14 +146,14 @@ sudo apt-get install git
 
 **Tidsåtgång:** ~5 minuter
 
-### Steg 1: Ladda ner Ogmios
+### Steg 1: Ladda ner PAI
 
 **Alternativ A: Med Git (rekommenderat)**
 ```bash
 # Klona repository till lämplig plats
 cd ~/Downloads  # eller valfri plats
-git clone https://github.com/your-username/ogmios-pai.git
-cd ogmios-pai
+git clone https://github.com/your-username/pai-pai.git
+cd pai-pai
 ```
 
 **Alternativ B: Ladda ner ZIP**
@@ -174,7 +174,7 @@ if [ -f ~/.claude/settings.json ]; then
   echo "✅ Backupade settings.json"
 fi
 
-# Kopiera Ogmios-templates
+# Kopiera PAI-templates
 cp -r templates/context ~/.claude/.claude/
 cp -r templates/skills ~/.claude/.claude/
 cp -r templates/hooks ~/.claude/.claude/
@@ -182,7 +182,7 @@ cp templates/PAI.md ~/.claude/.claude/
 cp templates/SKILLS-INDEX.md ~/.claude/.claude/
 cp templates/settings.json ~/.claude/settings.json
 
-echo "✅ Ogmios-filer kopierade"
+echo "✅ PAI-filer kopierade"
 ```
 
 **Vad kopierades:**
@@ -214,8 +214,8 @@ Your Timezone: Europe/Stockholm  # ← ÄNDRA DETTA
 
 ```markdown
 ## Essential Contacts
-- Partner: name@email.com  # ← LÄGG TILL DINA KONTAKTER
-- Team Lead: name@email.com
+- Partner: user@example.com  # ← LÄGG TILL DINA KONTAKTER
+- Team Lead: user@example.com
 
 ## Core Stack Preferences
 - Primary Language: TypeScript  # ← DINA PREFERENSER
@@ -275,7 +275,7 @@ According to your PAI configuration, your name is [DITT NAMN].
 
 Claude Code använder:
 - `~/.claude/settings.json` - Global konfiguration
-- `~/.claude/.claude/` - Ogmios PAI-system (vår konvention)
+- `~/.claude/.claude/` - PAI PAI-system (vår konvention)
 
 **Skapa strukturen:**
 
@@ -298,7 +298,7 @@ ls -la .claude/
 drwxr-xr-x  .claude/
 ```
 
-### Steg 2: Ladda ner Ogmios (detaljerat)
+### Steg 2: Ladda ner PAI (detaljerat)
 
 **Med Git (rekommenderat):**
 
@@ -307,10 +307,10 @@ drwxr-xr-x  .claude/
 cd ~/Downloads
 
 # Klona repository
-git clone https://github.com/your-username/ogmios-pai.git
+git clone https://github.com/your-username/pai-pai.git
 
 # Gå in i katalogen
-cd ogmios-pai
+cd pai-pai
 
 # Verifiera innehållet
 ls -la
@@ -340,8 +340,8 @@ README.md
 5. Packa upp:
    ```bash
    cd ~/Downloads
-   unzip ogmios-pai-main.zip
-   cd ogmios-pai-main
+   unzip pai-pai-main.zip
+   cd pai-pai-main
    ```
 
 ### Steg 3: Säkerhetskopiera befintlig konfiguration
@@ -374,8 +374,8 @@ fi
 **Förstå vad som kopieras:**
 
 ```bash
-# Från ogmios-pai-mappen:
-cd ~/Downloads/ogmios-pai  # eller din nedladdningsplats
+# Från pai-pai-mappen:
+cd ~/Downloads/pai-pai  # eller din nedladdningsplats
 
 # Kopiera context-systemet
 cp -r templates/context ~/.claude/.claude/
@@ -797,7 +797,7 @@ Använd denna checklista för att verifiera att allt är korrekt installerat:
 ```bash
 # Kör detta script för att verifiera installation:
 
-echo "🔍 Ogmios PAI Installation Verification"
+echo "🔍 PAI PAI Installation Verification"
 echo "========================================"
 echo
 
@@ -1297,7 +1297,7 @@ claude mcp add --scope user gdrive \
 **Steg 1: Installera voice-server**
 ```bash
 # Klona voice-server (om separat repo)
-git clone https://github.com/your-username/ogmios-voice-server.git ~/.claude/voice-server
+git clone https://github.com/your-username/pai-voice-server.git ~/.claude/voice-server
 
 # Eller kopiera från templates/
 cp -r templates/voice-server ~/.claude/
@@ -1390,7 +1390,7 @@ export default async function({ userMessage, context }) {
 
 ## 🔄 Uppgradering
 
-### Uppgradera Ogmios till ny version
+### Uppgradera PAI till ny version
 
 **Steg 1: Säkerhetskopiera din konfiguration**
 ```bash
@@ -1403,7 +1403,7 @@ cp ~/.claude/settings.json ~/.claude/settings.json.backup-$(date +%Y%m%d)
 
 **Steg 2: Ladda ner ny version**
 ```bash
-cd ~/Downloads/ogmios-pai
+cd ~/Downloads/pai-pai
 git pull origin main
 
 # Eller ladda ner ny ZIP och packa upp
@@ -1481,8 +1481,8 @@ claude --version
 
 ### Bidra till projektet
 
-- **[GitHub Repository](https://github.com/your-username/ogmios-pai)**
-- **[Issues & Feature Requests](https://github.com/your-username/ogmios-pai/issues)**
+- **[GitHub Repository](https://github.com/your-username/pai-pai)**
+- **[Issues & Feature Requests](https://github.com/your-username/pai-pai/issues)**
 - **[Contributing Guide](../CONTRIBUTING.md)**
 
 ### Community
@@ -1497,7 +1497,7 @@ claude --version
 **Hittar du buggar eller har frågor?**
 
 1. **Kontrollera felsökningssektionen** ovan
-2. **Sök i [GitHub Issues](https://github.com/your-username/ogmios-pai/issues)**
+2. **Sök i [GitHub Issues](https://github.com/your-username/pai-pai/issues)**
 3. **Skapa ny issue** med detaljerad beskrivning
 4. **Gå med i community** för hjälp
 

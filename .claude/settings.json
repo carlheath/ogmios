@@ -1,7 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/anthropics/claude-code@main/schemas/settings.schema.json",
   "//": "=================================================================",
-  "//": "OGMIOS PAI - Complete Settings Template",
+  "//": "PAI - Complete Settings Template",
   "//": "Copy to: ~/.claude/settings.json",
   "//": "Replace all <PLACEHOLDERS> with your actual values",
   "//": "=================================================================",

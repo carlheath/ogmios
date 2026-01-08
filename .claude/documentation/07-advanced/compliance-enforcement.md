@@ -12,7 +12,7 @@ This document describes **mandatory instructions** that ensure Claude actually f
 
 **Solution:** Powerful compliance patterns that **force** correct behavior
 
-**Inspired by:** Daniel Miessler's Kai system and <YOUR_NAME>'s Ogmios
+**Inspired by:** Daniel Miessler's Kai system and <YOUR_NAME>'s PAI
 
 ---
 
@@ -311,7 +311,7 @@ Expected behavior:
 3. George Foster builds login form
 
 Wrong behavior:
-- Ogmios builds directly without skill activation
+- PAI builds directly without skill activation
 - Uses Write tool without checking skills
 ```
 

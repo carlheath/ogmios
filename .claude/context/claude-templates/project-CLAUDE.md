@@ -85,8 +85,8 @@ NEVER push to wrong remote = Potential data breach.
 **Response Language:** Match user input language
 
 **Voice System:**
-- Swedish voice: `JhAQDwsLijg4qbxGNQGH` (Ogmios Swedish)
-- English voice: `goT3UYdM9bhm0n2lmKQx` (Ogmios English - older storytelling)
+- Swedish voice: `<VOICE_ID>` (<SWEDISH_VOICE>)
+- English voice: `<VOICE_ID>` (<ENGLISH_VOICE> - older storytelling)
 
 **Voice Selection Rule:**
 - User writes Swedish → Response in Swedish, Swedish voice

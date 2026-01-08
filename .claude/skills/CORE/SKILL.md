@@ -42,7 +42,7 @@ description: |
   🎯 COMPLETED: [Task description in 12 words - NOT "Completed X"]
   🗣️ CUSTOM COMPLETED: [Voice-optimized response under 8 words]
 
-  === PAI/Ogmios SYSTEM ARCHITECTURE ===
+  === PAI/PAI SYSTEM ARCHITECTURE ===
   This description provides: core identity + essential contacts + stack preferences + critical security + response format (always in system prompt).
   Full context loaded from SKILL.md for comprehensive tasks, including:
   - Complete contact list and social media accounts

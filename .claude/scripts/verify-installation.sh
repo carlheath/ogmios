@@ -1,10 +1,10 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Installation Verification Script
+# PAI PAI - Installation Verification Script
 ################################################################################
 #
-# Comprehensive verification of Ogmios PAI installation with 20+ checks
+# Comprehensive verification of PAI PAI installation with 20+ checks
 #
 # Usage:
 #   ./scripts/verify-installation.sh           # Full verification
@@ -57,7 +57,7 @@ for arg in "$@"; do
             FIX_MODE=true
             ;;
         --help)
-            echo "Ogmios Installation Verification Script v${VERSION}"
+            echo "PAI Installation Verification Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/verify-installation.sh           # Full verification"
@@ -414,7 +414,7 @@ check_no_personal_data() {
     PERSONAL_PATTERNS=(
         "<your_username>"
         "<YOUR_NAME>"
-        "carl.heath@"
+        "<YOUR_EMAIL>"
         "/Users/<your_username>"
         "<cloud_storage>"
     )
@@ -639,9 +639,9 @@ check_license() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios PAI - Installation Verification v${VERSION}"
+print_header "PAI PAI - Installation Verification v${VERSION}"
 echo ""
-echo "Repository: ogmios-github"
+echo "Repository: pai-github"
 echo "Mode: $MODE"
 echo ""
 

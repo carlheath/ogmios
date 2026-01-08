@@ -6,14 +6,14 @@
 
 ## General
 
-**Q: What is Ogmios?**  
+**Q: What is PAI?**  
 A: A Personal AI Infrastructure (PAI) system built around Claude Code with UFC, Skills, Hooks, and Voice.
 
 **Q: Do I need to know programming?**  
 A: Basic knowledge helps, but many parts work out-of-the-box.
 
 **Q: Does it cost money?**  
-A: Ogmios is free (MIT), but ElevenLabs voice is optional (paid service).
+A: PAI is free (MIT), but ElevenLabs voice is optional (paid service).
 
 ---
 

@@ -9,7 +9,7 @@
  *
  * Usage: Called automatically before Write tool in content creation contexts
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - Configure paths for your needs
  */
 

@@ -139,7 +139,7 @@ voice_id: abc123xyz  # Din valda röst
 
 **Röstsystemet är helt valfritt!**
 
-Ogmios fungerar perfekt utan röster - du får bara text-output.
+PAI fungerar perfekt utan röster - du får bara text-output.
 
 Men röster ger:
 - Rikare användarupplevelse

@@ -1,13 +1,13 @@
 #!/bin/bash
-# Code Examples Validation Script for Ogmios
+# Code Examples Validation Script for PAI
 # Tests that code examples are syntactically correct
 
 set -e
 
-REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudeogmios/ogmios-github"
+REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudepai/pai-github"
 REPORT_FILE="$REPO_ROOT/reports/code-validation-report.md"
 
-echo "🔍 OGMIOS CODE VALIDATION"
+echo "🔍 PAI CODE VALIDATION"
 echo "========================="
 echo ""
 
@@ -19,7 +19,7 @@ cat > "$REPORT_FILE" << EOF
 # Code Validation Report
 
 **Generated:** $(date)
-**Repository:** Ogmios GitHub Release
+**Repository:** PAI GitHub Release
 
 ---
 

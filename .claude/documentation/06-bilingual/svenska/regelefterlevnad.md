@@ -12,7 +12,7 @@ Detta dokument beskriver **tvingande instruktioner** som säkerställer att Clau
 
 **Lösning:** Kraftfulla compliance-mönster som **tvingar** korrekt beteende
 
-**Inspirerat av:** Daniel Miessler's Kai-system och <YOUR_NAME>'s Ogmios
+**Inspirerat av:** Daniel Miessler's Kai-system och <YOUR_NAME>'s PAI
 
 ---
 
@@ -311,7 +311,7 @@ Förväntat beteende:
 3. George Foster bygger login form
 
 Fel beteende:
-- Ogmios bygger direkt utan skill-aktivering
+- PAI bygger direkt utan skill-aktivering
 - Använder Write tool utan att checka skills
 ```
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Security Audit Script
+# PAI PAI - Security Audit Script
 ################################################################################
 #
 # Scans the repository for potential personal data leaks and security issues
@@ -58,7 +58,7 @@ for arg in "$@"; do
             shift
             ;;
         --help)
-            echo "Ogmios Security Audit Script v${VERSION}"
+            echo "PAI Security Audit Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/security-audit.sh                    # Full audit"
@@ -217,13 +217,13 @@ scan_for_real_names() {
     PERSONAL_NAMES=(
         "<YOUR_NAME>"
         "<your_username>"
-        "Heath, <YOUR_NAME>"
+        "<YOUR_NAME>"
     )
 
     # Allowed names (personas in documentation)
     ALLOWED_NAMES=(
         "Claude"
-        "Ogmios"
+        "PAI"
         "Daniel Miessler"
     )
 
@@ -309,7 +309,7 @@ scan_for_private_paths() {
         "/Users/[a-zA-Z0-9_-]+"
         "/home/[a-zA-Z0-9_-]+"
         "C:\\\\Users\\\\[a-zA-Z0-9_-]+"
-        "OneDrive"
+        "<CLOUD_STORAGE>"
         "Dropbox"
         "Google Drive"
     )
@@ -536,11 +536,11 @@ count_scanned_files() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios PAI - Security Audit v${VERSION}"
+print_header "PAI PAI - Security Audit v${VERSION}"
 echo ""
 
 if [ ! -z "$REPORT_FILE" ]; then
-    echo "# Ogmios Security Audit Report" > "$REPORT_FILE"
+    echo "# PAI Security Audit Report" > "$REPORT_FILE"
     echo "Generated: $(date)" >> "$REPORT_FILE"
     echo "" >> "$REPORT_FILE"
     info "Report will be saved to: $REPORT_FILE"

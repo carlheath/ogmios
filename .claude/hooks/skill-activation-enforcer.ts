@@ -27,7 +27,7 @@
  * Hook Priority: 100 (runs BEFORE load-ufc-context.ts = 50)
  *
  * SANITIZED VERSION - All personal data removed
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  */
 
 import { readFileSync, existsSync, readdirSync } from 'fs';

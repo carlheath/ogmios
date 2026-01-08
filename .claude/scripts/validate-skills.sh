@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Skills Validation Script
+# PAI PAI - Skills Validation Script
 ################################################################################
 #
 # Validates skill structure, YAML frontmatter, and content requirements
@@ -53,7 +53,7 @@ for arg in "$@"; do
             STRICT=true
             ;;
         --help)
-            echo "Ogmios Skills Validation Script v${VERSION}"
+            echo "PAI Skills Validation Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/validate-skills.sh              # Validate all"
@@ -411,7 +411,7 @@ validate_single_skill() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios Skills Validation v${VERSION}"
+print_header "PAI Skills Validation v${VERSION}"
 echo ""
 
 if [ "$STRICT" = true ]; then

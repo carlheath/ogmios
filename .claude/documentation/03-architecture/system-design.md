@@ -1,4 +1,4 @@
-# Ogmios Architecture - Complete System Design
+# PAI Architecture - Complete System Design
 
 **Version**: 1.0.0
 **Last Updated**: 2025-11-09
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Ogmios is a **Personal AI Infrastructure (PAI)** that transforms Claude Code from a simple chatbot into a sophisticated AI assistant with persistent context, specialized skills, multi-voice feedback, and event-driven automation.
+PAI is a **Personal AI Infrastructure (PAI)** that transforms Claude Code from a simple chatbot into a sophisticated AI assistant with persistent context, specialized skills, multi-voice feedback, and event-driven automation.
 
 **Key Architectural Principles:**
 1. **System > Model**: Great architecture beats great AI
@@ -17,7 +17,7 @@ Ogmios is a **Personal AI Infrastructure (PAI)** that transforms Claude Code fro
 4. **Context is King**: Right context at right time
 5. **Unix Philosophy**: Small, composable, do one thing well
 
-**This document** explains how all Ogmios components fit together to create a unified, intelligent system.
+**This document** explains how all PAI components fit together to create a unified, intelligent system.
 
 ---
 
@@ -52,7 +52,7 @@ Ogmios is a **Personal AI Infrastructure (PAI)** that transforms Claude Code fro
                    │
                    ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│                    OGMIOS PAI LAYER                              │
+│                    PAI PAI LAYER                              │
 │  ┌────────────────┬────────────────┬────────────────────────┐  │
 │  │ UFC Context    │ Skills System  │ Hooks & Automation     │  │
 │  │ - Projects     │ - British Team │ - SessionStart         │  │
@@ -107,7 +107,7 @@ Ogmios is a **Personal AI Infrastructure (PAI)** that transforms Claude Code fro
 
 ## The Four Foundational Primitives
 
-Ogmios is built on four core primitives that work together to provide sophisticated AI capabilities.
+PAI is built on four core primitives that work together to provide sophisticated AI capabilities.
 
 ### 1. Skills: Domain Expertise Containers
 
@@ -136,7 +136,7 @@ Ogmios is built on four core primitives that work together to provide sophistica
 name: engineering
 description: Code implementation, debugging, optimization.
   USE WHEN user says 'build', 'implement', 'fix bug', 'debug', 'optimize'
-voice_id: JBFqnCBsd6RMkjVDRZzb  # George Foster
+voice_id: <VOICE_ID>  # George Foster
 specialist: George Foster - Senior Engineer
 tier: 1
 ---
@@ -226,7 +226,7 @@ Update 10 config files →
 | Platform-level service | Domain-specific integration |
 | Community maintains it | You maintain it |
 
-**Ogmios Approach:**
+**PAI Approach:**
 - Use community MCPs for platform services (GitHub, Zotero, n8n)
 - Use direct API code within skills for domain-specific needs
 - Provides flexibility and control
@@ -455,11 +455,11 @@ George Foster (engineer) personality activated
 
 ### Specialized AI Assistants
 
-Ogmios includes a **10-member specialist team** with unique voices:
+PAI includes a **10-member specialist team** with unique voices:
 
 | Specialist | Role | Voice Accent | Skills |
 |-----------|------|--------------|--------|
-| Ogmios (Team Lead) | Main assistant | British | Default responses |
+| PAI (Team Lead) | Main assistant | British | Default responses |
 | George Foster | Senior Engineer | British | engineering |
 | Alice Mitchell | Research Analyst | British | research, academic-research |
 | Daniel Davies | Security Officer | British | security |
@@ -480,7 +480,7 @@ Ogmios includes a **10-member specialist team** with unique voices:
 
 ### Event-Driven Architecture
 
-Hooks make Ogmios **proactive** rather than reactive. They run automatically on specific events.
+Hooks make PAI **proactive** rather than reactive. They run automatically on specific events.
 
 ### Hook Types
 
@@ -586,7 +586,7 @@ The voice system provides **multi-voice audio feedback** using ElevenLabs TTS. E
 - Extracts skill name from [SKILL:name] tag
 - Reads SKILL.md to get voice_id
 - Sends to voice server
-- Fallback to Ogmios voice if no skill
+- Fallback to PAI voice if no skill
 
 **3. Skill Configuration**
 - Each SKILL.md includes voice_id in YAML frontmatter
@@ -616,15 +616,15 @@ afplay plays audio
 User hears specialist's voice
 ```
 
-### Language Detection for Ogmios Voice
+### Language Detection for PAI Voice
 
-For default Ogmios responses (no skill), language is detected:
+For default PAI responses (no skill), language is detected:
 
 ```typescript
-function getOgmiosVoice(text: string): string {
+function getPAIVoice(text: string): string {
   return isSwedish(text)
     ? MAX_VOICE_ID      // Max Andersson (Swedish)
-    : OGMIOS_VOICE_ID   // Ogmios (English)
+    : PAI_VOICE_ID   // PAI (English)
 }
 ```
 
@@ -641,14 +641,14 @@ curl http://localhost:8888/health
 # Test voice
 curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
-  -d '{"message": "Hello from Ogmios", "voice_id": "goT3UYdM9bhm0n2lmKQx"}'
+  -d '{"message": "Hello from PAI", "voice_id": "goT3UYdM9bhm0n2lmKQx"}'
 ```
 
 ---
 
 ## Bilingual Operation
 
-Ogmios supports **Swedish and English** as equal first-class languages.
+PAI supports **Swedish and English** as equal first-class languages.
 
 ### Language Detection
 
@@ -701,8 +701,8 @@ Voice: George Foster (British)
 - Max Andersson speaks Swedish (swedish-content)
 - Prof. Lars speaks Swedish (swedish-academic-writing)
 
-**For Ogmios:**
-- English input → Ogmios voice (English British)
+**For PAI:**
+- English input → PAI voice (English British)
 - Swedish input → Max voice (Swedish)
 
 ---
@@ -822,7 +822,7 @@ Layer 4: Symlink safety net
 
 ```
 ~/.claude/                          # Claude Code directory
-└── .claude/                        # Ogmios PAI directory
+└── .claude/                        # PAI PAI directory
     ├── PAI.md                      # Core identity
     ├── SKILLS-INDEX.md             # Skill routing source of truth
     ├── context/                    # UFC context system
@@ -861,8 +861,8 @@ Layer 4: Symlink safety net
 # - Git installed
 
 # 2. Clone repository
-git clone https://github.com/<username>/ogmios-pai.git
-cd ogmios-pai
+git clone https://github.com/<username>/pai-pai.git
+cd pai-pai
 
 # 3. Copy templates to Claude directory
 cp -r templates/* ~/.claude/.claude/
@@ -880,7 +880,7 @@ bun install
 # Add ELEVENLABS_API_KEY to ~/.env
 
 # 7. Verify installation
-cd /path/to/ogmios-pai
+cd /path/to/pai-pai
 ./verify-installation.sh
 ```
 
@@ -888,7 +888,7 @@ cd /path/to/ogmios-pai
 
 **Required:**
 ```bash
-PAI_DIR="$HOME/.claude/.claude"    # Ogmios installation directory
+PAI_DIR="$HOME/.claude/.claude"    # PAI installation directory
 ```
 
 **Optional (for voice system):**
@@ -1070,7 +1070,7 @@ ELEVENLABS_API_KEY="<your-key>"    # ElevenLabs TTS API key
 
 ## Conclusion
 
-Ogmios transforms Claude Code from a simple chatbot into a sophisticated Personal AI Infrastructure through:
+PAI transforms Claude Code from a simple chatbot into a sophisticated Personal AI Infrastructure through:
 
 1. **UFC**: Persistent, organized, progressive context
 2. **Skills**: Specialized Specialized AI Assistants with domain expertise
@@ -1088,7 +1088,7 @@ Ogmios transforms Claude Code from a simple chatbot into a sophisticated Persona
 
 ## References
 
-- **Ogmios Repository**: https://github.com/<username>/ogmios-pai
+- **PAI Repository**: https://github.com/<username>/pai-pai
 - **Daniel Miessler's Kai**: https://github.com/danielmiessler/kai
 - **Claude Code**: https://docs.anthropic.com/claude/docs/claude-code
 - **Anthropic Skills Documentation**: https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview

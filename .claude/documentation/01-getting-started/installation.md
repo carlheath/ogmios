@@ -1,4 +1,4 @@
-# Installation Guide - Ogmios PAI
+# Installation Guide - PAI PAI
 
 [🇬🇧 English](08-INSTALLATION.md) | [🇸🇪 Svenska](../docs/06-bilingual/svenska/installation.md)
 
@@ -23,7 +23,7 @@
 
 ### What You're Installing
 
-Ogmios PAI is a **Personal AI Infrastructure** that adds powerful capabilities to Claude Code:
+PAI PAI is a **Personal AI Infrastructure** that adds powerful capabilities to Claude Code:
 
 - **UFC System** - Unified Function Context for intelligent context management
 - **Skills System** - Specialized AI personas for different tasks
@@ -146,14 +146,14 @@ sudo apt-get install git
 
 **Time required:** ~5 minutes
 
-### Step 1: Download Ogmios
+### Step 1: Download PAI
 
 **Option A: With Git (recommended)**
 ```bash
 # Clone repository to a suitable location
 cd ~/Downloads  # or your preferred location
-git clone https://github.com/your-username/ogmios-pai.git
-cd ogmios-pai
+git clone https://github.com/your-username/pai-pai.git
+cd pai-pai
 ```
 
 **Option B: Download ZIP**
@@ -174,7 +174,7 @@ if [ -f ~/.claude/settings.json ]; then
   echo "✅ Backed up settings.json"
 fi
 
-# Copy Ogmios templates
+# Copy PAI templates
 cp -r templates/context ~/.claude/.claude/
 cp -r templates/skills ~/.claude/.claude/
 cp -r templates/hooks ~/.claude/.claude/
@@ -182,7 +182,7 @@ cp templates/PAI.md ~/.claude/.claude/
 cp templates/SKILLS-INDEX.md ~/.claude/.claude/
 cp templates/settings.json ~/.claude/settings.json
 
-echo "✅ Ogmios files copied"
+echo "✅ PAI files copied"
 ```
 
 **What was copied:**
@@ -214,8 +214,8 @@ Your Timezone: Europe/Stockholm  # ← CHANGE THIS
 
 ```markdown
 ## Essential Contacts
-- Partner: name@email.com  # ← ADD YOUR CONTACTS
-- Team Lead: name@email.com
+- Partner: user@example.com  # ← ADD YOUR CONTACTS
+- Team Lead: user@example.com
 
 ## Core Stack Preferences
 - Primary Language: TypeScript  # ← YOUR PREFERENCES
@@ -275,7 +275,7 @@ According to your PAI configuration, your name is [YOUR NAME].
 
 Claude Code uses:
 - `~/.claude/settings.json` - Global configuration
-- `~/.claude/.claude/` - Ogmios PAI system (our convention)
+- `~/.claude/.claude/` - PAI PAI system (our convention)
 
 **Create the structure:**
 
@@ -298,7 +298,7 @@ ls -la .claude/
 drwxr-xr-x  .claude/
 ```
 
-### Step 2: Download Ogmios (detailed)
+### Step 2: Download PAI (detailed)
 
 **With Git (recommended):**
 
@@ -307,10 +307,10 @@ drwxr-xr-x  .claude/
 cd ~/Downloads
 
 # Clone repository
-git clone https://github.com/your-username/ogmios-pai.git
+git clone https://github.com/your-username/pai-pai.git
 
 # Enter the directory
-cd ogmios-pai
+cd pai-pai
 
 # Verify contents
 ls -la
@@ -340,8 +340,8 @@ README.md
 5. Extract:
    ```bash
    cd ~/Downloads
-   unzip ogmios-pai-main.zip
-   cd ogmios-pai-main
+   unzip pai-pai-main.zip
+   cd pai-pai-main
    ```
 
 ### Step 3: Backup Existing Configuration
@@ -374,8 +374,8 @@ fi
 **Understand what's being copied:**
 
 ```bash
-# From ogmios-pai folder:
-cd ~/Downloads/ogmios-pai  # or your download location
+# From pai-pai folder:
+cd ~/Downloads/pai-pai  # or your download location
 
 # Copy context system
 cp -r templates/context ~/.claude/.claude/
@@ -797,7 +797,7 @@ Use this checklist to verify everything is correctly installed:
 ```bash
 # Run this script to verify installation:
 
-echo "🔍 Ogmios PAI Installation Verification"
+echo "🔍 PAI PAI Installation Verification"
 echo "========================================"
 echo
 
@@ -1297,7 +1297,7 @@ claude mcp add --scope user gdrive \
 **Step 1: Install voice-server**
 ```bash
 # Clone voice-server (if separate repo)
-git clone https://github.com/your-username/ogmios-voice-server.git ~/.claude/voice-server
+git clone https://github.com/your-username/pai-voice-server.git ~/.claude/voice-server
 
 # Or copy from templates/
 cp -r templates/voice-server ~/.claude/
@@ -1390,7 +1390,7 @@ export default async function({ userMessage, context }) {
 
 ## 🔄 Upgrading
 
-### Upgrade Ogmios to New Version
+### Upgrade PAI to New Version
 
 **Step 1: Backup your configuration**
 ```bash
@@ -1403,7 +1403,7 @@ cp ~/.claude/settings.json ~/.claude/settings.json.backup-$(date +%Y%m%d)
 
 **Step 2: Download new version**
 ```bash
-cd ~/Downloads/ogmios-pai
+cd ~/Downloads/pai-pai
 git pull origin main
 
 # Or download new ZIP and extract
@@ -1481,8 +1481,8 @@ claude --version
 
 ### Contribute to the Project
 
-- **[GitHub Repository](https://github.com/your-username/ogmios-pai)**
-- **[Issues & Feature Requests](https://github.com/your-username/ogmios-pai/issues)**
+- **[GitHub Repository](https://github.com/your-username/pai-pai)**
+- **[Issues & Feature Requests](https://github.com/your-username/pai-pai/issues)**
 - **[Contributing Guide](../CONTRIBUTING.md)**
 
 ### Community
@@ -1497,7 +1497,7 @@ claude --version
 **Found bugs or have questions?**
 
 1. **Check the troubleshooting section** above
-2. **Search [GitHub Issues](https://github.com/your-username/ogmios-pai/issues)**
+2. **Search [GitHub Issues](https://github.com/your-username/pai-pai/issues)**
 3. **Create new issue** with detailed description
 4. **Join the community** for help
 

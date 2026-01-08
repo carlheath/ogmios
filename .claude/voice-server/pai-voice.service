@@ -1,29 +1,29 @@
-# Systemd Service File for Ogmios Voice Server
+# Systemd Service File for PAI Voice Server
 # ==============================================
 #
 # Installation (Linux):
 # 1. Edit paths below to match your installation
 # 2. Copy to systemd directory:
-#    sudo cp ogmios-voice.service /etc/systemd/system/
+#    sudo cp pai-voice.service /etc/systemd/system/
 # 3. Reload systemd:
 #    sudo systemctl daemon-reload
 # 4. Enable service (auto-start on boot):
-#    sudo systemctl enable ogmios-voice
+#    sudo systemctl enable pai-voice
 # 5. Start service:
-#    sudo systemctl start ogmios-voice
+#    sudo systemctl start pai-voice
 # 6. Check status:
-#    sudo systemctl status ogmios-voice
+#    sudo systemctl status pai-voice
 #
 # Management:
-# - Start: sudo systemctl start ogmios-voice
-# - Stop: sudo systemctl stop ogmios-voice
-# - Restart: sudo systemctl restart ogmios-voice
-# - Status: sudo systemctl status ogmios-voice
-# - Logs: journalctl -u ogmios-voice -f
+# - Start: sudo systemctl start pai-voice
+# - Stop: sudo systemctl stop pai-voice
+# - Restart: sudo systemctl restart pai-voice
+# - Status: sudo systemctl status pai-voice
+# - Logs: journalctl -u pai-voice -f
 
 [Unit]
-Description=Ogmios Voice Server
-Documentation=https://github.com/yourusername/ogmios
+Description=PAI Voice Server
+Documentation=https://github.com/yourusername/pai
 After=network.target
 Wants=network-online.target
 
@@ -33,7 +33,7 @@ Type=simple
 # IMPORTANT: Change these to match your installation
 User=yourusername
 Group=yourusername
-WorkingDirectory=/path/to/claudeogmios/voice-server
+WorkingDirectory=/path/to/pai/voice-server
 
 # Environment
 Environment="PATH=/path/to/voice-server/venv/bin:/usr/local/bin:/usr/bin:/bin"
@@ -45,8 +45,8 @@ ExecStart=/path/to/venv/bin/gunicorn \
     --bind 0.0.0.0:8888 \
     --timeout 30 \
     --log-level info \
-    --access-logfile /var/log/ogmios-voice-access.log \
-    --error-logfile /var/log/ogmios-voice-error.log \
+    --access-logfile /var/log/pai-voice-access.log \
+    --error-logfile /var/log/pai-voice-error.log \
     server:app
 
 # Alternative: Start with Python directly (simpler, but less scalable)
@@ -65,7 +65,7 @@ NoNewPrivileges=true
 # Logging
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=ogmios-voice
+SyslogIdentifier=pai-voice
 
 [Install]
 WantedBy=multi-user.target

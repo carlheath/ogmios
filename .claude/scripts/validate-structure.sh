@@ -1,17 +1,17 @@
 #!/bin/bash
 
-# Comprehensive Validation Script for Ogmios Documentation
+# Comprehensive Validation Script for PAI Documentation
 # Validates structure, links, and content after restructure
 
 set -e
 
-PROJECT_ROOT="/Users/carlheath/Library/CloudStorage/OneDrive-Privat/Arkivet/Unsorted/claudeogmios/ogmios-github"
+PROJECT_ROOT="<PROJECT_ROOT>"
 cd "$PROJECT_ROOT"
 
 REPORT_FILE="FINAL-VALIDATION-REPORT.md"
 
 echo "================================"
-echo "Ogmios Validation Script"
+echo "PAI Validation Script"
 echo "================================"
 echo ""
 
@@ -20,13 +20,13 @@ cat > "$REPORT_FILE" << 'EOF'
 # Final Validation Report
 
 **Date:** $(date)
-**Project:** Ogmios Documentation Restructure
+**Project:** PAI Documentation Restructure
 
 ---
 
 ## Executive Summary
 
-This report documents comprehensive validation of the Ogmios documentation restructure.
+This report documents comprehensive validation of the PAI documentation restructure.
 
 ---
 

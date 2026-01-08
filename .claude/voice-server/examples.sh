@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Ogmios Voice Server - Example API Calls
+# PAI Voice Server - Example API Calls
 # ========================================
 #
 # Collection of example curl commands for testing the voice server.
@@ -81,7 +81,7 @@ if [ "$EXAMPLE" = "all" ] || [ "$EXAMPLE" = "test" ]; then
 fi
 
 if [ "$EXAMPLE" = "all" ] || [ "$EXAMPLE" = "custom" ]; then
-    VOICE_ID="${2:-21m00Tcm4TlvDq8ikWAM}"
+    VOICE_ID="${2:-<VOICE_ID>}"
     run_example \
         "3. Custom Voice Test" \
         "Test with a specific ElevenLabs voice ID." \
@@ -160,7 +160,7 @@ if [ "$EXAMPLE" = "all" ] || [ "$EXAMPLE" = "agent" ]; then
   -d '{
     \"message\": \"User authentication system implemented successfully\",
     \"voice_enabled\": true,
-    \"voice_id\": \"21m00Tcm4TlvDq8ikWAM\"
+    \"voice_id\": \"<VOICE_ID>\"
   }'"
 fi
 
@@ -177,7 +177,7 @@ fi
 
 # Help message
 if [ "$EXAMPLE" = "help" ] || [ "$EXAMPLE" = "-h" ] || [ "$EXAMPLE" = "--help" ]; then
-    echo "Ogmios Voice Server - Example API Calls"
+    echo "PAI Voice Server - Example API Calls"
     echo ""
     echo "Usage:"
     echo "  ./examples.sh [OPTIONS] [EXAMPLE]"

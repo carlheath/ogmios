@@ -3,7 +3,7 @@
  * Tab Title Update Hook
  * Updates tab title based on user prompt
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - All personal data removed
  */
 

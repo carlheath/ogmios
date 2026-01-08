@@ -43,7 +43,7 @@
  *
  * SANITIZED VERSION - Replace voice IDs with your own
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  */
 
 import { readStdinJSON, writeMetrics, readMetricsLast, getPAIDir, isSubagent, extractCompletionTags, readLastExchange, getSessionId, formatTimestamp, formatDuration } from './lib/hook-utils.ts';
@@ -205,7 +205,7 @@ function detectTaskType(prompt: string): string | null {
   }
 
   // Knowledge Management
-  if (/\b(arkivet|zettelkasten|pkm|personal\s+knowledge)/i.test(prompt) ||
+  if (/\b(<vault_name>|zettelkasten|pkm|personal\s+knowledge)/i.test(prompt) ||
       /\b(skapa|skriv|create|write)\s+.*\s+(anteckning|note|blogg|blog\s+post)/i.test(prompt)) {
     return 'knowledge-management';
   }

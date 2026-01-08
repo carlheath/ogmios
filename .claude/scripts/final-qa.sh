@@ -1,13 +1,13 @@
 #!/bin/bash
-# Final QA Suite for Ogmios
+# Final QA Suite for PAI
 # Runs all validation checks and generates comprehensive report
 
 set -e
 
-REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudeogmios/ogmios-github"
+REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudepai/pai-github"
 FINAL_REPORT="$REPO_ROOT/reports/FINAL-QA-REPORT.md"
 
-echo "🚀 OGMIOS FINAL QA VALIDATION SUITE"
+echo "🚀 PAI FINAL QA VALIDATION SUITE"
 echo "===================================="
 echo ""
 
@@ -16,17 +16,17 @@ mkdir -p "$REPO_ROOT/reports"
 
 # Initialize final report
 cat > "$FINAL_REPORT" << EOF
-# FINAL QA REPORT - Ogmios GitHub Release
+# FINAL QA REPORT - PAI GitHub Release
 
 **Generated:** $(date)
-**Repository:** Ogmios
+**Repository:** PAI
 **Status:** Pre-Release Validation
 
 ---
 
 ## Executive Summary
 
-This report consolidates all quality assurance validations performed on the Ogmios repository before public release.
+This report consolidates all quality assurance validations performed on the PAI repository before public release.
 
 ---
 

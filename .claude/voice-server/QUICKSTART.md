@@ -1,6 +1,6 @@
 # Voice Server Quick Start Guide
 
-**Get the Ogmios voice server running in 5 minutes!**
+**Get the PAI voice server running in 5 minutes!**
 
 ---
 
@@ -15,7 +15,7 @@
 ### Step 2: Configure Environment
 
 ```bash
-cd /path/to/claudeogmios/voice-server
+cd /path/to/pai/voice-server
 
 # Copy environment template
 cp .env.example .env
@@ -229,4 +229,4 @@ curl http://localhost:8888/health
 
 **Need help?** See full documentation in [README.md](README.md)
 
-**Built for Ogmios** 🚀
+**Built for PAI** 🚀

@@ -6,7 +6,7 @@
  * - Resource exhaustion (oversized inputs)
  * - Injection attacks
  *
- * Based on Ogmios PAI system security standards
+ * Based on PAI system security standards
  * SANITIZED VERSION - Generic implementation
  */
 

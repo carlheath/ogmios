@@ -1,15 +1,15 @@
 #!/bin/bash
 
-# Link Update Script for Ogmios Documentation Restructure
+# Link Update Script for PAI Documentation Restructure
 # This script updates all internal documentation links to the new structure
 
 set -e
 
-PROJECT_ROOT="/Users/carlheath/Library/CloudStorage/OneDrive-Privat/Arkivet/Unsorted/claudeogmios/ogmios-github"
+PROJECT_ROOT="<PROJECT_ROOT>"
 cd "$PROJECT_ROOT"
 
 echo "================================"
-echo "Ogmios Link Update Script"
+echo "PAI Link Update Script"
 echo "================================"
 echo ""
 
@@ -64,7 +64,7 @@ update_file_links() {
         -e 's|sv/09-ANPASSNING\.md|docs/06-bilingual/svenska/anpassning.md|g' \
         -e 's|sv/10-FAQ\.md|docs/06-bilingual/svenska/faq.md|g' \
         -e 's|sv/12-FELSOKNING\.md|docs/06-bilingual/svenska/felsokning.md|g' \
-        -e 's|documentation/OGMIOS-DEVELOPMENT-PLAN\.md|docs/03-architecture/development-plan.md|g' \
+        -e 's|documentation/PAI-DEVELOPMENT-PLAN\.md|docs/03-architecture/development-plan.md|g' \
         -e 's|documentation/voice-system\.md|docs/02-core-concepts/voice.md|g' \
         -e 's|documentation/architecture\.md|docs/03-architecture/system-design.md|g' \
         -e 's|documentation/UFC\.md|docs/02-core-concepts/ufc-context.md|g' \

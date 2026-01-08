@@ -6,7 +6,7 @@
 
 ## Vad är UFC?
 
-**UFC (Universal File-based Context)** är kärnan i Ogmios - ett filbaserat system som laddar exakt rätt kontext vid exakt rätt tidpunkt.
+**UFC (Universal File-based Context)** är kärnan i PAI - ett filbaserat system som laddar exakt rätt kontext vid exakt rätt tidpunkt.
 
 **Central filosofi:** "Filsystemet ÄR kontextsystemet"
 

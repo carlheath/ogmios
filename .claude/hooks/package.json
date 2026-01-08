@@ -1,7 +1,7 @@
 {
-  "name": "ogmios-hooks",
+  "name": "pai-hooks",
   "version": "1.0.0",
-  "description": "TypeScript hooks for Ogmios PAI system - automatic context loading and skill activation",
+  "description": "TypeScript hooks for PAI system - automatic context loading and skill activation",
   "private": true,
   "type": "module",
   "scripts": {
@@ -29,7 +29,7 @@
     "claude",
     "claude-code",
     "pai",
-    "ogmios",
+    "pai",
     "hooks",
     "automation",
     "context-loading",

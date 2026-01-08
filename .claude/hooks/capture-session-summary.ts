@@ -6,7 +6,7 @@
  * Generates a session summary document when a Claude Code session ends,
  * documenting what was accomplished during the session.
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - Configure paths for your needs
  */
 

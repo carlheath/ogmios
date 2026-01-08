@@ -1,13 +1,13 @@
 #!/bin/bash
-# Consistency Validation Script for Ogmios
+# Consistency Validation Script for PAI
 # Checks terminology, counts, and cross-references
 
 set -e
 
-REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudeogmios/ogmios-github"
+REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudepai/pai-github"
 REPORT_FILE="$REPO_ROOT/reports/consistency-report.md"
 
-echo "🔍 OGMIOS CONSISTENCY VALIDATION"
+echo "🔍 PAI CONSISTENCY VALIDATION"
 echo "================================"
 echo ""
 
@@ -19,7 +19,7 @@ cat > "$REPORT_FILE" << EOF
 # Consistency Validation Report
 
 **Generated:** $(date)
-**Repository:** Ogmios GitHub Release
+**Repository:** PAI GitHub Release
 
 ---
 

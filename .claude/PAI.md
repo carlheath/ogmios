@@ -133,7 +133,7 @@ E.g., "Academic rigor" or "Security First"
 - Editor: <E.G., "NeoVim">
 - Shell: <E.G., "zsh with oh-my-zsh">
 - Package Manager: <E.G., "bun (Node.js/TypeScript)">
-- Cloud: <E.G., "OneDrive for personal, GitHub for code">
+- Cloud: <E.G., "<CLOUD_STORAGE> for personal, GitHub for code">
 
 ---
 

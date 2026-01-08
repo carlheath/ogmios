@@ -8,7 +8,7 @@
  * Purpose: Detect when skills are bypassed despite routing.
  * Enforcement: Validation → Logging → Metrics → Alerts
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - All personal data removed
  */
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/anthropics/claude-code@main/schemas/settings.schema.json",
-  "comment": "EXEMPEL: settings.json för Ogmios PAI System - Svenska/English",
+  "comment": "EXEMPEL: settings.json för PAI System - Svenska/English",
 
   "//": "=================================================================",
   "//": "HOOKS CONFIGURATION - Event-driven automation",

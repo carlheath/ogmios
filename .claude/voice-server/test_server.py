@@ -3,7 +3,7 @@
 Voice Server Test Suite
 ========================
 
-Comprehensive tests for the Ogmios voice server.
+Comprehensive tests for the PAI voice server.
 
 Usage:
     python test_server.py

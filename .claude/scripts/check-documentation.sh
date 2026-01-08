@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Documentation Check Script
+# PAI PAI - Documentation Check Script
 ################################################################################
 #
 # Validates documentation completeness, cross-references, and bilingual parity
@@ -52,7 +52,7 @@ for arg in "$@"; do
             MODE="links"
             ;;
         --help)
-            echo "Ogmios Documentation Check Script v${VERSION}"
+            echo "PAI Documentation Check Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/check-documentation.sh           # Full check"
@@ -539,7 +539,7 @@ check_spelling_consistency() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios Documentation Check v${VERSION}"
+print_header "PAI Documentation Check v${VERSION}"
 echo ""
 
 if [ "$MODE" = "quick" ]; then

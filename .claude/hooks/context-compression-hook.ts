@@ -3,7 +3,7 @@
  * PreCompact Hook - Triggered before context compression
  * Extracts context information from transcript and notifies about compression
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - All personal data removed
  */
 

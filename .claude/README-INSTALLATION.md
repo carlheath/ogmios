@@ -1,8 +1,8 @@
-# Ogmios PAI - Template Files
+# PAI PAI - Template Files
 
 **Language:** 🇬🇧 English | [🇸🇪 Svenska](README-sv.md)
 
-This directory contains ready-to-use template files for setting up your Ogmios Personal AI Infrastructure.
+This directory contains ready-to-use template files for setting up your PAI Personal AI Infrastructure.
 
 ---
 
@@ -12,8 +12,8 @@ This directory contains ready-to-use template files for setting up your Ogmios P
 
 ```bash
 # Clone the repository
-git clone https://github.com/<username>/ogmios-pai.git
-cd ogmios-pai
+git clone https://github.com/<username>/pai-pai.git
+cd pai-pai
 
 # Copy templates to your Claude directory
 cp -r templates/* ~/.claude/.claude/
@@ -162,7 +162,7 @@ nano ~/.claude/.claude/PAI.md  # or use your preferred editor
 - Logs and temporary files
 - OS-specific files (`.DS_Store`, etc.)
 
-**Usage:** Copy to any project directory where you're using Ogmios
+**Usage:** Copy to any project directory where you're using PAI
 
 ---
 
@@ -519,7 +519,7 @@ nano .env  # Add ELEVENLABS_API_KEY
 # Test
 curl -X POST http://localhost:8765/speak \
   -H "Content-Type: application/json" \
-  -d '{"text": "Hello from Ogmios", "voice_id": "YOUR_VOICE_ID"}'
+  -d '{"text": "Hello from PAI", "voice_id": "YOUR_VOICE_ID"}'
 ```
 
 Update `hooks/stop-voice.ts` with your voice IDs.
@@ -624,12 +624,12 @@ chmod 600 ~/.claude/.mcp.json        # Protect API keys
 
 ```bash
 # Create encrypted backup
-tar czf ogmios-backup-$(date +%Y%m%d).tar.gz ~/.claude/.claude
-gpg -c ogmios-backup-*.tar.gz  # Encrypt with password
-rm ogmios-backup-*.tar.gz      # Remove unencrypted
+tar czf pai-backup-$(date +%Y%m%d).tar.gz ~/.claude/.claude
+gpg -c pai-backup-*.tar.gz  # Encrypt with password
+rm pai-backup-*.tar.gz      # Remove unencrypted
 
 # Restore
-gpg -d ogmios-backup-*.tar.gz.gpg | tar xz -C ~
+gpg -d pai-backup-*.tar.gz.gpg | tar xz -C ~
 ```
 
 ---
@@ -654,8 +654,8 @@ gpg -d ogmios-backup-*.tar.gz.gpg | tar xz -C ~
    - Skills not activating → Verify `SKILLS-INDEX.md` exists
 
 4. **Get community help:**
-   - GitHub Discussions: https://github.com/<username>/ogmios-pai/discussions
-   - GitHub Issues: https://github.com/<username>/ogmios-pai/issues
+   - GitHub Discussions: https://github.com/<username>/pai-pai/discussions
+   - GitHub Issues: https://github.com/<username>/pai-pai/issues
 
 ---
 
@@ -671,6 +671,6 @@ gpg -d ogmios-backup-*.tar.gz.gpg | tar xz -C ~
 
 ---
 
-**Happy hacking with Ogmios! 🚀**
+**Happy hacking with PAI! 🚀**
 
 *Building your Personal AI Infrastructure, one template at a time.*

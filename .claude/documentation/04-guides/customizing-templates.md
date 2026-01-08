@@ -1,6 +1,6 @@
-# Ogmios Template Customization Checklist
+# PAI Template Customization Checklist
 
-**Purpose:** Step-by-step checklist to customize Ogmios templates for your Personal AI Infrastructure.
+**Purpose:** Step-by-step checklist to customize PAI templates for your Personal AI Infrastructure.
 
 **Time Required:** 1-2 hours (complete customization)
 
@@ -50,7 +50,7 @@ claude
 
 ## Phase 1: Essential Configuration (30 min)
 
-Essential files that make Ogmios work.
+Essential files that make PAI work.
 
 ### 1.1 PAI Identity (`PAI.md`)
 
@@ -800,7 +800,7 @@ After customization, verify everything works:
 
 - [ ] **Run verification script**
   ```bash
-  cd ~/path/to/ogmios-pai  # Your repo clone
+  cd ~/path/to/pai-pai  # Your repo clone
   ./verify-installation.sh
   ```
 
@@ -921,7 +921,7 @@ cat .env | grep ELEVENLABS_API_KEY
 # Should show your key (not empty)
 
 # Check port not in use
-lsof -i :5050  # Should be empty or show ogmios
+lsof -i :5050  # Should be empty or show pai
 
 # Restart server
 ./stop.sh
@@ -1010,13 +1010,13 @@ After customization:
 - 📖 Full documentation: [docs/01-getting-started/installation.md](docs/01-getting-started/installation.md)
 - 🐛 Troubleshooting: [docs/01-getting-started/troubleshooting.md](docs/01-getting-started/troubleshooting.md)
 - ❓ FAQ: [docs/08-faq/faq.md](docs/08-faq/faq.md)
-- 💬 Community: [GitHub Discussions](https://github.com/<your_username>/ogmios-pai/discussions)
+- 💬 Community: [GitHub Discussions](https://github.com/<your_username>/pai-pai/discussions)
 
 **Found a bug?**
-- 🐛 Report: [GitHub Issues](https://github.com/<your_username>/ogmios-pai/issues)
+- 🐛 Report: [GitHub Issues](https://github.com/<your_username>/pai-pai/issues)
 
 ---
 
-**You're ready to use Ogmios!** 🚀
+**You're ready to use PAI!** 🚀
 
 *Enjoy your Personal AI Infrastructure.*

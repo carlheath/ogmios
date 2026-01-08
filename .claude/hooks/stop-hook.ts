@@ -8,7 +8,7 @@
  * 2. Send voice notification to ElevenLabs server
  * 3. Update terminal tab title with task summary
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - Replace voice IDs and configure for your needs
  */
 

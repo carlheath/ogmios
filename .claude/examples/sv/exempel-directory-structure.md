@@ -96,7 +96,7 @@ Detta visar en fullständig `.claude/.claude/` struktur med alla komponenter:
 │   └── voices.json                 # Voice mapping
 │
 └── documentation/                  # Systemdokumentation
-    ├── OGMIOS-DEVELOPMENT-PLAN.md  # Utvecklingsplan
+    ├── PAI-DEVELOPMENT-PLAN.md  # Utvecklingsplan
     ├── architecture.md             # Systemarkitektur
     ├── voice-system.md             # Voice integration
     ├── ufc-guide.md                # UFC användningsguide

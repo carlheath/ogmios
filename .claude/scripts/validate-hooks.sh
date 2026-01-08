@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Hooks Validation Script
+# PAI - Hooks Validation Script
 ################################################################################
 #
 # Validates hook files, TypeScript syntax, and dependencies
@@ -52,7 +52,7 @@ for arg in "$@"; do
             MODE="deps"
             ;;
         --help)
-            echo "Ogmios Hooks Validation Script v${VERSION}"
+            echo "PAI Hooks Validation Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/validate-hooks.sh           # Full validation"
@@ -439,7 +439,7 @@ check_lib_imports() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios Hooks Validation v${VERSION}"
+print_header "PAI Hooks Validation v${VERSION}"
 echo ""
 
 if [ "$MODE" = "syntax" ]; then

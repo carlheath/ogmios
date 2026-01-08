@@ -1,4 +1,4 @@
-# Felsökningsguide - Ogmios PAI
+# Felsökningsguide - PAI PAI
 
 [🇬🇧 English](../docs/01-getting-started/troubleshooting.md) | 🇸🇪 Svenska
 
@@ -30,7 +30,7 @@
 
 ```bash
 #!/bin/bash
-echo "🔍 Ogmios Snabbdiagnos"
+echo "🔍 PAI Snabbdiagnos"
 echo "======================="
 
 # Claude Code
@@ -192,8 +192,8 @@ echo $HTTPS_PROXY
 ```bash
 # 1. Klona repository
 cd ~/Downloads  # eller valfri plats
-git clone https://github.com/<username>/ogmios-pai.git
-cd ogmios-pai
+git clone https://github.com/<username>/pai-pai.git
+cd pai-pai
 
 # 2. NU kan du kopiera templates
 cp -r templates/* ~/.claude/.claude/
@@ -838,7 +838,7 @@ time bun run ~/.claude/.claude/hooks/load-ufc-context.ts
 ```markdown
 <!-- I PAI.md, förkorta -->
 ## 🎯 Purpose
-Ogmios PAI för utveckling och forskning.
+PAI PAI för utveckling och forskning.
 
 <!-- Istället för lång beskrivning -->
 
@@ -928,18 +928,18 @@ if (voice.language !== textLang) {
 
 ## Verifikationsskript
 
-**Komplett verifikationsskript - spara som `verify-ogmios.sh`:**
+**Komplett verifikationsskript - spara som `verify-pai.sh`:**
 
 ```bash
 #!/bin/bash
 
-# Ogmios Installation Verification Script
+# PAI Installation Verification Script
 # Version: 1.0
-# Usage: bash verify-ogmios.sh
+# Usage: bash verify-pai.sh
 
 set -e
 
-echo "🔍 Ogmios Installation Verification"
+echo "🔍 PAI Installation Verification"
 echo "===================================="
 echo ""
 
@@ -1128,16 +1128,16 @@ echo "===================================="
 echo ""
 
 if [ $ERRORS -eq 0 ] && [ $WARNINGS -eq 0 ]; then
-    echo -e "${GREEN}🎉 Perfect! Ogmios is fully installed and configured.${NC}"
+    echo -e "${GREEN}🎉 Perfect! PAI is fully installed and configured.${NC}"
     echo ""
     echo "Next steps:"
     echo "1. Edit ~/.claude/.claude/PAI.md with your personal details"
-    echo "2. Run 'claude' to start using Ogmios"
+    echo "2. Run 'claude' to start using PAI"
     echo "3. (Optional) Start voice server: cd voice-server && ./start.sh"
 elif [ $ERRORS -eq 0 ]; then
     echo -e "${YELLOW}⚠️  Installation complete with $WARNINGS warnings.${NC}"
     echo ""
-    echo "Your Ogmios installation is functional but some optional components are missing."
+    echo "Your PAI installation is functional but some optional components are missing."
     echo "Review warnings above and install missing components if needed."
 elif [ $ERRORS -lt 3 ]; then
     echo -e "${YELLOW}⚠️  Installation incomplete: $ERRORS errors, $WARNINGS warnings.${NC}"
@@ -1147,7 +1147,7 @@ else
     echo -e "${RED}❌ Installation failed: $ERRORS errors, $WARNINGS warnings.${NC}"
     echo ""
     echo "Please review the errors above and follow the installation guide:"
-    echo "https://github.com/<username>/ogmios-pai/blob/main/docs/06-bilingual/svenska/installation.md"
+    echo "https://github.com/<username>/pai-pai/blob/main/docs/06-bilingual/svenska/installation.md"
 fi
 
 echo ""
@@ -1158,10 +1158,10 @@ exit $ERRORS
 
 ```bash
 # Gör skriptet körbart
-chmod +x verify-ogmios.sh
+chmod +x verify-pai.sh
 
 # Kör verifiering
-./verify-ogmios.sh
+./verify-pai.sh
 
 # Resultat:
 # ✅ = OK
@@ -1183,14 +1183,14 @@ bash ~/.claude/.claude/diagnose.sh > diagnosis.txt
 ```
 
 2. **Öppna issue på GitHub:**
-   - Gå till: https://github.com/<username>/ogmios-pai/issues
+   - Gå till: https://github.com/<username>/pai-pai/issues
    - Klicka "New Issue"
    - Välj template: "Bug Report"
    - Inkludera `diagnosis.txt` output
 
 ### Community Discord/Discussions
 
-- **GitHub Discussions:** https://github.com/<username>/ogmios-pai/discussions
+- **GitHub Discussions:** https://github.com/<username>/pai-pai/discussions
 
 
 ### Dokumentation

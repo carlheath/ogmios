@@ -2,7 +2,7 @@
  * Common Hook Utilities
  *
  * Shared functions used across multiple hooks to reduce duplication.
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  *
  * SANITIZED VERSION - All personal data removed
  *

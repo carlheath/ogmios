@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Ogmios Voice Server - Start Script
+# PAI Voice Server - Start Script
 # ===================================
 #
 # Simple script to start the voice server with proper environment setup.
@@ -118,7 +118,7 @@ for arg in "$@"; do
 done
 
 # Start server
-log_info "Starting Ogmios Voice Server..."
+log_info "Starting PAI Voice Server..."
 log_info "Mode: $MODE"
 log_info "Port: ${PORT:-8888}"
 

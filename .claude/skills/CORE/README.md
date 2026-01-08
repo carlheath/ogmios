@@ -137,7 +137,7 @@ Message to AI: Remember that <YOUR_NAME> gets frustrated when things don't work.
 **Contacts:**
 ```markdown
 - **Sara Lidbaum** Best Friend - sara@example.com
-- **Johan Magnusson** Professor - johan@university.se
+- **Johan Magnusson** Professor - researcher@example.com
 ```
 
 **Stack:**

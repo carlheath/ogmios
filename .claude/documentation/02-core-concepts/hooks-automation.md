@@ -8,7 +8,7 @@
 
 **Hooks** = Scripts (TypeScript/Bash) that run automatically at specific Claude Code events.
 
-**Makes Ogmios:** Proactive instead of reactive
+**Makes PAI:** Proactive instead of reactive
 
 ---
 

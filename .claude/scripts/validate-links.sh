@@ -1,15 +1,15 @@
 #!/bin/bash
-# Link Validation Script for Ogmios
+# Link Validation Script for PAI
 # Checks all markdown links for validity
 
 set -e
 
-REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudeogmios/ogmios-github"
+REPO_ROOT="/Users/<your_username>/Library/CloudStorage/<cloud_storage>/<your_vault>/Unsorted/claudepai/pai-github"
 REPORT_FILE="$REPO_ROOT/reports/link-validation-report.md"
 BROKEN_LINKS=0
 TOTAL_LINKS=0
 
-echo "🔍 OGMIOS LINK VALIDATION"
+echo "🔍 PAI LINK VALIDATION"
 echo "========================="
 echo ""
 
@@ -21,7 +21,7 @@ cat > "$REPORT_FILE" << 'EOF'
 # Link Validation Report
 
 **Generated:** $(date)
-**Repository:** Ogmios GitHub Release
+**Repository:** PAI GitHub Release
 
 ---
 

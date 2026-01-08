@@ -163,7 +163,7 @@ Edit `voices.json` to map skills/agents to voice IDs:
 4. Add to `voices.json`
 
 **Popular Pre-made Voices:**
-- Rachel: `21m00Tcm4TlvDq8ikWAM` (Young American female)
+- Rachel: `<VOICE_ID>` (Young American female)
 - Antoni: `ErXwobaYiN019PkySvjV` (Young American male)
 - Bella: `EXAVITQu4vr4xnSDxMaL` (Young American female)
 - Josh: `TxGEqnHWrfWFTfGW9XjX` (Young American male)
@@ -231,7 +231,7 @@ curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
   -d '{
     "message": "Testing custom voice",
-    "voice_id": "21m00Tcm4TlvDq8ikWAM",
+    "voice_id": "<VOICE_ID>",
     "voice_enabled": true
   }'
 ```
@@ -340,7 +340,7 @@ List all available ElevenLabs voices from your account.
 {
   "voices": [
     {
-      "voice_id": "21m00Tcm4TlvDq8ikWAM",
+      "voice_id": "<VOICE_ID>",
       "name": "Rachel",
       "category": "premade",
       "labels": {
@@ -449,7 +449,7 @@ curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
   -d '{
     "message": "Task completed successfully",
-    "voice_id": "21m00Tcm4TlvDq8ikWAM",
+    "voice_id": "<VOICE_ID>",
     "voice_enabled": true
   }'
 ```
@@ -462,7 +462,7 @@ response = requests.post(
     'http://localhost:8888/notify',
     json={
         'message': 'Task completed successfully',
-        'voice_id': '21m00Tcm4TlvDq8ikWAM',
+        'voice_id': '<VOICE_ID>',
         'voice_enabled': True
     }
 )
@@ -476,7 +476,7 @@ const response = await fetch('http://localhost:8888/notify', {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
     message: 'Task completed successfully',
-    voice_id: '21m00Tcm4TlvDq8ikWAM',
+    voice_id: '<VOICE_ID>',
     voice_enabled: true
   })
 });
@@ -566,7 +566,7 @@ tail -f voice-server.log
 
 **Test ElevenLabs API directly:**
 ```bash
-curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM" \
+curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/<VOICE_ID>" \
   -H "xi-api-key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{

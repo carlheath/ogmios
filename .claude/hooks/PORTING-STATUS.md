@@ -2,7 +2,7 @@
 
 **Engineer:** George Foster, Senior Software Engineer
 **Date:** 2025-11-09
-**Task:** Port all 12 production hooks from <YOUR_NAME>'s Ogmios system to GitHub templates
+**Task:** Port all 12 production hooks from the source PAI system to GitHub templates
 
 ---
 
@@ -38,7 +38,7 @@
 - **Changes from <YOUR_NAME>'s version:**
   - Removed `/Users/<your_username>/` hardcoded paths
   - Made language detection extensible (not just Swedish/English)
-  - Replaced `Ogmios` references with `Assistant`
+  - Replaced `PAI` references with `Assistant`
   - Generic PAI_DIR handling
 
 #### `lib/validation.ts` (109 lines)
@@ -63,7 +63,7 @@
   - Configuration validation
 - **Changes from <YOUR_NAME>'s version:**
   - All voice IDs replaced with `<VOICE_ID_*>` placeholders
-  - Removed `Ogmios` specific references
+  - Removed `PAI` specific references
   - Added configuration instructions
   - Made multi-language extensible
 
@@ -78,7 +78,7 @@
 1. **session-start.ts** (280 lines estimated)
    - ❌ Not yet ported
    - Sanitization needed:
-     - Remove `Ogmios wisdom` quotes (replace with generic)
+     - Remove `<PAI_WISDOM>` quotes (replace with generic)
      - Remove <YOUR_NAME>'s voice IDs
      - Make DA name configurable
    - Estimated time: 2 hours
@@ -86,7 +86,7 @@
 2. **load-ufc-context.ts** (640 lines estimated)
    - ❌ Not yet ported
    - Sanitization needed:
-     - Remove <YOUR_NAME>'s project references (<EMPLOYER>, PhD, Arkivet)
+     - Remove <YOUR_NAME>'s project references (<EMPLOYER>, PhD, <VAULT_NAME>)
      - Remove hardcoded Swedish/English detection logic
      - Make intent-mapping.md generic
      - Remove skill-specific triggers (knowledge-management, etc.)
@@ -178,7 +178,7 @@
 #### `package.json`
 ```json
 {
-  "name": "@ogmios-template/hooks",
+  "name": "@pai-template/hooks",
   "version": "1.0.0",
   "description": "Production-ready hooks for Claude Code PAI systems",
   "type": "module",
@@ -264,14 +264,14 @@ Should include:
 |-----------------|---------------------|
 | `jvcMcno3QtjOzGtfpjoI` | `<VOICE_ID_ASSISTANT_ENGLISH>` |
 | `JhAQDwsLijg4qbxGNQGH` | `<VOICE_ID_ASSISTANT_ALT_LANGUAGE>` |
-| `JBFqnCBsd6RMkjVDRZzb` | `<VOICE_ID_ENGINEER>` |
+| `<VOICE_ID>` | `<VOICE_ID_ENGINEER>` |
 | `Xb7hH8MSUJpSbSDYk0k2` | `<VOICE_ID_RESEARCHER>` |
 | (all others) | `<VOICE_ID_*>` |
 
 ### Name Sanitization
 | <YOUR_NAME>'s Names | Template Replacement |
 |-------------|---------------------|
-| `Ogmios` | `Assistant` or `${DA}` |
+| `PAI` | `Assistant` or `${DA}` |
 | `kai` | `assistant` |
 | `George Foster` | `George Foster` (kept as example agent) |
 | `Marcus Thompson` | `Knowledge Manager` (generic role) |
@@ -281,8 +281,8 @@ Should include:
 |----------------|---------------------|
 | `<EMPLOYER>` | `<PROJECT_NAME>` |
 | `PhD` | `<ACADEMIC_PROJECT>` |
-| `Arkivet` | `<VAULT_NAME>` |
-| `Ogmios utveckling` | `<PAI_DEVELOPMENT>` |
+| `<VAULT_NAME>` | `<VAULT_NAME>` |
+| `<PAI_DEVELOPMENT>` | `<PAI_DEVELOPMENT>` |
 
 ---
 

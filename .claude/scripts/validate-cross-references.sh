@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Ogmios PAI - Cross-Reference Validation Script
+# PAI PAI - Cross-Reference Validation Script
 ################################################################################
 #
 # Validates all file references across the repository
@@ -47,7 +47,7 @@ for arg in "$@"; do
             VERBOSE=true
             ;;
         --help)
-            echo "Ogmios Cross-Reference Validation Script v${VERSION}"
+            echo "PAI Cross-Reference Validation Script v${VERSION}"
             echo ""
             echo "Usage:"
             echo "  ./scripts/validate-cross-references.sh           # Full validation"
@@ -467,7 +467,7 @@ validate_documentation_references() {
 # Main Execution
 ################################################################################
 
-print_header "Ogmios Cross-Reference Validation v${VERSION}"
+print_header "PAI Cross-Reference Validation v${VERSION}"
 echo ""
 
 if [ "$VERBOSE" = true ]; then

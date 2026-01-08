@@ -238,7 +238,7 @@ RATE_LIMIT_MAX_REQUESTS=100
 ### Production (.env.production)
 ```bash
 # Database (Supabase)
-DATABASE_URL=postgresql://user:pass@db.project.supabase.co:5432/postgres
+DATABASE_URL=postgresql://user:<PASSWORD>@db.<PROJECT>.supabase.co:5432/postgres
 REDIS_URL=<REDIS_CLOUD_URL>
 
 # Same JWT secrets as dev (but different values!)

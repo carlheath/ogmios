@@ -7,7 +7,7 @@
  * CONFIGURATION REQUIRED:
  * Replace <VOICE_ID_*> placeholders with your actual ElevenLabs voice IDs
  *
- * Based on Ogmios PAI system (Daniel Miessler's Kai architecture)
+ * Based on PAI system (Daniel Miessler's Kai architecture)
  * SANITIZED VERSION - Replace with your own voice IDs
  */
 

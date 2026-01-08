@@ -54,8 +54,8 @@ Implement proactive skill activation based on task type:
    - Makes specialist work visible
 
 **Capacity Impact:**
-- Before: ~30% (Ogmios generalist only)
-- After: ~100% (Specialists + Ogmios orchestration)
+- Before: ~30% (PAI generalist only)
+- After: ~100% (Specialists + PAI orchestration)
 
 ## Consequences
 

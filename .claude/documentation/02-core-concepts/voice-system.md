@@ -8,7 +8,7 @@
 
 ## Overview
 
-The Ogmios Voice System provides **multi-voice text-to-speech feedback** using ElevenLabs TTS API. Each Specialized AI Assistants specialist has a unique voice, creating an immersive experience where you can **hear** which expert is speaking.
+The PAI Voice System provides **multi-voice text-to-speech feedback** using ElevenLabs TTS API. Each Specialized AI Assistants specialist has a unique voice, creating an immersive experience where you can **hear** which expert is speaking.
 
 **Key Benefits:**
 - **Multi-tasking**: Hear completion status without looking at screen
@@ -134,7 +134,7 @@ User hears specialist's voice
 - Extract skill name from [SKILL:name] tag
 - Load skill's SKILL.md for voice_id
 - Send request to voice server
-- Fallback to Ogmios voice if no skill
+- Fallback to PAI voice if no skill
 
 **Key Logic:**
 ```typescript
@@ -170,7 +170,7 @@ await fetch('http://localhost:8888/notify', {
 ---
 name: engineering
 description: ...
-voice_id: JBFqnCBsd6RMkjVDRZzb  # George Foster
+voice_id: <VOICE_ID>  # George Foster
 specialist: George Foster - Senior Engineer
 tier: 1
 ---
@@ -191,11 +191,11 @@ tier: 1
 ```typescript
 export const AGENT_VOICE_IDS: Record<string, string> = {
   researcher: 'Xb7hH8MSUJpSbSDYk0k2',      // Alice Mitchell
-  engineer: 'JBFqnCBsd6RMkjVDRZzb',        // George Foster
+  engineer: '<VOICE_ID>',        // George Foster
   security: 'onwK4e9ZLuTAKqWW03F9',        // Daniel Davies
-  ogmios: 'goT3UYdM9bhm0n2lmKQx',          // Ogmios (English)
-  'ogmios-sv': 'JhAQDwsLijg4qbxGNQGH',     // Max (Swedish)
-  default: 'goT3UYdM9bhm0n2lmKQx'          // Default to Ogmios
+  pai: 'goT3UYdM9bhm0n2lmKQx',          // PAI (English)
+  'pai-sv': 'JhAQDwsLijg4qbxGNQGH',     // Max (Swedish)
+  default: 'goT3UYdM9bhm0n2lmKQx'          // Default to PAI
 };
 ```
 
@@ -209,10 +209,10 @@ Complete 10-voice team using ElevenLabs pre-made and professional voices:
 
 | Specialist | Role | Voice Accent | Voice ID | Skill |
 |-----------|------|--------------|----------|-------|
-| **Ogmios** | Team Lead | British | `goT3UYdM9bhm0n2lmKQx` | (default) |
+| **PAI** | Team Lead | British | `goT3UYdM9bhm0n2lmKQx` | (default) |
 | **Max Andersson** | Swedish Specialist | Swedish | `JhAQDwsLijg4qbxGNQGH` | swedish-content |
 | **Alice Mitchell** | Research Analyst | British Female | `Xb7hH8MSUJpSbSDYk0k2` | research |
-| **George Foster** | Senior Engineer | British Male | `JBFqnCBsd6RMkjVDRZzb` | engineering |
+| **George Foster** | Senior Engineer | British Male | `<VOICE_ID>` | engineering |
 | **Daniel Davies** | Security Officer | British Male | `onwK4e9ZLuTAKqWW03F9` | security |
 | **Callum** | Technical Architect | Neutral | `N2lVS1w4EtoT3dr4eOWO` | architecture |
 | **Lily** | Technical Writer | Neutral Female | `pFZP5JQG7iQjIQuC4Bku` | technical-writing |
@@ -232,17 +232,17 @@ Complete 10-voice team using ElevenLabs pre-made and professional voices:
 - Max Andersson speaks Swedish (swedish-content skill)
 - Prof. Lars Bergström speaks Swedish (swedish-academic-writing skill)
 
-**For Ogmios (no skill):**
-- English input → Ogmios voice (English British)
+**For PAI (no skill):**
+- English input → PAI voice (English British)
 - Swedish input → Max voice (Swedish)
 
 **Detection Logic:**
 ```typescript
-function getOgmiosVoice(text: string): string {
+function getPAIVoice(text: string): string {
   const swedishPatterns = /\b(och|är|för|på|att|med|som|till|av|från|jag|du|han|hon|det|vi|ni|de)\b/i;
   return swedishPatterns.test(text)
     ? 'JhAQDwsLijg4qbxGNQGH'  // Max (Swedish)
-    : 'goT3UYdM9bhm0n2lmKQx'; // Ogmios (English)
+    : 'goT3UYdM9bhm0n2lmKQx'; // PAI (English)
 }
 ```
 
@@ -310,7 +310,7 @@ curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
   -d '{"message":"Voice system test","voice_id":"goT3UYdM9bhm0n2lmKQx"}'
 
-# You should hear: "Voice system test" in Ogmios voice
+# You should hear: "Voice system test" in PAI voice
 ```
 
 **6. Verify Stop Hook Integration**
@@ -329,7 +329,7 @@ grep -A5 '"Stop"' ~/.claude/settings.json
 
 **macOS LaunchAgent:**
 
-Create `~/Library/LaunchAgents/com.ogmios.voice-server.plist`:
+Create `~/Library/LaunchAgents/com.pai.voice-server.plist`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -337,7 +337,7 @@ Create `~/Library/LaunchAgents/com.ogmios.voice-server.plist`:
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.ogmios.voice-server</string>
+  <string>com.pai.voice-server</string>
   <key>ProgramArguments</key>
   <array>
     <string>/Users/<USERNAME>/.bun/bin/bun</string>
@@ -359,13 +359,13 @@ Replace `<USERNAME>` with your username, then:
 
 ```bash
 # Load the service
-launchctl load ~/Library/LaunchAgents/com.ogmios.voice-server.plist
+launchctl load ~/Library/LaunchAgents/com.pai.voice-server.plist
 
 # Start the service
-launchctl start com.ogmios.voice-server
+launchctl start com.pai.voice-server
 
 # Check status
-launchctl list | grep ogmios
+launchctl list | grep pai
 ```
 
 ---
@@ -408,7 +408,7 @@ const skillContent = await readFile(skillPath);
 
 // Extract voice_id from YAML frontmatter
 const voiceMatch = skillContent.match(/voice_id:\s*([^\s]+)/);
-// Result: "JBFqnCBsd6RMkjVDRZzb"
+// Result: "<VOICE_ID>"
 ```
 
 **3. Voice Server Request**
@@ -419,7 +419,7 @@ await fetch('http://localhost:8888/notify', {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
     message: "Built REST API with authentication",
-    voice_id: "JBFqnCBsd6RMkjVDRZzb"  // George Foster
+    voice_id: "<VOICE_ID>"  // George Foster
   })
 });
 ```
@@ -448,7 +448,7 @@ const response = await fetch(
 );
 
 // Save audio to temp file
-const audioPath = `/tmp/ogmios-voice-${Date.now()}.mp3`;
+const audioPath = `/tmp/pai-voice-${Date.now()}.mp3`;
 await Bun.write(audioPath, await response.arrayBuffer());
 ```
 
@@ -506,7 +506,7 @@ ELEVENLABS_API_KEY="your-api-key-here"
 
 # Optional (defaults shown)
 PORT="8888"
-ELEVENLABS_VOICE_ID="goT3UYdM9bhm0n2lmKQx"  # Default Ogmios voice
+ELEVENLABS_VOICE_ID="goT3UYdM9bhm0n2lmKQx"  # Default PAI voice
 ```
 
 **Server Options (server.ts):**
@@ -533,7 +533,7 @@ const MODEL_ID = 'eleven_monolingual_v1';  // TTS model
 name: engineering
 description: Code implementation, debugging, optimization.
   USE WHEN user says 'build', 'implement', 'fix bug'
-voice_id: JBFqnCBsd6RMkjVDRZzb  # George Foster voice
+voice_id: <VOICE_ID>  # George Foster voice
 specialist: George Foster - Senior Engineer
 tier: 1
 ---
@@ -556,7 +556,7 @@ export const AGENT_VOICE_IDS: Record<string, string> = {
 
   // Existing mappings
   researcher: 'Xb7hH8MSUJpSbSDYk0k2',
-  engineer: 'JBFqnCBsd6RMkjVDRZzb',
+  engineer: '<VOICE_ID>',
   // ...
 
   default: 'goT3UYdM9bhm0n2lmKQx'
@@ -570,10 +570,10 @@ export const AGENT_VOICE_IDS: Record<string, string> = {
 ### Test Individual Voices
 
 ```bash
-# Test Ogmios (English)
+# Test PAI (English)
 curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
-  -d '{"message":"I am Ogmios, your team lead","voice_id":"goT3UYdM9bhm0n2lmKQx"}'
+  -d '{"message":"I am PAI, your team lead","voice_id":"goT3UYdM9bhm0n2lmKQx"}'
 
 # Test Max (Swedish)
 curl -X POST http://localhost:8888/notify \
@@ -588,7 +588,7 @@ curl -X POST http://localhost:8888/notify \
 # Test George (Engineering)
 curl -X POST http://localhost:8888/notify \
   -H "Content-Type: application/json" \
-  -d '{"message":"I am George, senior engineer","voice_id":"JBFqnCBsd6RMkjVDRZzb"}'
+  -d '{"message":"I am George, senior engineer","voice_id":"<VOICE_ID>"}'
 
 # Test Daniel (Security)
 curl -X POST http://localhost:8888/notify \
@@ -603,10 +603,10 @@ curl -X POST http://localhost:8888/notify \
 #!/bin/bash
 
 declare -A voices=(
-  ["Ogmios"]="goT3UYdM9bhm0n2lmKQx"
+  ["PAI"]="goT3UYdM9bhm0n2lmKQx"
   ["Max"]="JhAQDwsLijg4qbxGNQGH"
   ["Alice"]="Xb7hH8MSUJpSbSDYk0k2"
-  ["George"]="JBFqnCBsd6RMkjVDRZzb"
+  ["George"]="<VOICE_ID>"
   ["Daniel"]="onwK4e9ZLuTAKqWW03F9"
   ["Callum"]="N2lVS1w4EtoT3dr4eOWO"
   ["Lily"]="pFZP5JQG7iQjIQuC4Bku"
@@ -701,7 +701,7 @@ tail -f ~/Logs/pai-voice-server.log
 # For engineering skill
 grep voice_id ~/.claude/.claude/skills/engineering/SKILL.md
 
-# Should show: voice_id: JBFqnCBsd6RMkjVDRZzb
+# Should show: voice_id: <VOICE_ID>
 ```
 
 **2. Check [SKILL:name] Tag**
@@ -1037,7 +1037,7 @@ tail -f ~/.claude/.claude/hooks/stop-hook.log
 - ⚠️ Subject to usage limits and pricing
 - ⚠️ macOS only (afplay dependency)
 
-**Voice makes Ogmios feel more alive and engaging!**
+**Voice makes PAI feel more alive and engaging!**
 
 ---
 
