@@ -1,11 +1,13 @@
 # Ogmios - Personal AI Infrastructure
 
-Transform Claude Code into a specialized AI system with persistent context and automation.
+Transform Claude Code into a specialized AI system with persistent context, autonomous agents, and automation.
 
 ## Features
 
-- **Specialized Skills**: 20+ domain experts (engineering, research, security, etc.)
-- **UFC Context**: File-based persistent memory
+- **Specialized Skills**: 16+ domain experts (engineering, research, security, etc.)
+- **Autonomous Agents**: 7 research agents that work independently
+- **Slash Commands**: Quick actions via `/refactor`, `/security-review`, etc.
+- **Memory System**: Persistent decisions, learnings, and preferences
 - **Automation**: Event-driven hooks
 - **Voice System**: Multi-voice feedback (optional)
 - **Bilingual**: English and Swedish support
@@ -22,94 +24,165 @@ Transform Claude Code into a specialized AI system with persistent context and a
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/ogmios.git
+git clone https://github.com/carlheath/ogmios.git
 cd ogmios
 
 # Install to home directory
 cp -r .claude/ ~/.claude/
 
-# Install dependencies
-cd ~/.claude/.claude/hooks
+# Install hook dependencies
+cd ~/.claude/hooks
 bun install
 
-# Customize configuration
-cd ~/.claude/.claude
-nano PAI.md  # Replace <PLACEHOLDERS>
+# Customize your AI identity
+nano ~/.claude/skills/CORE/SKILL.md  # Replace <PLACEHOLDERS>
 
 # Start Claude Code
 claude
 ```
 
-## How It Works
+## Core Systems
 
-### UFC Context System
+### Skills = Domain Expertise
 
-Persistent memory via markdown files:
+Specialized AI personas with deep knowledge:
+
+| Skill | Purpose | Triggers |
+|-------|---------|----------|
+| engineering | Code implementation | "build", "implement", "fix" |
+| architecture | System design | "design", "architect" |
+| security | Security audits | "security", "vulnerability" |
+| academic | Academic writing | "thesis", "literature review" |
+| data-analysis | Data science | "analyze", "visualize" |
+| document-factory | Create PRDs, RFCs, ADRs | "create document" |
+
+### Agents = Autonomous Workers
+
+Research agents that gather information independently:
+
+| Agent | Purpose |
+|-------|---------|
+| code-engineer | Code review and quality |
+| security-engineer | Security analysis |
+| academic-researcher | Literature reviews |
+| ml-researcher | ML/AI model research |
+| person-researcher | Professional background research |
+| ux-researcher | Design patterns research |
+| test-engineer | Test coverage analysis |
+
+### Commands = Quick Actions
+
+Slash commands for common tasks:
+
+| Command | Purpose |
+|---------|---------|
+| `/refactor` | Refactor code with best practices |
+| `/security-review` | OWASP-focused security audit |
+| `/update-check` | Check for Claude Code updates |
+| `/web-search` | Structured web research |
+
+### Memory = Persistent Context
 
 ```
-~/.claude/.claude/context/
-├── projects/     # Project contexts
-├── tools/        # Available MCPs
+~/.claude/memory/
+├── decisions/    # Architectural decisions (ADRs)
+├── learnings/    # Patterns and mistakes
 ├── preferences/  # Tech stack, style
-└── memory/       # Decisions, learnings
+└── procedures/   # Recurring workflows
 ```
 
-### Skills System
+### Hooks = Automation
 
-Specialized AI personas with domain expertise:
+Event-driven scripts:
 
-- **Engineering** - Code implementation, debugging, optimization
-- **Architecture** - System design, technical planning
-- **Research** - Academic research, literature reviews
-- **Security** - Security audits, vulnerability assessment
-- **Swedish Academic** - Swedish academic writing
+- **SessionStart** - Load context automatically
+- **UserPromptSubmit** - Activate relevant skills
+- **Stop** - Cleanup and notifications
 
-### Hooks & Automation
+## Directory Structure
 
-Event-driven automation:
-
-- **SessionStart** - Load core context
-- **UserPromptSubmit** - Auto-activate skills
-- **Stop** - Voice notifications, metrics
-
-### Voice System (Optional)
-
-Multi-voice feedback via ElevenLabs:
-
-```bash
-cd ~/.claude/.claude/voice-server
-cp .env.example .env
-# Add: ELEVENLABS_API_KEY=your_key
-bun run index.ts
+```
+~/.claude/
+├── skills/           # Domain expertise (16+)
+│   ├── CORE/         # Your AI's identity
+│   ├── engineering/  # Code skills
+│   ├── security/     # Security expertise
+│   └── ...
+├── agents/           # Autonomous workers (7)
+├── commands/         # Slash commands (4)
+├── hooks/            # Automation scripts
+├── memory/           # Persistent context
+│   ├── decisions/
+│   ├── learnings/
+│   ├── preferences/
+│   └── procedures/
+└── documentation/    # System docs
 ```
 
-## Documentation
+## Customization
 
-See `.claude/documentation/` for:
-- [Quick Start Guide](.claude/documentation/01-getting-started/quick-start.md)
-- [Installation Details](.claude/documentation/01-getting-started/installation.md)
-- [System Architecture](.claude/documentation/03-architecture/overview.md)
-- [Troubleshooting](.claude/documentation/08-faq/troubleshooting.md)
+### 1. Define Your AI Identity
+
+Edit `~/.claude/skills/CORE/SKILL.md`:
+
+```yaml
+Your Name: <AI_ASSISTANT_NAME>
+Your Role: <AI_ROLE_DESCRIPTION>
+Personality: <PERSONALITY_TRAITS>
+```
+
+### 2. Set Tech Preferences
+
+Create `~/.claude/memory/preferences/stack.md`:
+
+```markdown
+## Languages
+- Primary: TypeScript (bun)
+- Secondary: Python (uv)
+```
+
+### 3. Record Decisions
+
+Create `~/.claude/memory/decisions/my-decision.md`:
+
+```markdown
+# Decision: Use TypeScript for CLI
+
+## Context
+Need consistent tooling.
+
+## Decision
+TypeScript with Bun.
+
+## Rationale
+Fast, typed, npm ecosystem.
+```
 
 ## Philosophy
 
-Built on [Daniel Miessler's Kai system](https://github.com/danielmiessler/Personal_AI_Infrastructure) principles:
+Built on these principles:
 
-1. **System > Model** - Architecture matters more than AI
-2. **Text as Thought** - Markdown for knowledge storage
-3. **Build Once** - Reusable solutions
-4. **Context is King** - Right info at right time
+1. **System > Model** - Architecture matters more than raw AI
+2. **Skills Before Search** - Load expertise, don't search for "how to"
+3. **Delegate Research** - Agents gather, main context synthesizes
+4. **Code Before Prompts** - Write code to solve, prompts to orchestrate
+
+## Documentation
+
+- [Quick Start](.claude/documentation/01-getting-started/quick-start.md)
+- [Installation](.claude/documentation/01-getting-started/installation.md)
+- [System Architecture](.claude/documentation/03-architecture/system-design.md)
+- [Troubleshooting](.claude/documentation/08-faq/troubleshooting.md)
 
 ## Security
 
 - Local-first design (data stays on your machine)
-- Encrypted storage recommended for sensitive data
 - No API keys in repository
 - See [SECURITY.md](SECURITY.md) for vulnerability reporting
 
 ## Credits
 
-**Inspired by**: [Daniel Miessler's Kai](https://github.com/danielmiessler/Personal_AI_Infrastructure)
+**Inspired by**: [Daniel Miessler's Kai](https://github.com/danielmiessler/kai)
 
 **Thanks to**:
 - Daniel Miessler for Kai architecture
@@ -118,4 +191,4 @@ Built on [Daniel Miessler's Kai system](https://github.com/danielmiessler/Person
 
 ## License
 
-MIT - see [LICENSE](LICENSE) file
+MIT - see [LICENSE](LICENSE)
