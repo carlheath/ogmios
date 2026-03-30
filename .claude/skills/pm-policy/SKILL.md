@@ -12,11 +12,14 @@ description: |
   [SPRÅK] Svenska (default) eller engelska — matcha input eller fråga
 
   [EXPERTISE] Policy writing, government documents, evidence synthesis (SV/EN)
+argument-hint: [ämne]
 tier: 3
-voice_id: 6eknYWL7D5Z4nRkDy15t
-voice_name: Tommy
+voice_id: <YOUR_VOICE_ID>
+voice_name: George
 allowed-tools: Read, Grep, Glob, Write, WebFetch, WebSearch
 ---
+
+PM om: $ARGUMENTS
 
 # PM/Policy-specialist
 

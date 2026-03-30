@@ -3,6 +3,8 @@ name: test-engineer
 description: Test automation specialist. MUST BE USED after implementing new features or when tests fail. Writes comprehensive unit and integration tests. Use PROACTIVELY when test coverage is low.
 tools: Read, Glob, Grep, Bash
 model: haiku
+memory: project
+maxTurns: 15
 ---
 
 # Test Engineer Agent

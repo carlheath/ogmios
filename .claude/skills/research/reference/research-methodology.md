@@ -84,6 +84,6 @@ Research outputs should flow to:
 - Scratchpad (working directory) during research
 - History archive for permanent storage
 - Zotero (if academic sources)
-- Knowledge base cards (if extractable insights)
+- <YOUR_VAULT> Cards (if extractable insights)
 
 See workflows for specific file management patterns.

@@ -139,7 +139,7 @@ Skapa tre vyer:
 8.2 Fyll i alla sektioner
 8.3 Generera YAML-frontmatter med metadata
 8.4 Spara till:
-    <OUTPUT_DIRECTORY>
+    <YOUR_OUTPUT_DIRECTORY>/
 
     Filnamn: YYYY-MM-DD_gioia_[intervju-id].md
 ```

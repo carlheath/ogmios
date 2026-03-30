@@ -1,251 +1,246 @@
 {
-  "$schema": "https://cdn.jsdelivr.net/gh/anthropics/claude-code@main/schemas/settings.schema.json",
-  "//": "=================================================================",
-  "//": "PAI - Complete Settings Template",
-  "//": "Copy to: ~/.claude/settings.json",
-  "//": "Replace all <PLACEHOLDERS> with your actual values",
-  "//": "=================================================================",
-
-  "//": "=================================================================",
-  "//": "HOOKS CONFIGURATION - Event-driven automation",
-  "//": "These hooks load context, activate skills, and provide voice feedback",
-  "//": "=================================================================",
-
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "effortLevel": "high",
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true",
+    "DA": "<YOUR_AI_NAME>",
+    "DA_VOICE_ID": "<YOUR_ELEVENLABS_VOICE_ID>",
+    "PAI_DIR": "${HOME}/.claude",
+    "VOICE_SERVER_URL": "http://localhost:8888"
+  },
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "MultiEdit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "LS(*)",
+      "WebFetch(domain:*)",
+      "WebSearch",
+      "NotebookRead(*)",
+      "NotebookEdit(*)",
+      "TodoWrite(*)",
+      "ExitPlanMode(*)",
+      "Task(*)",
+      "mcp__*"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh repo edit --visibility:*)"
+    ],
+    "deny": [
+      "Read(~/.ssh/id_*)",
+      "Read(~/.aws/credentials)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf $HOME)",
+      "Bash(sudo rm -rf /)",
+      "Bash(sudo rm -rf /*)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
-        "description": "Load PAI.md core identity at session start",
         "hooks": [
           {
             "type": "command",
-            "command": "bun run ${PAI_DIR}/.claude/hooks/session-start.ts"
+            "command": "${PAI_DIR}/hooks/load-core-context.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/load-learnings.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/initialize-pai-session.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/load-mcp-registry.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SessionStart",
+            "async": true
           }
         ]
       }
     ],
-
     "UserPromptSubmit": [
       {
-        "description": "Load UFC context based on intent detection",
         "hooks": [
           {
             "type": "command",
-            "command": "bun run ${PAI_DIR}/.claude/hooks/load-ufc-context.ts"
-          }
-        ]
-      },
-      {
-        "description": "Automatically activate correct skill based on triggers",
-        "hooks": [
+            "command": "${PAI_DIR}/hooks/prompt-processor.ts"
+          },
           {
             "type": "command",
-            "command": "bun run ${PAI_DIR}/.claude/hooks/skill-activation.ts"
-          }
-        ]
-      }
-    ],
-
-    "Stop": [
-      {
-        "description": "Validate COMPLETED tag format",
-        "hooks": [
+            "command": "${PAI_DIR}/hooks/pipe-handler.ts"
+          },
           {
             "type": "command",
-            "command": "bun run ${PAI_DIR}/.claude/hooks/stop-validation.ts"
-          }
-        ]
-      },
-      {
-        "description": "Trigger voice feedback (if VOICE_ENABLED=true)",
-        "hooks": [
+            "command": "${PAI_DIR}/hooks/semantic-router.ts"
+          },
           {
             "type": "command",
-            "command": "bun run ${PAI_DIR}/.claude/hooks/stop-voice.ts"
+            "command": "${PAI_DIR}/hooks/signal-capture.ts",
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/update-tab-titles.ts",
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type UserPromptSubmit",
+            "async": true
           }
         ]
       }
     ],
-
     "PreToolUse": [
       {
-        "description": "Log tool usage for analytics (optional)",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "bun run ${PAI_DIR}/.claude/hooks/log-tool-use.ts"
+            "command": "${PAI_DIR}/hooks/security-validator.ts"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/smart-read-interceptor.ts"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PreToolUse",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PostToolUse",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/stop-hook.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type Stop",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/subagent-stop-hook.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SubagentStop",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-session-summary.ts",
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/extract-learnings.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/promote-learnings.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SessionEnd",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/context-compression-hook.ts"
+          },
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PreCompact",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/post-compact-validator.ts"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PAI_DIR}/hooks/stop-failure-logger.ts"
           }
         ]
       }
     ]
   },
-
-  "//": "=================================================================",
-  "//": "ENVIRONMENT VARIABLES",
-  "//": "=================================================================",
-
-  "env": {
-    "PAI_DIR": "${HOME}/.claude/.claude",
-    "VOICE_ENABLED": "true",
-    "VOICE_SERVER_URL": "http://localhost:8765",
-    "UFC_CONTEXT_DIR": "${HOME}/.claude/.claude/context",
-    "SKILLS_DIR": "${HOME}/.claude/.claude/skills",
-    "ELEVENLABS_API_KEY": "<YOUR_ELEVENLABS_API_KEY>"
-  },
-
-  "//": "=================================================================",
-  "//": "AUTO-APPROVE TOOLS",
-  "//": "Tools that don't require user approval for smoother workflow",
-  "//": "Add/remove based on your security preferences",
-  "//": "=================================================================",
-
-  "autoApprove": {
-    "description": "Auto-approve these tools for smoother workflow",
-    "tools": [
-      "Read",
-      "Write",
-      "Edit",
-      "Bash",
-      "Glob",
-      "Grep",
-      "WebFetch",
-      "WebSearch",
-      "TodoWrite",
-      "mcp__*"
-    ],
-    "allowedDomains": [
-      "github.com",
-      "stackoverflow.com",
-      "anthropic.com",
-      "claude.com",
-      "developer.mozilla.org",
-      "docs.python.org"
-    ]
-  },
-
-  "//": "=================================================================",
-  "//": "PROJECT SETTINGS",
-  "//": "Configure where Claude Code looks for projects and CLAUDE.md files",
-  "//": "=================================================================",
-
-  "projects": {
-    "defaultClaudeFile": "CLAUDE.md",
-    "searchPaths": [
-      "${HOME}/Projects",
-      "${HOME}/Documents/Projects"
-    ]
-  },
-
-  "//": "=================================================================",
-  "//": "VOICE CONFIGURATION (Optional)",
-  "//": "Requires ElevenLabs API key and voice-server running",
-  "//": "Get voices from: https://elevenlabs.io/voice-library",
-  "//": "=================================================================",
-
-  "voice": {
-    "enabled": true,
-    "defaultVoiceId": "<YOUR_DEFAULT_VOICE_ID>",
-    "voices": {
-      "engineering": {
-        "id": "<VOICE_ID_ENGINEERING>",
-        "name": "George Foster",
-        "accent": "British",
-        "description": "Male British voice for technical implementation"
-      },
-      "research": {
-        "id": "<VOICE_ID_RESEARCH>",
-        "name": "Dr. Alice Mitchell",
-        "accent": "British",
-        "description": "Female British voice for research tasks"
-      },
-      "architecture": {
-        "id": "<VOICE_ID_ARCHITECTURE>",
-        "name": "Dr. Emma Roberts",
-        "accent": "British",
-        "description": "Female British voice for architecture and design"
-      },
-      "swedish": {
-        "id": "<VOICE_ID_SWEDISH>",
-        "name": "Anna",
-        "accent": "Swedish",
-        "description": "Swedish voice for Swedish language responses"
-      }
-    }
-  },
-
-  "//": "=================================================================",
-  "//": "CONTEXT LOADING SETTINGS",
-  "//": "Configure UFC (Universal File-based Context) behavior",
-  "//": "=================================================================",
-
-  "context": {
-    "autoLoad": {
-      "PAI": true,
-      "UFC": true,
-      "projectContext": true
-    },
-    "tierLimits": {
-      "tier1": 5000,
-      "tier2": 50000,
-      "tier3": -1
-    }
-  },
-
-  "//": "=================================================================",
-  "//": "PREFERENCES",
-  "//": "Customize AI behavior and response style",
-  "//": "=================================================================",
-
-  "preferences": {
-    "language": "auto",
-    "codeStyle": "concise",
-    "emojiUsage": "minimal",
-    "responseFormat": "structured"
-  },
-
-  "//": "=================================================================",
-  "//": "SECURITY SETTINGS",
-  "//": "Configure security and privacy options",
-  "//": "=================================================================",
-
-  "security": {
-    "blockSensitiveFileWrite": true,
-    "warnOnPublicRepoCommit": true,
-    "encryptCredentials": true,
-    "allowedMCPServers": [
-      "github",
-      "zotero",
-      "n8n",
-      "playwright",
-      "ide"
-    ]
-  },
-
-  "//": "=================================================================",
-  "//": "LOGGING & ANALYTICS (Optional)",
-  "//": "Track tool usage and sessions for analytics",
-  "//": "=================================================================",
-
-  "logging": {
-    "enabled": true,
-    "logDir": "${HOME}/.claude/.claude/logs",
-    "logLevel": "info",
-    "logSessions": true,
-    "logToolUse": true
-  },
-
-  "//": "=================================================================",
-  "//": "SKILL SYSTEM CONFIGURATION",
-  "//": "Configure automatic skill activation behavior",
-  "//": "=================================================================",
-
-  "skills": {
-    "autoActivate": true,
-    "indexFile": "${HOME}/.claude/.claude/skills/SKILLS-INDEX.md",
-    "skillsDir": "${HOME}/.claude/.claude/skills",
-    "preferredSkills": [
-      "engineering",
-      "architecture",
-      "research"
-    ]
+  "statusLine": {
+    "type": "command",
+    "command": "bash ${PAI_DIR}/statusline-command.sh"
   }
 }

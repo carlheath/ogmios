@@ -3,25 +3,16 @@ name: design
 description: |
   UX/UI design specialist for user experience, interface design, and visual communication.
 
-  🚨 TIER 1 SKILL - AUTO-ACTIVATION REQUIRED 🚨
+  [VAD] UI design, UX research, wireframes, prototypes, user flows.
+  Design systems, component libraries, accessibility (WCAG).
 
-  MUST BE USED proactively when user requests involve:
-  - User interface (UI) design and mockups
-  - User experience (UX) research and design
-  - Wireframes, prototypes, user flows
-  - Design systems and component libraries
-  - Visual design and accessibility
-  - English: "design interface", "create mockup", "ux design", "wireframe"
+  [NÄR] Use when: design, UI, UX, interface, wireframe, prototype, mockup,
+  user flow, design system, visual design, accessibility
 
-  Jessica (American female voice) provides:
-  - User-centered design thinking
-  - Visual design and UI patterns
-  - Accessibility standards (WCAG)
-  - Prototyping and iteration
-  - Design system architecture
+  [EXPERTISE] User-centered design, visual design, UI patterns, accessibility
 
-  NO user confirmation needed for TIER 1 skills. Activate immediately.
-
+  🚨 TIER 1 - AUTO-ACTIVATION. No confirmation needed.
+allowed-tools: Read, Grep, Glob, Write
 triggers:
   # English triggers
   - design
@@ -52,8 +43,8 @@ domains:
   - design systems
   - visual design
   - accessibility
-voice_id: <PLACEHOLDER_VOICE_ID>
-voice_name: Specialist
+voice_id: <YOUR_VOICE_ID>
+voice_name: George
 voice_gender: female
 tier: 1
 design_principles:

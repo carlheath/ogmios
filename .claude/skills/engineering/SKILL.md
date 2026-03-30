@@ -3,25 +3,15 @@ name: engineering
 description: |
   Senior software engineering specialist for code implementation, debugging, and optimization.
 
-  🚨 TIER 1 SKILL - AUTO-ACTIVATION REQUIRED 🚨
+  [VAD] Full-stack development, debugging, performance optimization, test writing.
+  TypeScript (bun), Python (uv), JavaScript. Clean code, SOLID principles.
 
-  MUST BE USED proactively when user requests involve:
-  - Code implementation and feature development
-  - Bug fixing, debugging, error resolution
-  - Performance optimization and refactoring
-  - Test writing and quality assurance
-  - English: "build", "implement", "code", "fix bug", "debug", "optimize"
-  - Swedish: "kod", "implementera", "bygg", "fixa", "debugga", "optimera"
+  [NÄR] Use when: build, implement, code, fix bug, debug, optimize, refactor, test,
+  kod, implementera, bygg, fixa, debugga, optimera
 
-  Engineering Specialist (British male voice) provides:
-  - Full-stack development expertise
-  - TypeScript, Python, JavaScript mastery
-  - Clean code and SOLID principles
-  - Testing and debugging methodology
-  - Performance optimization techniques
+  [EXPERTISE] TypeScript, Python, web development, testing, clean code
 
-  NO user confirmation needed for TIER 1 skills. Activate immediately.
-
+  🚨 TIER 1 - AUTO-ACTIVATION. No confirmation needed.
 triggers:
   # English triggers
   - code
@@ -72,8 +62,8 @@ domains:
   - backend
   - frontend
   - api
-voice_id: <PLACEHOLDER_VOICE_ID>
-voice_name: Specialist
+voice_id: <YOUR_VOICE_ID>
+voice_name: George
 voice_gender: male
 tier: 1
 stack_preferences:

@@ -1,28 +1,26 @@
 {
   "mcpServers": {
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
     "github": {
-      "command": "bunx",
+      "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
       "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "<YOUR_GITHUB_TOKEN>"
+        "GITHUB_TOKEN": "<YOUR_GITHUB_TOKEN>"
       }
     },
-    "zotero": {
-      "command": "bunx",
-      "args": ["-y", "@inkdeep/zotero-mcp-server"],
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
       "env": {
-        "ZOTERO_LIBRARY_TYPE": "user",
-        "ZOTERO_USER_ID": "<YOUR_ZOTERO_USER_ID>",
-        "ZOTERO_API_KEY": "<YOUR_ZOTERO_API_KEY>"
+        "MEMORY_FILE_PATH": "${HOME}/.claude/memory/knowledge-graph.jsonl"
       }
     },
-    "n8n": {
-      "command": "bunx",
-      "args": ["-y", "@n8n/mcp"],
-      "env": {
-        "N8N_API_URL": "https://your-n8n-instance.com/api/v1",
-        "N8N_API_KEY": "<YOUR_N8N_API_KEY>"
-      }
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@context7/mcp-server"]
     }
   }
 }

@@ -1,27 +1,23 @@
-# Learnings
+# Learnings Pipeline
 
-Capture patterns, mistakes, and optimizations here.
+## Files
 
-## Template
+| File | Purpose | Written by |
+|------|---------|-----------|
+| signals.jsonl | Raw feedback signals from sessions | signal-capture.ts hook |
+| auto-extracted.md | Patterns extracted from transcripts | extract-learnings.ts hook |
+| learning-usage.json | Usage count per learning | load-learnings.ts hook |
 
-```markdown
-# Learning: [Title]
+## Pipeline
 
-**Date:** YYYY-MM-DD
-**Category:** Pattern | Mistake | Optimization
-
-## What Happened
-Describe the situation.
-
-## What Worked / What Failed
-Key insight or failure mode.
-
-## Takeaway
-How to apply this in the future.
+```
+User feedback during session
+  → signal-capture.ts captures to signals.jsonl
+  → extract-learnings.ts extracts patterns to auto-extracted.md
+  → load-learnings.ts loads relevant learnings per session, tracks usage
+  → promote-learnings.ts promotes (2+ uses) to SYSTEM/PATTERNS.md
 ```
 
-## Categories
+## Manual Review
 
-- **Pattern**: Something that works well, repeat it
-- **Mistake**: Something that failed, avoid it
-- **Optimization**: Something that improved performance/quality
+Run `~/.claude/scripts/weekly-learnings-review.sh` for a curated review.

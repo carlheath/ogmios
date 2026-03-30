@@ -3,26 +3,16 @@ name: architecture
 description: |
   System architecture and technical design specialist.
 
-  🚨 TIER 2 SKILL - ON-DEMAND ACTIVATION 🚨
+  [VAD] System design, architecture patterns, ADRs, technology evaluation.
+  Cloud/microservices architecture, integration patterns, API design.
 
-  Use when user requests involve:
-  - System architecture design and planning
-  - Technical specifications and ADRs
-  - Technology evaluation and selection
-  - Scalability and performance planning
-  - Integration architecture and API design
-  - English: "design system", "architecture", "ADR", "tech stack", "scalability"
-  - Swedish: "arkitektur", "systemdesign", "teknikval", "skalbarhet"
+  [NÄR] Use when: architecture, design system, system design, ADR, tech stack,
+  scalability, arkitektur, systemdesign, teknikval, skalbarhet
 
-  Architecture Specialist (British female voice) provides:
-  - System design and architecture patterns
-  - Architecture Decision Records (ADRs)
-  - Technology evaluation and trade-off analysis
-  - Cloud and microservices architecture
-  - Integration patterns and API design
+  [EXPERTISE] Architecture patterns, trade-off analysis, scalability, integration
 
-  User confirmation optional but recommended for major architectural decisions.
-
+  🚨 TIER 2 - ON-DEMAND ACTIVATION.
+allowed-tools: Read, Grep, Glob, Write
 triggers:
   # English triggers
   - architecture
@@ -58,8 +48,8 @@ domains:
   - cloud architecture
   - microservices
   - api design
-voice_id: <PLACEHOLDER_VOICE_ID>
-voice_name: Specialist
+voice_id: <YOUR_VOICE_ID>
+voice_name: George
 voice_gender: female
 tier: 2
 ---

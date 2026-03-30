@@ -1,284 +1,117 @@
 #!/usr/bin/env bun
 
 /**
- * stop-hook.ts - Voice notification and tab title updater
+ * Stop hook — Voice notification + tab title on session end
  *
- * Runs at session stop to:
- * 1. Extract completion message from transcript
- * 2. Send voice notification to ElevenLabs server
- * 3. Update terminal tab title with task summary
- *
- * Based on PAI system (Daniel Miessler's Kai architecture)
- * SANITIZED VERSION - Replace voice IDs and configure for your needs
+ * Orchestrator that uses utils/ for all heavy lifting:
+ * - Reads stdin for transcript path
+ * - Parses transcript for completion markers
+ * - Sends voice notification
+ * - Sets terminal tab title
  */
 
-import { readFileSync } from 'fs';
-import { getVoiceId } from './lib/voice-mappings.ts';
-import { extractCompletionTags, readLastExchange } from './lib/hook-utils.ts';
-import { validateTranscriptPath } from './lib/validation.ts';
-
-// ============================================================================
-// CONFIGURATION
-// ============================================================================
-
-const VOICE_SERVER_URL = 'http://localhost:8888/notify';  // ElevenLabs voice server
-
-/**
- * Generate 4-word tab title summarizing what was done
- */
-function generateTabTitle(prompt: string, completedLine?: string): string {
-  // If we have a completed line, try to use it for a better summary
-  if (completedLine) {
-    const cleanCompleted = completedLine
-      .replace(/\*+/g, '')
-      .replace(/\[.*?\]/g, '')
-      .replace(/COMPLETED:\s*/gi, '')
-      .trim();
-
-    // Extract meaningful words from the completed line
-    const completedWords = cleanCompleted.split(/\s+/)
-      .filter(word => word.length > 2 &&
-        !['the', 'and', 'but', 'for', 'are', 'with', 'this', 'that', 'completed'].includes(word.toLowerCase()))
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
-
-    if (completedWords.length >= 2) {
-      // Build a 4-word summary from completed line
-      const summary = completedWords.slice(0, 4);
-      while (summary.length < 4) {
-        summary.push('Done');
-      }
-      return summary.slice(0, 4).join(' ');
-    }
-  }
-
-  // Fall back to parsing the prompt
-  const cleanPrompt = prompt.replace(/[^\w\s]/g, ' ').trim();
-  const words = cleanPrompt.split(/\s+/).filter(word =>
-    word.length > 2 &&
-    !['the', 'and', 'but', 'for', 'are', 'with', 'this', 'that'].includes(word.toLowerCase())
-  );
-
-  const lowerPrompt = prompt.toLowerCase();
-
-  // Find action verb if present
-  const actionVerbs = ['test', 'rename', 'fix', 'debug', 'research', 'write', 'create', 'make', 'build', 'implement', 'analyze', 'review', 'update', 'modify', 'generate', 'develop', 'design'];
-
-  let titleWords = [];
-
-  // Check for action verb
-  for (const verb of actionVerbs) {
-    if (lowerPrompt.includes(verb)) {
-      // Convert to past tense for summary
-      let pastTense = verb;
-      if (verb === 'write') pastTense = 'Wrote';
-      else if (verb === 'make') pastTense = 'Made';
-      else if (verb.endsWith('e')) pastTense = verb.charAt(0).toUpperCase() + verb.slice(1, -1) + 'ed';
-      else pastTense = verb.charAt(0).toUpperCase() + verb.slice(1) + 'ed';
-
-      titleWords.push(pastTense);
-      break;
-    }
-  }
-
-  // Add most meaningful remaining words
-  const remainingWords = words
-    .filter(word => !actionVerbs.includes(word.toLowerCase()))
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
-
-  // Fill up to 4 words total
-  for (const word of remainingWords) {
-    if (titleWords.length < 4) {
-      titleWords.push(word);
-    } else {
-      break;
-    }
-  }
-
-  // If we don't have enough words, add generic ones
-  if (titleWords.length === 0) titleWords.push('Completed');
-  if (titleWords.length === 1) titleWords.push('Task');
-  if (titleWords.length === 2) titleWords.push('Successfully');
-  if (titleWords.length === 3) titleWords.push('Done');
-
-  return titleWords.slice(0, 4).join(' ');
-}
-
-/**
- * Set terminal tab title (works with most terminals)
- */
-function setTerminalTabTitle(title: string): void {
-  const term = process.env.TERM || '';
-
-  // Send to stderr to bypass potential output filtering
-  if (term.includes('ghostty')) {
-    // Ghostty-specific sequences
-    process.stderr.write(`\x1b]2;${title}\x07`);
-    process.stderr.write(`\x1b]0;${title}\x07`);
-  } else if (term.includes('kitty')) {
-    // Kitty-specific sequences
-    process.stderr.write(`\x1b]0;${title}\x07`);
-    process.stderr.write(`\x1b]2;${title}\x07`);
-    process.stderr.write(`\x1b]30;${title}\x07`);
-  } else {
-    // Generic sequences for other terminals
-    process.stderr.write(`\x1b]0;${title}\x07`);
-    process.stderr.write(`\x1b]2;${title}\x07`);
-  }
-}
-
-/**
- * Generate intelligent response - prioritizes custom COMPLETED messages
- */
-function generateIntelligentResponse(userQuery: string, assistantResponse: string, completedLine: string): string {
-  // Clean the completed line
-  const cleanCompleted = completedLine
-    .replace(/\*+/g, '')
-    .replace(/\[.*?\]/g, '')
-    .trim();
-
-  // If the completed line has meaningful custom content (not generic), use it
-  const genericPhrases = [
-    'completed successfully',
-    'task completed',
-    'done successfully',
-    'finished successfully',
-    'completed the task',
-    'completed your request'
-  ];
-
-  const isGenericCompleted = genericPhrases.some(phrase =>
-    cleanCompleted.toLowerCase() === phrase ||
-    cleanCompleted.toLowerCase() === `${phrase}.`
-  );
-
-  // If we have a custom, non-generic completed message, prefer it
-  if (!isGenericCompleted && cleanCompleted.length > 10) {
-    return cleanCompleted;
-  }
-
-  // For simple acknowledgments
-  const queryLC = userQuery.toLowerCase();
-  if (queryLC.match(/^(thank|thanks|awesome|great|good job|well done)[\s!?.]*$/i)) {
-    return "You're welcome!";
-  }
-
-  // For all other cases, use the actual completed message
-  return cleanCompleted;
-}
+import { readStdinJson } from './utils/stdin-reader.ts';
+import { parseTranscript } from './utils/transcript-parser.ts';
+import { extractFromAssistantText, extractFromAgentOutput } from './utils/completion-extractor.ts';
+import { generateIntelligentResponse } from './utils/intelligent-response.ts';
+import { generateTabTitle, setTabTitle } from './utils/tab-title.ts';
+import { sendVoiceNotification } from './utils/voice-notify.ts';
 
 async function main() {
-  // Log that hook was triggered
   const timestamp = new Date().toISOString();
   console.error(`\n🎬 STOP-HOOK TRIGGERED AT ${timestamp}`);
 
-  // Get input
-  let input = '';
-  const decoder = new TextDecoder();
-  const reader = Bun.stdin.stream().getReader();
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      input += decoder.decode(value, { stream: true });
-    }
-  } catch (e) {
-    console.error(`❌ Error reading input: ${e}`);
-    process.exit(0);
-  }
-
-  if (!input) {
-    console.error('❌ No input received');
-    process.exit(0);
-  }
-
-  let transcriptPath;
-  try {
-    const parsed = JSON.parse(input);
-    transcriptPath = parsed.transcript_path;
-    console.error(`📁 Transcript path: ${transcriptPath}`);
-  } catch (e) {
-    console.error(`❌ Error parsing input JSON: ${e}`);
-    process.exit(0);
-  }
-
-  if (!transcriptPath) {
+  // 1. Read input
+  const input = await readStdinJson();
+  if (!input?.transcript_path) {
     console.error('❌ No transcript_path in input');
     process.exit(0);
   }
+  console.error(`📁 Transcript path: ${input.transcript_path}`);
 
-  // Read the transcript
-  try {
-    const safeTranscriptPath = validateTranscriptPath(transcriptPath);
-    const { lastUserPrompt, lastAssistantResponse } = readLastExchange(safeTranscriptPath);
+  // 2. Parse transcript
+  const parsed = parseTranscript(input.transcript_path);
+  if (!parsed) process.exit(0);
+  console.error(`📜 Transcript loaded: ${parsed.lines.length} lines`);
 
-    if (!lastUserPrompt || !lastAssistantResponse) {
-      console.error('❌ No user prompt or assistant response found');
-      process.exit(0);
+  // 3. Extract completion message
+  let message = '';
+  let agentType = parsed.agentTask.agentType;
+
+  // Check assistant response for completion markers
+  const entry = parsed.lastCompletedEntry || parsed.lastTextEntry;
+  if (entry?.message?.content) {
+    const content = entry.message.content.map((c) => c.text || '').join(' ');
+    const result = extractFromAssistantText(content);
+
+    if (result.message && result.isCustom) {
+      message = result.message;
+      console.error(`🗣️ CUSTOM VOICE: ${message}`);
+    } else if (result.message && !parsed.agentTask.isAgentTask) {
+      message = generateIntelligentResponse(parsed.lastUserQuery, content, result.message);
+      console.error(`🎯 INTELLIGENT: ${message}`);
+    } else if (!result.message && !parsed.agentTask.isAgentTask) {
+      // No COMPLETED line found — warn
+      console.error('');
+      console.error('⚠️ ========================================');
+      console.error('⚠️ NO COMPLETION MARKER FOUND');
+      console.error('⚠️ ========================================');
+      console.error('⚠️ Voice system cannot function without completion markers!');
+      console.error('💡 <YOUR_AI_NAME> should include:');
+      console.error('   🎯 COMPLETED: [SKILL:name] [Task description]');
+      console.error('   🗣️ CUSTOM COMPLETED: [SKILL:name] [Voice response]');
+      console.error('⚠️ ========================================');
+      console.error('');
     }
+  }
 
-    console.error(`📝 User prompt: ${lastUserPrompt.substring(0, 100)}...`);
+  // If no message yet and an agent was used, check agent output
+  if (!message && parsed.agentTask.isAgentTask && parsed.agentTask.taskResult) {
+    const agentResult = extractFromAgentOutput(parsed.agentTask.taskResult);
+    if (agentResult.message) {
+      if (agentResult.isCustom) {
+        message = agentResult.message;
+        console.error(`🗣️ AGENT CUSTOM VOICE (fallback): ${message}`);
+      } else {
+        message = generateIntelligentResponse(
+          parsed.lastUserQuery,
+          parsed.agentTask.taskResult,
+          agentResult.message
+        );
+        console.error(`🎯 AGENT INTELLIGENT (fallback): ${message}`);
+      }
+      if (agentResult.agentType) agentType = agentResult.agentType;
+    }
+  }
 
-    // Extract completion tags
-    const { hasCustomCompletedTag, customCompletedContent, hasCompletedTag, completedContent, hasSkillTag, skillUsed } = extractCompletionTags(lastAssistantResponse);
+  // 4. Send voice notification
+  if (message) {
+    await sendVoiceNotification(message, agentType);
+  }
 
-    // Generate message for voice notification
-    let message = '';
+  // 5. Set tab title
+  let tabTitle = message || '';
 
-    // Prioritize CUSTOM COMPLETED (voice-optimized)
-    if (hasCustomCompletedTag && customCompletedContent) {
-      const cleanCustom = customCompletedContent
-        .replace(/\[.*?\]/g, '')
-        .replace(/\*+/g, '')
-        .trim();
-
-      const wordCount = cleanCustom.split(/\s+/).length;
-      if (wordCount <= 8) {
-        message = cleanCustom;
-        console.error(`🗣️ CUSTOM VOICE: ${message}`);
+  if (!tabTitle && parsed.lastUserQuery) {
+    // Try extracting from last assistant response
+    if (parsed.lastAssistantContent) {
+      const match = parsed.lastAssistantContent.match(/🎯\s*\*{0,2}COMPLETED:?\*{0,2}\s*(.+?)(?:\n|$)/im);
+      if (match) {
+        tabTitle = match[1].trim().replace(/\*+/g, '').replace(/\[.*?\]/g, '').trim();
       }
     }
 
-    // Fall back to regular COMPLETED
-    if (!message && hasCompletedTag && completedContent) {
-      message = generateIntelligentResponse(lastUserPrompt, lastAssistantResponse, completedContent);
-      console.error(`🎯 INTELLIGENT: ${message}`);
+    if (!tabTitle) {
+      tabTitle = generateTabTitle(parsed.lastUserQuery, '');
     }
-
-    // Send voice notification if we have a message
-    if (message) {
-      // Determine voice ID (use skill voice if present, otherwise assistant voice)
-      const voiceId = getVoiceId(skillUsed, lastUserPrompt);
-
-      const payload = {
-        message: message,
-        voice_id: voiceId
-      };
-
-      await fetch(VOICE_SERVER_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch((err) => {
-        console.error(`🐛 Voice server error: ${err}`);
-      });
-
-      console.error(`🔊 Voice notification sent: "${message}" with voice ID: ${voiceId}`);
-    }
-
-    // Set tab title
-    const tabTitle = message || generateTabTitle(lastUserPrompt, completedContent || '');
-    if (tabTitle) {
-      setTerminalTabTitle(tabTitle);
-      console.error(`🏷️ Tab title set to: "${tabTitle}"`);
-    }
-
-    console.error(`🎬 STOP-HOOK COMPLETED SUCCESSFULLY at ${new Date().toISOString()}\n`);
-
-  } catch (e) {
-    console.error(`❌ Error processing transcript: ${e}`);
-    process.exit(0);
   }
+
+  setTabTitle(tabTitle);
+
+  // 6. Done
+  console.error(`📝 User query: ${parsed.lastUserQuery || 'No query found'}`);
+  console.error(`✅ Message: ${message || 'No completion message'}`);
+  console.error(`🎬 STOP-HOOK COMPLETED SUCCESSFULLY at ${new Date().toISOString()}\n`);
 }
 
 main().catch(() => {});

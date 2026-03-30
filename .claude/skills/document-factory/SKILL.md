@@ -11,6 +11,7 @@ description: |
 
   [EXPERTISE] Document architecture, structured formats, stakeholder communication
 allowed-tools: Read, Grep, Glob, Write
+disable-model-invocation: true
 ---
 
 # Document Factory

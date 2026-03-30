@@ -11,6 +11,7 @@ description: |
 
   [EXPERTISE] Visual analysis, geographic indicators, verification strategies
 allowed-tools: Read, Grep, Glob, WebFetch, WebSearch
+disable-model-invocation: true
 ---
 
 # Geolocation Reasoning

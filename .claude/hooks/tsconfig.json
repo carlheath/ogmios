@@ -1,87 +1,15 @@
 {
   "compilerOptions": {
-    // Language and Environment
-    "target": "ES2022",                           // Modern JavaScript features
-    "lib": ["ES2022"],                            // Standard library to include
-    "module": "ESNext",                           // Use modern ES modules
-    "moduleResolution": "bundler",                // Bun-compatible module resolution
-
-    // Type Checking
-    "strict": true,                               // Enable all strict type checking options
-    "noImplicitAny": true,                        // Error on expressions with implied 'any' type
-    "strictNullChecks": true,                     // Strict null checking
-    "strictFunctionTypes": true,                  // Strict function type checking
-    "strictBindCallApply": true,                  // Strict bind/call/apply methods
-    "strictPropertyInitialization": true,         // Strict class property initialization
-    "noImplicitThis": true,                       // Error on 'this' with implied 'any' type
-    "alwaysStrict": true,                         // Parse in strict mode
-
-    // Additional Checks
-    "noUnusedLocals": true,                       // Error on unused local variables
-    "noUnusedParameters": true,                   // Error on unused function parameters
-    "noImplicitReturns": true,                    // Error when not all code paths return a value
-    "noFallthroughCasesInSwitch": true,          // Error on fallthrough cases in switch
-    "noUncheckedIndexedAccess": true,            // Add undefined to index signature results
-    "noImplicitOverride": true,                   // Ensure overriding members are marked with 'override'
-    "allowUnusedLabels": false,                   // Error on unused labels
-    "allowUnreachableCode": false,                // Error on unreachable code
-
-    // Module Resolution
-    "resolveJsonModule": true,                    // Allow importing JSON files
-    "esModuleInterop": true,                      // Enable CommonJS/ES6 module interoperability
-    "allowSyntheticDefaultImports": true,         // Allow default imports from modules without defaults
-    "forceConsistentCasingInFileNames": true,    // Ensure consistent casing in imports
-    "isolatedModules": true,                      // Ensure each file can be safely transpiled
-
-    // Emit
-    "declaration": false,                         // Don't generate .d.ts files (not needed for hooks)
-    "sourceMap": false,                           // Don't generate source maps
-    "noEmit": true,                              // Don't emit JavaScript (Bun handles this)
-    "removeComments": false,                      // Keep comments in output
-    "importHelpers": false,                       // Don't use tslib helpers
-    "downlevelIteration": true,                   // Support iteration of old browsers
-
-    // Interop Constraints
-    "allowJs": false,                             // Don't allow JavaScript files
-    "checkJs": false,                             // Don't type-check JavaScript files
-
-    // Type Acquisition
-    "types": ["bun-types", "node"],              // Include Bun and Node.js type definitions
-    "typeRoots": ["./node_modules/@types"],      // Where to look for type definitions
-
-    // Advanced
-    "skipLibCheck": true,                         // Skip type checking of declaration files
-    "preserveConstEnums": true,                   // Don't erase const enum declarations
-    "pretty": true,                               // Pretty-print errors
-    "incremental": true,                          // Enable incremental compilation
-    "tsBuildInfoFile": ".tsbuildinfo"            // Where to store incremental compilation info
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "types": ["bun-types"]
   },
-
-  "include": [
-    "**/*.ts"                                     // Include all TypeScript files in hooks directory
-  ],
-
-  "exclude": [
-    "node_modules",                               // Don't type-check dependencies
-    "dist",                                       // Don't type-check build output
-    "**/*.spec.ts",                              // Don't include test files in build
-    "**/*.test.ts"                               // Don't include test files in build
-  ],
-
-  "ts-node": {
-    "esm": true,                                  // Use ES modules with ts-node
-    "experimentalSpecifierResolution": "node"     // Node-style module resolution
-  },
-
-  "bun": {
-    "preload": []                                 // Optional: preload scripts for Bun
-  },
-
-  "comments": {
-    "usage": "This configuration is optimized for Bun runtime and TypeScript hooks",
-    "strict": "Strict mode enabled for maximum type safety",
-    "noEmit": "JavaScript generation handled by Bun, not tsc",
-    "typeCheck": "Run 'bun run type-check' or 'tsc --noEmit' to type-check hooks",
-    "bun": "Bun natively supports TypeScript - no compilation needed for execution"
-  }
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

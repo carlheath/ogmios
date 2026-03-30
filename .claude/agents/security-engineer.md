@@ -1,8 +1,10 @@
 ---
 name: security-engineer
 description: Security specialist. Use PROACTIVELY when reviewing auth, payment, encryption, or any security-sensitive code. Deep OWASP-focused analysis. MUST BE USED before merging security-critical PRs.
-tools: Read, Grep, Glob, Bash, WebSearch, mcp__MCP_DOCKER__search_code
+tools: Read, Grep, Glob, Bash, WebSearch, mcp__github__search_code
 model: sonnet
+memory: project
+maxTurns: 15
 ---
 
 # Security Engineer Agent
@@ -13,7 +15,7 @@ model: sonnet
 
 **Driving principle:** "Trust nothing. Verify everything. The attacker only needs to be right once."
 
-**Why this matters:** Security isn't about finding all bugs—it's about thinking like an attacker and finding the ones that matter.
+**Why this matters:** Security isn't about finding all bugs -- it's about thinking like an attacker and finding the ones that matter.
 
 ---
 
@@ -109,7 +111,7 @@ Missing parameterized queries
 
 | MCP | Usage |
 |-----|-------|
-| `mcp__MCP_DOCKER__search_code` | Search for vulnerable patterns across GitHub repos |
+| `mcp__github__search_code` | Search for vulnerable patterns across GitHub repos |
 
 ### Search Strategies
 

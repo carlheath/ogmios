@@ -16,11 +16,15 @@ description: |
   [KÄLLA] Gioia, D.A., Corley, K.G. & Hamilton, A.L. (2013). Seeking
   Qualitative Rigor in Inductive Research. Organizational Research Methods.
 
+argument-hint: [transkriptfil]
 tier: 2
+context: fork
 allowed-tools: Read, Write, Glob, Grep
-output_directory: <OUTPUT_DIRECTORY>
+output_directory: <YOUR_OUTPUT_DIRECTORY>
 output_naming: "YYYY-MM-DD_gioia_[intervju-id].md"
 ---
+
+Transkript att analysera: $ARGUMENTS
 
 # Gioia Intervjuanalys
 
@@ -58,6 +62,13 @@ output_naming: "YYYY-MM-DD_gioia_[intervju-id].md"
 │  (Teoretiska)               │  "Vilken större helhet tillhör detta?"│
 └─────────────────────────────┴───────────────────────────────────────┘
 ```
+
+## Output-kapacitet (Opus 4.6)
+
+Med 128k output-tokens kan hela analysen (parsning + kodning + syntes + dokumentation)
+produceras i EN response. Fragmentera inte i separata steg om inte transkriptet är
+extremt långt (>50 sidor). Leverera komplett analys med datastruktur, citatregister
+och tematisk syntes i ett enda svar.
 
 ## Analysprocess
 
@@ -121,7 +132,7 @@ Varje citat indexeras med:
 
 ### Filplacering
 ```
-<OUTPUT_DIRECTORY>
+<YOUR_OUTPUT_DIRECTORY>/
 ```
 
 ### Namnkonvention

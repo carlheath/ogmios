@@ -13,6 +13,7 @@ description: |
   - Converted markdown is 95-99% smaller
   - Summary versions are 99.9% smaller
   - Cached versions reuse across sessions
+disable-model-invocation: true
 ---
 
 # Smart Document Pipeline

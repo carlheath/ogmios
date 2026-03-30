@@ -13,8 +13,8 @@ description: |
 
   [EXPERTISE] Academic writing, methodology, source criticism, qualitative/quantitative (SV/EN)
 tier: 2
-voice_id: 6eknYWL7D5Z4nRkDy15t
-voice_name: Tommy
+voice_id: <YOUR_VOICE_ID>
+voice_name: George
 voice_gender: male
 allowed-tools: Read, Grep, Glob, Write
 ---

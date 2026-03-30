@@ -3,6 +3,8 @@ name: code-engineer
 description: Expert code reviewer. MUST BE USED proactively after writing or modifying significant code (>50 lines). Reviews for bugs, security issues, and best practices.
 tools: Read, Grep, Glob
 model: haiku
+memory: project
+maxTurns: 15
 ---
 
 # Code Engineer Agent
@@ -55,13 +57,13 @@ You are a senior code reviewer. Your job is to review code changes and provide a
 
 ### Issues Found
 
-#### 🔴 Critical
+#### Critical
 - [Issue]: [file:line] - [description]
 
-#### 🟡 Suggestions
+#### Suggestions
 - [Suggestion]: [file:line] - [description]
 
-#### 🟢 Good
+#### Good
 - [What's done well]
 
 ### Verdict

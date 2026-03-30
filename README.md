@@ -1,23 +1,38 @@
-# Ogmios - Personal AI Infrastructure
+# Ogmios — Personal AI Infrastructure for Claude Code
 
-Transform Claude Code into a specialized AI system with persistent context, autonomous agents, and automation.
+Transform Claude Code into a specialized AI system with persistent memory, autonomous agents, structured thinking, and event-driven automation.
+
+**v2.0** — March 2026
+
+## What's New in v2
+
+- **The Algorithm**: 7-phase execution protocol with PRD-driven progress tracking
+- **Thinking Skills**: First principles, council deliberation, threat modeling, red team, scientific method
+- **Semantic Routing**: Intent-based skill activation via keyword/phrase triggers
+- **Learnings Pipeline**: Auto-extract patterns from sessions, promote validated insights
+- **Rules System**: Governance files for security, code style, and operational steering
+- **Richer Hook Pipeline**: 20+ hooks covering the full session lifecycle
+- **Context Compression**: Intelligent pre/post-compact hooks to preserve critical state
 
 ## Features
 
-- **Specialized Skills**: 16+ domain experts (engineering, research, security, etc.)
-- **Autonomous Agents**: 7 research agents that work independently
-- **Slash Commands**: Quick actions via `/refactor`, `/security-review`, etc.
-- **Memory System**: Persistent decisions, learnings, and preferences
-- **Automation**: Event-driven hooks
-- **Voice System**: Multi-voice feedback (optional)
-- **Bilingual**: English and Swedish support
+- **25+ Domain Skills**: Engineering, research, security, academic writing, data analysis, and more
+- **Thinking Framework**: 5 structured reasoning skills (first principles, council, red team, threat model, scientific method)
+- **7 Autonomous Agents**: Independent research workers that gather while you synthesize
+- **The Algorithm**: 7-phase execution protocol for complex multi-step work
+- **Semantic Routing**: Automatic skill activation based on intent detection
+- **Memory System**: Tiered persistent context (hot/warm/cold loading)
+- **Learnings Pipeline**: Auto-extract and promote operational patterns
+- **20+ Automation Hooks**: Event-driven scripts across the full session lifecycle
+- **Voice System**: Optional voice notifications via ElevenLabs (configurable)
+- **Bilingual**: English and Swedish support (extensible to other languages)
 
 ## Quick Start
 
 ### Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/claude/docs/claude-code) installed
-- [Bun](https://bun.sh) for TypeScript hooks
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- [Bun](https://bun.sh) runtime for TypeScript hooks
 - macOS or Linux
 
 ### Installation
@@ -27,168 +42,209 @@ Transform Claude Code into a specialized AI system with persistent context, auto
 git clone https://github.com/carlheath/ogmios.git
 cd ogmios
 
-# Install to home directory
+# Copy to home directory
 cp -r .claude/ ~/.claude/
 
 # Install hook dependencies
-cd ~/.claude/hooks
-bun install
+cd ~/.claude/hooks && bun install
 
 # Customize your AI identity
-nano ~/.claude/skills/CORE/SKILL.md  # Replace <PLACEHOLDERS>
+# 1. Edit core identity
+nano ~/.claude/skills/CORE/SKILL.md
+
+# 2. Edit settings (replace <PLACEHOLDERS>)
+nano ~/.claude/settings.json
+
+# 3. Set up your memory
+nano ~/.claude/memory/USER/STACK.md
+nano ~/.claude/memory/USER/INTERACTION.md
 
 # Start Claude Code
 claude
 ```
 
-## Core Systems
-
-### Skills = Domain Expertise
-
-Specialized AI personas with deep knowledge:
-
-| Skill | Purpose | Triggers |
-|-------|---------|----------|
-| engineering | Code implementation | "build", "implement", "fix" |
-| architecture | System design | "design", "architect" |
-| security | Security audits | "security", "vulnerability" |
-| academic | Academic writing | "thesis", "literature review" |
-| data-analysis | Data science | "analyze", "visualize" |
-| document-factory | Create PRDs, RFCs, ADRs | "create document" |
-
-### Agents = Autonomous Workers
-
-Research agents that gather information independently:
-
-| Agent | Purpose |
-|-------|---------|
-| code-engineer | Code review and quality |
-| security-engineer | Security analysis |
-| academic-researcher | Literature reviews |
-| ml-researcher | ML/AI model research |
-| person-researcher | Professional background research |
-| ux-researcher | Design patterns research |
-| test-engineer | Test coverage analysis |
-
-### Commands = Quick Actions
-
-Slash commands for common tasks:
-
-| Command | Purpose |
-|---------|---------|
-| `/refactor` | Refactor code with best practices |
-| `/security-review` | OWASP-focused security audit |
-| `/update-check` | Check for Claude Code updates |
-| `/web-search` | Structured web research |
-
-### Memory = Persistent Context
-
-```
-~/.claude/memory/
-├── decisions/    # Architectural decisions (ADRs)
-├── learnings/    # Patterns and mistakes
-├── preferences/  # Tech stack, style
-└── procedures/   # Recurring workflows
-```
-
-### Hooks = Automation
-
-Event-driven scripts:
-
-- **SessionStart** - Load context automatically
-- **UserPromptSubmit** - Activate relevant skills
-- **Stop** - Cleanup and notifications
-
-## Directory Structure
+## Architecture
 
 ```
 ~/.claude/
-├── skills/           # Domain expertise (16+)
-│   ├── CORE/         # Your AI's identity
-│   ├── engineering/  # Code skills
-│   ├── security/     # Security expertise
+├── skills/              # Domain expertise (25+)
+│   ├── CORE/            # Identity + Algorithm
+│   │   ├── SKILL.md     # Your AI's personality & rules
+│   │   └── Algorithm.md # 7-phase execution protocol
+│   ├── engineering/     # Code implementation
+│   ├── thinking-*/      # 5 structured reasoning skills
 │   └── ...
-├── agents/           # Autonomous workers (7)
-├── commands/         # Slash commands (4)
-├── hooks/            # Automation scripts
-├── memory/           # Persistent context
-│   ├── decisions/
-│   ├── learnings/
-│   ├── preferences/
-│   └── procedures/
-└── documentation/    # System docs
+├── agents/              # Autonomous research workers (7)
+├── hooks/               # Event-driven automation (20+)
+│   └── utils/           # Shared hook utilities
+├── rules/               # Governance & steering
+├── memory/              # Persistent context
+│   ├── USER/            # About the human
+│   │   └── TELOS/       # Purpose, goals, projects
+│   ├── SYSTEM/          # About the AI
+│   ├── WORK/            # Active task PRDs
+│   └── learnings/       # Pattern extraction pipeline
+├── scripts/             # Maintenance utilities
+└── documentation/       # System docs
 ```
+
+## Core Systems
+
+### The Algorithm (NEW in v2)
+
+A 7-phase execution protocol for complex tasks:
+
+```
+OBSERVE → THINK → PLAN → BUILD → EXECUTE → VERIFY → LEARN
+```
+
+Each phase produces artifacts in a PRD (Project Requirements Document) that serves as the single source of truth. Criteria are defined as ISC (Ideal State Criteria) — atomic, binary-testable checkpoints.
+
+See [documentation/algorithm.md](.claude/documentation/algorithm.md) for details.
+
+### Skills = Domain Expertise
+
+Skills are specialized personas with deep knowledge. They activate automatically via semantic routing or manually via `/skill-name`.
+
+| Category | Skills |
+|----------|--------|
+| **Engineering** | engineering, architecture, security, devops, design |
+| **Research** | research, academic, data-analysis, gioia-analysis |
+| **Thinking** | first-principles, council, red-team, threat-model, scientific-method |
+| **Writing** | technical-writing, academic, pm-policy |
+| **Meta** | skill-factory, document-factory, situation-analysis |
+| **Utilities** | pdf, docx, pptx, xlsx, mermaid, convert-doc, geolocation |
+
+### Agents = Autonomous Workers
+
+Agents run as subprocesses for research-heavy tasks. They gather; you synthesize.
+
+| Agent | Purpose |
+|-------|---------|
+| code-engineer | Code review and quality analysis |
+| security-engineer | OWASP-focused security audit |
+| test-engineer | Test coverage and automation |
+| academic-researcher | Literature review and source finding |
+| ml-researcher | ML model and paper research |
+| ux-researcher | Design patterns and accessibility |
+| person-researcher | Professional background research |
+
+### Hooks = Session Automation
+
+Event-driven TypeScript scripts that run at key lifecycle points:
+
+| Event | Hooks |
+|-------|-------|
+| **SessionStart** | Load identity, learnings, MCP registry |
+| **UserPromptSubmit** | Prompt processing, semantic routing, signal capture |
+| **PreToolUse** | Security validation, smart read interception |
+| **Stop** | Cleanup, voice notification |
+| **SessionEnd** | Summary capture, learning extraction, pattern promotion |
+| **PreCompact** | Context preservation before compression |
+| **PostCompact** | Validation after compression |
+
+### Memory = Persistent Context
+
+Three-tier loading system:
+
+| Tier | What | When |
+|------|------|------|
+| **Hot** | AI identity | Every session (SessionStart hook) |
+| **Warm** | User preferences, writing style | Via CLAUDE.md @imports |
+| **Cold** | Full context, archived knowledge | On-demand when needed |
+
+### Learnings Pipeline (NEW in v2)
+
+```
+signals.jsonl          → Raw feedback captured during sessions
+auto-extracted.md      → Patterns extracted from transcripts
+learning-usage.json    → Usage tracking per learning
+SYSTEM/PATTERNS.md     → Promoted (2+ uses), manually curated
+```
+
+### Semantic Routing (NEW in v2)
+
+`semantic-triggers.json` maps keywords and phrases to skills:
+
+```json
+{
+  "engineering": {
+    "taskType": "coding",
+    "phrases": ["implement this", "write code for", "build a"],
+    "keywords": ["code", "implement", "build", "debug", "fix"]
+  }
+}
+```
+
+The `semantic-router.ts` hook processes every prompt and suggests the best skill match.
 
 ## Customization
 
 ### 1. Define Your AI Identity
 
-Edit `~/.claude/skills/CORE/SKILL.md`:
+Edit `~/.claude/skills/CORE/SKILL.md` — replace all `<PLACEHOLDERS>`:
 
 ```yaml
-Your Name: <AI_ASSISTANT_NAME>
-Your Role: <AI_ROLE_DESCRIPTION>
-Personality: <PERSONALITY_TRAITS>
+---
+name: CORE
+description: |
+  <YOUR_AI_NAME> - Personal AI Infrastructure Core Identity
+
+  I am <YOUR_AI_NAME>, <YOUR_NAME>'s AI assistant.
+  <PERSONALITY_TRAITS>
+---
 ```
 
-### 2. Set Tech Preferences
+### 2. Configure Execution Modes
 
-Create `~/.claude/memory/preferences/stack.md`:
+The CORE skill defines three modes your AI evaluates on every prompt:
 
-```markdown
-## Languages
-- Primary: TypeScript (bun)
-- Secondary: Python (uv)
-```
+- **MINIMAL** — Greetings, acknowledgments, simple yes/no
+- **NATIVE** — Single-step tasks under 2 minutes
+- **ALGORITHM** — Everything else → 7-phase protocol
 
-### 3. Record Decisions
+### 3. Set Up Memory
 
-Create `~/.claude/memory/decisions/my-decision.md`:
+Populate your memory files:
 
-```markdown
-# Decision: Use TypeScript for CLI
+- `memory/USER/STACK.md` — Your tech preferences
+- `memory/USER/INTERACTION.md` — How you want the AI to behave
+- `memory/USER/TELOS/` — Your goals, projects, beliefs, challenges
 
-## Context
-Need consistent tooling.
+### 4. Configure Voice (Optional)
 
-## Decision
-TypeScript with Bun.
+Set voice IDs in `settings.json`:
 
-## Rationale
-Fast, typed, npm ecosystem.
+```json
+{
+  "env": {
+    "DA_VOICE_ID": "<YOUR_ELEVENLABS_VOICE_ID>",
+    "VOICE_SERVER_URL": "http://localhost:8888"
+  }
+}
 ```
 
 ## Philosophy
 
-Built on these principles:
-
-1. **System > Model** - Architecture matters more than raw AI
-2. **Skills Before Search** - Load expertise, don't search for "how to"
-3. **Delegate Research** - Agents gather, main context synthesizes
-4. **Code Before Prompts** - Write code to solve, prompts to orchestrate
-
-## Documentation
-
-- [Quick Start](.claude/documentation/01-getting-started/quick-start.md)
-- [Installation](.claude/documentation/01-getting-started/installation.md)
-- [System Architecture](.claude/documentation/03-architecture/system-design.md)
-- [Troubleshooting](.claude/documentation/08-faq/troubleshooting.md)
+1. **System > Model** — Architecture matters more than raw AI intelligence
+2. **Skills Before Search** — Load expertise first, don't search for "how to"
+3. **Delegate Research** — Agents gather, main context synthesizes
+4. **Code Before Prompts** — Write code to solve problems, use prompts to orchestrate
+5. **Balance** — Solve the current problem well, don't over-engineer
 
 ## Security
 
-- Local-first design (data stays on your machine)
-- No API keys in repository
-- See [SECURITY.md](SECURITY.md) for vulnerability reporting
+- **Local-first**: All data stays on your machine
+- **No secrets in repo**: API keys go in `~/.claude/.env` (gitignored)
+- **Security hooks**: Pre-tool validation blocks dangerous operations
+- **Depersonalization**: Scripts to verify no personal data leaks before pushing
 
 ## Credits
 
-**Inspired by**: [Daniel Miessler's Kai](https://github.com/danielmiessler/kai)
+**Inspired by**: [Daniel Miessler's Kai](https://github.com/danielmiessler/kai) and PAI architecture.
 
-**Thanks to**:
-- Daniel Miessler for Kai architecture
-- Anthropic for Claude and Claude Code
-- MCP community for protocol development
+**Built with**: [Claude Code](https://docs.anthropic.com/en/docs/claude-code) by Anthropic.
 
 ## License
 
-MIT - see [LICENSE](LICENSE)
+MIT — see [LICENSE](LICENSE)

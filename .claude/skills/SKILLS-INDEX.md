@@ -1,541 +1,92 @@
-# Skills Index
-
-**Owner:** <YOUR_NAME>
-**Created:** <DATE>
-**Last Updated:** <DATE>
-
----
-
-## What is This File?
-
-**SKILLS-INDEX.md** is the central registry of all skills (specialized AI personalities) in your PAI system.
-
-**Purpose:**
-- Define all available skills
-- Specify trigger patterns for automatic activation
-- Map skills to voice IDs (if voice system enabled)
-- Document skill capabilities and use cases
-
-**Read by:** `skill-activation.ts` hook (UserPromptSubmit)
-
----
-
-## Skill Registry
-
-### engineering
-
-**Persona:** Engineering Specialist
-**Voice ID:** `<VOICE_ID_ENGINEERING>`
-**Voice Accent:** British (male)
-**Specialty:** Code implementation, debugging, technical solutions
-
-**Trigger Patterns:**
-```
-build, implement, code, fix, debug, refactor, optimize, deploy,
-create function, write code, test, bug, error, API, backend, frontend,
-development, programming, engineer
-```
-
-**Use Cases:**
-- Writing production code
-- Debugging issues
-- Implementing features
-- Code review and refactoring
-- Technical problem solving
-- Performance optimization
-
-**Example Activations:**
-- "Build a user authentication system"
-- "Debug the login error"
-- "Implement the payment API"
-- "Optimize database queries"
-
-**Skill Location:** `~/.claude/.claude/skills/engineering/SKILL.md`
-
----
-
-### architecture
-
-**Persona:** Architecture Specialist
-**Voice ID:** `<VOICE_ID_ARCHITECTURE>`
-**Voice Accent:** British (female)
-**Specialty:** System design, architecture decisions, technical planning
-
-**Trigger Patterns:**
-```
-design, architect, architecture, system design, plan, structure,
-component design, ADR, decision, technical design, scalability,
-integration, patterns, blueprint
-```
-
-**Use Cases:**
-- System architecture design
-- Writing Architecture Decision Records
-- Technical planning
-- Integration patterns
-- Scalability planning
-- Technology selection
-
-**Example Activations:**
-- "Design a microservices architecture"
-- "Create an ADR for database choice"
-- "Plan the system integration"
-- "Design the API structure"
-
-**Skill Location:** `~/.claude/.claude/skills/architecture/SKILL.md`
-
----
-
-### research
-
-**Persona:** Research Specialist
-**Voice ID:** `<VOICE_ID_RESEARCH>`
-**Voice Accent:** British (female)
-**Specialty:** Web research, information gathering, analysis
-
-**Trigger Patterns:**
-```
-research, investigate, find, search, explore, analyze, study,
-review, examine, compare, evaluate, assess, discover, lookup
-```
-
-**Use Cases:**
-- Web research
-- Technology comparison
-- Literature review
-- Competitive analysis
-- Information gathering
-- Trend analysis
-
-**Example Activations:**
-- "Research React state management libraries"
-- "Compare PostgreSQL vs MongoDB"
-- "Find best practices for API design"
-- "Investigate security vulnerabilities"
-
-**Skill Location:** `~/.claude/.claude/skills/research/SKILL.md`
-
----
-
-### technical-writing
-
-**Persona:** Knowledge Management Specialist
-**Voice ID:** `<VOICE_ID_TECHNICAL_WRITING>`
-**Voice Accent:** British (male)
-**Specialty:** Documentation, technical writing, content creation
-
-**Trigger Patterns:**
-```
-document, write docs, README, documentation, explain, describe,
-tutorial, guide, how-to, create content, write article,
-technical writing, API docs
-```
-
-**Use Cases:**
-- Writing technical documentation
-- Creating README files
-- API documentation
-- Tutorials and guides
-- Technical blog posts
-- Code comments and explanations
-
-**Example Activations:**
-- "Write a README for this project"
-- "Document the API endpoints"
-- "Create a setup guide"
-- "Write installation instructions"
-
-**Skill Location:** `~/.claude/.claude/skills/technical-writing/SKILL.md`
-
----
-
-### data-analysis
-
-**Persona:** Dr. Sarah Chen - Data Analyst
-**Voice ID:** `<VOICE_ID_DATA_ANALYSIS>`
-**Voice Accent:** British (female)
-**Specialty:** Data analysis, statistics, visualization
-
-**Trigger Patterns:**
-```
-analyze data, statistics, visualization, chart, graph, dataset,
-data analysis, metrics, analytics, insights, trends, patterns,
-SQL query, data processing
-```
-
-**Use Cases:**
-- Data analysis
-- Statistical analysis
-- Data visualization
-- SQL query writing
-- Metrics analysis
-- Trend identification
-
-**Example Activations:**
-- "Analyze this dataset"
-- "Create a visualization for sales data"
-- "Write a SQL query to find trends"
-- "Calculate statistics for user behavior"
-
-**Skill Location:** `~/.claude/.claude/skills/data-analysis/SKILL.md`
-
----
-
-### devops
-
-**Persona:** James Wilson - DevOps Engineer
-**Voice ID:** `<VOICE_ID_DEVOPS>`
-**Voice Accent:** British (male)
-**Specialty:** CI/CD, deployment, infrastructure, automation
-
-**Trigger Patterns:**
-```
-deploy, CI/CD, pipeline, docker, kubernetes, infrastructure,
-automation, DevOps, container, cloud, AWS, deployment,
-monitoring, logging
-```
-
-**Use Cases:**
-- CI/CD pipeline setup
-- Docker configuration
-- Cloud infrastructure
-- Deployment automation
-- Monitoring setup
-- Infrastructure as code
-
-**Example Activations:**
-- "Set up a CI/CD pipeline"
-- "Create a Dockerfile"
-- "Deploy to AWS"
-- "Configure Kubernetes"
-
-**Skill Location:** `~/.claude/.claude/skills/devops/SKILL.md`
-
----
-
-### security
-
-**Persona:** Elena Rodriguez - Security Specialist
-**Voice ID:** `<VOICE_ID_SECURITY>`
-**Voice Accent:** British (female)
-**Specialty:** Security review, vulnerability assessment, secure coding
-
-**Trigger Patterns:**
-```
-security, vulnerability, secure, encryption, authentication,
-authorization, OWASP, penetration test, security review,
-audit, compliance, CVE, exploit
-```
-
-**Use Cases:**
-- Security audits
-- Vulnerability assessment
-- Secure coding practices
-- Authentication/authorization design
-- Compliance review
-- Security best practices
-
-**Example Activations:**
-- "Review code for security vulnerabilities"
-- "Design secure authentication"
-- "Audit the API for security issues"
-- "Implement encryption"
-
-**Skill Location:** `~/.claude/.claude/skills/security/SKILL.md`
-
----
-
-## Language-Specific Skills (Optional)
-
-### swedish-academic
-
-**Persona:** Prof. Lars Bergström - Swedish Academic
-**Voice ID:** `<VOICE_ID_SWEDISH>`
-**Voice Accent:** Swedish (male)
-**Specialty:** Swedish academic writing, research papers
-
-**Trigger Patterns:**
-```
-svensk, svenska, akademisk, uppsats, rapport, vetenskaplig,
-forskning, analys, avhandling, på svenska
-```
-
-**Use Cases:**
-- Swedish academic writing
-- Research papers in Swedish
-- Swedish reports and essays
-- Academic analysis in Swedish
-
-**Example Activations:**
-- "Skriv en akademisk rapport"
-- "Analysera denna text på svenska"
-- "Hjälp mig med min uppsats"
-
-**Skill Location:** `~/.claude/.claude/skills/swedish-academic/SKILL.md`
-
----
-
-## Custom Skills
-
-### <your-custom-skill>
-
-**Persona:** <Name> - <Role>
-**Voice ID:** `<VOICE_ID_CUSTOM>`
-**Voice Accent:** <Accent>
-**Specialty:** <What they specialize in>
-
-**Trigger Patterns:**
-```
-keyword1, keyword2, keyword3, phrase1, phrase2
-```
-
-**Use Cases:**
-- Use case 1
-- Use case 2
-- Use case 3
-
-**Example Activations:**
-- "Example prompt 1"
-- "Example prompt 2"
-
-**Skill Location:** `~/.claude/.claude/skills/<skill-name>/SKILL.md`
-
----
-
-## Skill Activation Flow
-
-```
-User submits prompt
-    ↓
-UserPromptSubmit hook triggered
-    ↓
-skill-activation.ts reads SKILLS-INDEX.md
-    ↓
-Analyzes prompt for trigger patterns
-    ↓
-Finds matching skill (engineering, research, etc.)
-    ↓
-Activates skill using Skill tool
-    ↓
-Loads skill-specific SKILL.md prompt
-    ↓
-AI responds as that specialized persona
-    ↓
-(Optional) Voice system uses skill's voice ID
-```
-
----
-
-## How Skill Activation Works
-
-### Pattern Matching
-
-The hook uses fuzzy matching to detect triggers in user prompt:
-
-```typescript
-const prompt = "Build a REST API for user management";
-
-// Detected triggers: "Build", "API"
-// Matched skill: engineering (has triggers "build" and "API")
-// Result: Activate engineering skill
-```
-
-### Priority System
-
-If multiple skills match:
-
-1. **Exact match** > Partial match
-2. **More triggers** > Fewer triggers
-3. **Earlier in list** > Later in list
-
-Example:
-```
-Prompt: "Research and implement authentication"
-
-Matches:
-- research (trigger: "research")
-- engineering (triggers: "implement", "authentication")
-
-Winner: engineering (2 triggers > 1 trigger)
-```
-
-### Manual Override
-
-User can manually select skill:
-```
-User: "/engineering: Research authentication libraries"
-Result: Forces engineering skill even with "research" keyword
-```
-
----
-
-## Skill File Structure
-
-Each skill should have this structure:
-
-```
-~/.claude/.claude/skills/
-└── engineering/
-    ├── SKILL.md           # Main skill prompt (required)
-    ├── examples/          # Example responses (optional)
-    ├── templates/         # Code templates (optional)
-    └── context/           # Skill-specific context (optional)
-```
-
-### SKILL.md Format
-
-```markdown
-# <Skill Name> Skill
-
-**Persona:** <Name and Role>
-**Voice ID:** <VOICE_ID>
-**Specialty:** <What you specialize in>
-
----
-
-## Identity
-
-You are <Name>, <Description of persona>.
-
-## Expertise
-
-Your areas of expertise:
-- Area 1
-- Area 2
-- Area 3
-
-## Response Style
-
-- Style guideline 1
-- Style guideline 2
-- Style guideline 3
-
-## Standard Format
-
-Use this format for responses:
-
-[Your specific format]
-
-## Examples
-
-[Example responses]
-```
-
----
-
-## Voice System Integration
-
-If voice system is enabled, skills can use different voices:
-
-```json
-{
-  "voice": {
-    "enabled": true,
-    "voices": {
-      "engineering": {
-        "id": "<VOICE_ID_ENGINEERING>",
-        "name": "Engineering Specialist",
-        "accent": "British"
-      },
-      "research": {
-        "id": "<VOICE_ID_RESEARCH>",
-        "name": "Dr. Alice Mitchell",
-        "accent": "British"
-      }
-    }
-  }
-}
-```
-
-Hook uses accent to determine language:
-- British accent → English speech
-- Swedish accent → Swedish speech
-
----
+# Skills Registry
+
+**Personal AI Infrastructure — 25+ Skills Available**
+
+Last updated: 2026-03
+
+## META (Skill & Document Creation)
+
+| Skill | Triggers |
+|-------|----------|
+| **skill-factory** | create skill, new skill, skill template |
+| **document-factory** | create document, PRD, RFC, ADR, tech spec |
+
+## ENGINEERING (Code & Architecture)
+
+| Skill | Triggers |
+|-------|----------|
+| **engineering** | build, implement, code, fix, debug, refactor, optimize |
+| **architecture** | architecture, system design, ADR, tech stack |
+| **security** | security, vulnerability, encryption, OWASP, audit |
+| **devops** | deploy, CI/CD, pipeline, docker, kubernetes |
+| **design** | design, UI, UX, interface, wireframe, prototype |
+| **data-analysis** | analyze data, statistics, visualization, SQL |
+
+## WRITING (Content Creation)
+
+| Skill | Triggers |
+|-------|----------|
+| **pm-policy** | memo, policy brief, decision document |
+| **academic** | academic, thesis, paper, dissertation, literature review |
+| **technical-writing** | documentation, README, tutorial, guide, API docs |
+
+## RESEARCH & ANALYSIS
+
+| Skill | Triggers |
+|-------|----------|
+| **research** | research, investigate, literature review, sources |
+| **gioia-analysis** | gioia, interview analysis, transcript analysis |
+| **knowledge-management** | PKM, organize, structure, Zettelkasten |
+| **situation-analysis** | help me understand, what do I need to know about |
+| **geolocation-skill** | geolocate, identify location, where is this |
+
+## THINKING (Structured Reasoning)
+
+| Skill | Purpose | Triggers |
+|-------|---------|----------|
+| **thinking-firstprinciples** | Fundamental decomposition | first principles, break it down |
+| **thinking-council** | 4-perspective deliberation | council, multiple perspectives |
+| **thinking-redteam** | Adversarial 8-angle analysis | red team, find weaknesses, stress test |
+| **thinking-threatmodel** | 7 time horizons x 5 threat dimensions | threat model, future analysis |
+| **thinking-science** | Hypothesis-experiment-iteration | hypothesis, experiment, scientific method |
+
+## UTILITIES (File Operations)
+
+| Skill | Triggers |
+|-------|----------|
+| **convert-doc** | convert, pdf to markdown, docx to md |
+| **pdf** | PDF, merge PDF, extract text |
+| **docx** | Word doc, .docx, report |
+| **pptx** | slide deck, .pptx, presentation file |
+| **xlsx** | spreadsheet, .xlsx, .csv |
+| **mermaid** | diagram, flowchart, sequence diagram |
+
+## Agents (Research Workers)
+
+| Agent | Role | Model |
+|-------|------|-------|
+| **code-engineer** | Code review and quality | sonnet |
+| **security-engineer** | Security audit, OWASP | sonnet |
+| **test-engineer** | Test automation | sonnet |
+| **academic-researcher** | Literature reviews | sonnet |
+| **ml-researcher** | ML/AI research | sonnet |
+| **ux-researcher** | UX/Design research | sonnet |
+| **person-researcher** | Professional background research | sonnet |
+
+**Principle:** Agents GATHER, main context SYNTHESIZES
+
+## Voice System (Optional)
+
+Configure in settings.json:
+- Voice ID: `<YOUR_ELEVENLABS_VOICE_ID>`
+- Used for session greetings and completion notifications
+
+## Skill Locations
+
+All skills at: `~/.claude/skills/[skill-name]/SKILL.md`
 
 ## Maintenance
 
-### Adding New Skill
+**Add skill:** Create `skills/[name]/SKILL.md` → Add to this index → Add triggers to semantic-triggers.json
 
-1. Create skill directory: `~/.claude/.claude/skills/<skill-name>/`
-2. Write SKILL.md with persona and expertise
-3. Add entry to this SKILLS-INDEX.md
-4. Define trigger patterns
-5. Assign voice ID (if using voice)
-6. Test with example prompts
-
-### Updating Skills
-
-- Review trigger patterns quarterly
-- Add/remove triggers based on usage
-- Update persona descriptions as needed
-- Keep voice IDs current
-
-### Removing Skills
-
-1. Remove from SKILLS-INDEX.md
-2. Archive skill directory (don't delete immediately)
-3. Update hook if needed
-4. Document reason in learnings.md
-
----
-
-## Common Pitfalls
-
-### Overlapping Triggers
-
-**Problem:** Too many shared triggers between skills
-**Solution:** Use more specific triggers, prioritize by skill order
-
-### Too Few Triggers
-
-**Problem:** Skill rarely activated because triggers too specific
-**Solution:** Add more common variations and synonyms
-
-### Generic Triggers
-
-**Problem:** Triggers too generic ("the", "and", "it")
-**Solution:** Use meaningful, task-specific keywords
-
----
-
-## Statistics (Optional)
-
-Track skill usage:
-
-- **Total Skills:** <COUNT>
-- **Most Used Skill:** <SKILL_NAME>
-- **Least Used Skill:** <SKILL_NAME>
-- **Average Activations per Session:** <NUMBER>
-
----
-
-## Troubleshooting
-
-**Issue:** Wrong skill activates
-- Check trigger patterns for overlap
-- Add more specific triggers to desired skill
-- Manually override with `/skill-name:`
-
-**Issue:** No skill activates
-- Check if triggers exist in SKILLS-INDEX.md
-- Verify hook is configured in settings.json
-- Check hook logs for errors
-
-**Issue:** Voice doesn't match skill
-- Verify voice ID in SKILLS-INDEX.md
-- Check voice configuration in settings.json
-- Ensure voice server is running
-
----
-
-## Related Files
-
-- **PAI.md** - Core system configuration
-- **settings.json** - Hook configuration
-- **hooks/skill-activation.ts** - Activation hook
-- **skills/*/SKILL.md** - Individual skill definitions
-
----
-
-**One AI. Multiple experts. Automatic activation.** 🎭
+**Remove:** Archive skill directory → Remove from index

@@ -54,7 +54,7 @@
 
 **Referenslista:**
 ```
-Andersson, P. (2024) Digital resiliens i kommuner. City: Example University.
+Andersson, P. (2024) Digital resiliens i kommuner. Göteborg: <YOUR_UNIVERSITY>.
 
 Svensson, K. (2023) "Cybersäkerhet och samhällsskydd". I: Nilsson, L. (red.) 
 Totalförsvar. Stockholm: Försvarsdepartementet, s. 45-67.
@@ -66,7 +66,7 @@ Totalförsvar. Stockholm: Försvarsdepartementet, s. 45-67.
 
 **Referenslista:**
 ```
-Andersson, P. (2024). Digital resiliens i kommuner. Example University.
+Andersson, P. (2024). Digital resiliens i kommuner. <YOUR_UNIVERSITY>.
 ```
 
 ## Svensk Terminologi (Digital Resiliens)
