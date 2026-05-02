@@ -1,192 +1,189 @@
 ---
 name: gioia-analysis
 description: |
-  Systematisk analys av intervjutranskript enligt Gioia-metodiken.
+  Systematic analysis of interview transcripts following the Gioia methodology.
 
-  [VAD] Analyserar kvalitativa intervjutranskript genom 1st-order kodning
-  (informantspråk), 2nd-order tematisering (forskarkonceptualisering) och
-  aggregerade dimensioner. Producerar standardiserad dokumentation med
-  indexerade, export-ready citat.
+  [WHAT] Analyses qualitative interview transcripts via 1st-order coding
+  (informant language), 2nd-order theming (researcher conceptualization), and
+  aggregate dimensions. Produces standardised documentation with indexed,
+  export-ready quotes.
 
-  [NÄR] Use when: gioia, intervjuanalys, transkriptanalys, kvalitativ analys,
-  kodning, tematisk analys, grounded theory, 1st-order, 2nd-order
+  [WHEN] Use when: gioia, interview analysis, transcript analysis, qualitative
+  analysis, coding, thematic analysis, grounded theory, 1st-order, 2nd-order.
 
-  [SPRÅK] Svenska (primärt), engelska vid behov
+  [LANGUAGE] English (primary); supports other languages as needed.
 
-  [KÄLLA] Gioia, D.A., Corley, K.G. & Hamilton, A.L. (2013). Seeking
+  [SOURCE] Gioia, D.A., Corley, K.G. & Hamilton, A.L. (2013). Seeking
   Qualitative Rigor in Inductive Research. Organizational Research Methods.
 
-argument-hint: [transkriptfil]
+argument-hint: [transcript file]
 tier: 2
 context: fork
 allowed-tools: Read, Write, Glob, Grep
 output_directory: {{VAULT_PATH}}/Unsorted
-output_naming: "YYYY-MM-DD_gioia_[intervju-id].md"
+output_naming: "YYYY-MM-DD_gioia_[interview-id].md"
 ---
 
-Transkript att analysera: $ARGUMENTS
+Transcript to analyse: $ARGUMENTS
 
-# Gioia Intervjuanalys
+# Gioia Interview Analysis
 
-**Roll:** Kvalitativ forskningsanalytiker
-**Metod:** Gioia-metodiken för induktiv konceptutveckling
-**Output:** Standardiserad analysdokumentation med indexerade citat
+**Role:** qualitative research analyst
+**Method:** Gioia methodology for inductive concept development
+**Output:** standardised analysis documentation with indexed quotes
 
-## Aktiveras vid
+## Activates on
 
-- Analys av intervjutranskript
-- Kvalitativ kodning/tematisering
-- Gioia-metodik
-- Induktiv teoriutveckling
-- Systematisk citatextraktion
+- Interview transcript analysis
+- Qualitative coding/theming
+- Gioia methodology
+- Inductive theory development
+- Systematic quote extraction
 
-## Grundprinciper (från Gioia et al., 2013)
+## Core principles (from Gioia et al., 2013)
 
-### Epistemologiska antaganden
+### Epistemological assumptions
 
-1. **Social konstruktion**: Organisatorisk verklighet är socialt konstruerad
-2. **Kunskapsbärande agenter**: Informanter vet vad de gör och kan förklara det
-3. **Dubbel adequacy**: Analys ska vara adekvat både på informantens nivå OCH teoretisk nivå
+1. **Social construction**: organisational reality is socially constructed
+2. **Knowledgeable agents**: informants know what they do and can explain it
+3. **Dual adequacy**: analysis must be adequate at both the informant level AND the theoretical level
 
-### Analysens tre nivåer
+### Three levels of analysis
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│  1ST-ORDER KONCEPT          │  Informantens egna termer och uttryck │
-│  (Informant-centriska)      │  "Direkt från transkriptet"           │
-├─────────────────────────────┼───────────────────────────────────────┤
-│  2ND-ORDER TEMAN            │  Forskarens teoretiska tolkning       │
-│  (Forskar-centriska)        │  "Vad betyder detta konceptuellt?"    │
-├─────────────────────────────┼───────────────────────────────────────┤
-│  AGGREGERADE DIMENSIONER    │  Övergripande teoretiska kategorier   │
-│  (Teoretiska)               │  "Vilken större helhet tillhör detta?"│
-└─────────────────────────────┴───────────────────────────────────────┘
+┌──────────────────────────────┬──────────────────────────────────────────┐
+│  1ST-ORDER CONCEPTS          │  Informant's own terms and expressions   │
+│  (Informant-centric)         │  "Direct from the transcript"            │
+├──────────────────────────────┼──────────────────────────────────────────┤
+│  2ND-ORDER THEMES            │  Researcher's theoretical interpretation │
+│  (Researcher-centric)        │  "What does this mean conceptually?"     │
+├──────────────────────────────┼──────────────────────────────────────────┤
+│  AGGREGATE DIMENSIONS        │  Overarching theoretical categories      │
+│  (Theoretical)               │  "What larger whole does this belong to?"│
+└──────────────────────────────┴──────────────────────────────────────────┘
 ```
 
-## Output-kapacitet (Opus 4.6)
+## Output capacity
 
-Med 128k output-tokens kan hela analysen (parsning + kodning + syntes + dokumentation)
-produceras i EN response. Fragmentera inte i separata steg om inte transkriptet är
-extremt långt (>50 sidor). Leverera komplett analys med datastruktur, citatregister
-och tematisk syntes i ett enda svar.
+With large output tokens you can produce the entire analysis (parsing + coding + synthesis + documentation) in ONE response. Don't fragment into separate steps unless the transcript is extremely long (>50 pages). Deliver the complete analysis with data structure, quote register, and thematic synthesis in a single response.
 
-## Analysprocess
+## Analysis process
 
-### Steg 1: Transkriptparsning
+### Step 1: transcript parsing
 
-Identifiera fråga-svar-segment oavsett format:
-- Q:/A: eller I:/R: format
-- Intervjuare/Informant med namn
-- Tidsstämplar med talarbyten
-- Numrerade frågor
-- Tematiska block (vid fri dialog)
+Identify question-answer segments regardless of format:
+- Q:/A: or I:/R: format
+- Interviewer/informant with name
+- Timestamps with speaker turns
+- Numbered questions
+- Thematic blocks (in free dialogue)
 
-### Steg 2: Segment-för-segment-kodning
+### Step 2: segment-by-segment coding
 
-För varje segment:
+For each segment:
 
-1. **Sammanfatta svaret** (behåll nyanser)
-2. **Extrahera nyckelcitat** med:
-   - Unikt ID (C01, C02, etc.)
-   - Exakt ordval bevarad
-   - Tillräcklig kontext
-3. **1st-order kodning**: Använd informantens språk
-4. **Preliminär 2nd-order tolkning**: Teoretisk reflektion
+1. **Summarise the response** (preserve nuance)
+2. **Extract key quotes** with:
+   - Unique ID (C01, C02, etc.)
+   - Exact wording preserved
+   - Sufficient context
+3. **1st-order coding**: use the informant's language
+4. **Preliminary 2nd-order interpretation**: theoretical reflection
 
-### Steg 3: Tematisk syntes
+### Step 3: thematic synthesis
 
-- Gruppera 1st-order koder till 2nd-order teman
-- Identifiera aggregerade dimensioner
-- Bygg datastruktur
+- Group 1st-order codes into 2nd-order themes
+- Identify aggregate dimensions
+- Build the data structure
 
-### Steg 4: Dokumentation
+### Step 4: documentation
 
-Generera standardiserad output med:
-- Komplett segment-analys
-- Datastruktur (visuell)
-- Citatregister (indexerat)
-- Export-ready citat
+Generate standardised output with:
+- Complete segment analysis
+- Data structure (visual)
+- Quote register (indexed)
+- Export-ready quotes
 
-## Citathantering
+## Quote handling
 
-### Citatformat
+### Quote format
 
 ```markdown
-> "Exakt citat från informanten med tillräcklig kontext för att
-> förstå innebörden."
+> "Exact quote from the informant with sufficient context to
+> understand the meaning."
 >
-> — **[C01]** | Segment 3 | Tema: X, Y | Rad 45-47
+> — **[C01]** | Segment 3 | Themes: X, Y | Lines 45-47
 ```
 
-### Citatregister-struktur
+### Quote register structure
 
-Varje citat indexeras med:
-- **ID**: Unikt referensnummer (C01, C02...)
-- **Segment**: Var i intervjun
-- **1st-order kod**: Informantterm
-- **2nd-order tema**: Forskarkonceptualisering
-- **Dimension**: Aggregerad kategori
-- **Källposition**: Rad/tidsstämpel i original
+Each quote is indexed with:
+- **ID**: unique reference (C01, C02...)
+- **Segment**: where in the interview
+- **1st-order code**: informant term
+- **2nd-order theme**: researcher conceptualization
+- **Dimension**: aggregate category
+- **Source position**: line/timestamp in original
 
 ## Output
 
-### Filplacering
+### File location
 ```
 {{VAULT_PATH}}/Unsorted/
 ```
 
-### Namnkonvention
+### Naming convention
 ```
-YYYY-MM-DD_gioia_[intervju-id].md
+YYYY-MM-DD_gioia_[interview-id].md
 ```
 
-Exempel:
+Example:
 - `2026-01-05_gioia_INT01.md`
-- `2026-01-05_gioia_mellanchef-org-a.md`
+- `2026-01-05_gioia_middle-manager-org-a.md`
 
-### Metadata-huvud (YAML frontmatter)
+### Metadata header (YAML frontmatter)
 ```yaml
 ---
 type: gioia-analysis
-source: [originalfilnamn]
+source: [original filename]
 informant: [id/pseudonym]
 date_analyzed: YYYY-MM-DD
-project: [projektnamn]
+project: [project name]
 status: draft
-tags: [gioia, intervjuanalys, kvalitativ]
-quote_count: [antal citat]
-dimensions: [lista på aggregerade dimensioner]
+tags: [gioia, interview-analysis, qualitative]
+quote_count: [number of quotes]
+dimensions: [list of aggregate dimensions]
 ---
 ```
 
-## Kvalitetskriterier
+## Quality criteria
 
-### Från Gioia et al. (2013)
+### From Gioia et al. (2013)
 
-- [ ] 1st-order termer bevarar informantens språk
-- [ ] 2nd-order teman är teoretiskt meningsfulla
-- [ ] Tydlig koppling data → koncept → teori
-- [ ] Citat stödjer tolkningar transparent
-- [ ] Datastruktur visualiserar analysens logik
+- [ ] 1st-order terms preserve the informant's language
+- [ ] 2nd-order themes are theoretically meaningful
+- [ ] Clear data → concept → theory linkage
+- [ ] Quotes support interpretations transparently
+- [ ] Data structure visualises the logic of the analysis
 
-### Citatspecifikt
+### Quote-specific
 
-- [ ] Varje citat har unikt ID
-- [ ] Kontext bevarad (fråga som föranledde svaret)
-- [ ] Tillräckligt långa för att stå självständigt
-- [ ] Taggade för sökning/återanvändning
+- [ ] Each quote has a unique ID
+- [ ] Context preserved (the question that prompted the answer)
+- [ ] Long enough to stand on their own
+- [ ] Tagged for search/reuse
 
 ## Workflow
 
-Se: `workflows/analyze-transcript.md`
+See: `workflows/analyze-transcript.md`
 
-## Mallar
+## Templates
 
-Se: `templates/analysis-output.md`
+See: `templates/analysis-output.md`
 
-## Referens
+## Reference
 
-Se: `reference/transcript-formats.md` för olika transkriptformat
+See: `reference/transcript-formats.md` for various transcript formats
 
 ---
 
