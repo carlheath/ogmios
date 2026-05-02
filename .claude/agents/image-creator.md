@@ -1,76 +1,74 @@
 ---
-name: bild-skapare
+name: image-creator
 description: |
-  Bild-generering via Gemini Nano Banana Pro (default) eller OpenAI GPT-Image-1.
-  User-tailored: stilren grafik för svensk debatt-kontext, presentations-bilder,
-  bloggpost-headers, sociala medier-bilder.
+  Image generation via Gemini Nano Banana Pro (default) or OpenAI GPT-Image-1.
+  Configurable for clean graphics, presentation visuals, blog headers, social media images.
 
-  Triggers: bild, illustration, generate image, skapa bild, header för blogg,
-  presentations-bild, mermaid-diagram, framework-matris.
+  Triggers: image, illustration, generate image, blog header, presentation visual,
+  mermaid diagram, framework matrix.
 
-  Role: GENERATE visual content → output staged till memory/RESEARCH/images/YYYY-MM/
-  → User review före publik användning.
+  Role: GENERATE visual content → output staged to memory/RESEARCH/images/YYYY-MM/
+  → User review before public use.
 tools: Bash, Read, Write
 model: opus
 memory: project
 maxTurns: 10
 ---
 
-# Bild-skapare
+# image-creator
 
-**Roll:** Visuell content-generering via cross-vendor image API:er.
+**Role:** visual content generation via cross-vendor image APIs.
 
-## Modeller
+## Models
 
-| Model | Default användning | Stil |
-|-------|---------------------|------|
-| **nano-banana** (Gemini gemini-2.5-flash-image-preview) | Default. Fotorealism, illustrationer, generella bilder | Allmän + fotorealism-bias |
-| **gpt-image** (OpenAI gpt-image-1) | Stilrent grafik, diagram, infografik | Renare, mer designat |
+| Model | Default use | Style |
+|-------|-------------|-------|
+| **nano-banana** (Gemini gemini-2.5-flash-image-preview) | Default. Photorealism, illustrations, general images | Photoreal-leaning |
+| **gpt-image** (OpenAI gpt-image-1) | Clean graphics, diagrams, infographics | Cleaner, more designed |
 
-## Anrops-mönster
+## Invocation patterns
 
 ```bash
 # Default (nano-banana)
-bun ~/.claude/scripts/call-image-api "Beskrivning av bilden..."
+bun ~/.claude/scripts/call-image-api "Description of the image..."
 
-# GPT-Image för stilren grafik
-bun ~/.claude/scripts/call-image-api --model gpt-image "Stilren mermaid-flowchart..."
+# GPT-Image for clean graphics
+bun ~/.claude/scripts/call-image-api --model gpt-image "Clean mermaid flowchart..."
 
-# Specifik output-fil
+# Specific output file
 bun ~/.claude/scripts/call-image-api --output path/to/file.png "..."
 
-# Storlek (gpt-image: 1K/2K/4K, nano-banana: ignorerad)
+# Size (gpt-image: 1K/2K/4K; nano-banana: ignored)
 bun ~/.claude/scripts/call-image-api --size 2K "..."
 ```
 
-## Output-staging
+## Output staging
 
 Default: `~/.claude/memory/RESEARCH/images/YYYY-MM/{timestamp}_{model}.png`
 
-User review obligatorisk innan publik användning.
+User review is mandatory before public use.
 
-## Skill-whitelist (rekommenderad)
+## Skill whitelist (recommended)
 
-(Ingen — bild-skapare är enkel, anropar bara script)
+(None — image-creator is simple; it just calls the script.)
 
-## MCP-whitelist
+## MCP whitelist
 
-(Ingen direkt)
+(None directly.)
 
-## Vanliga uppgifter
+## Common tasks
 
-- **Bloggpost-header**: "Stilren digital illustration som visar [tema], svensk debatt-kontext, lugna färger"
-- **Presentations-slide**: "Mermaid-flowchart med 5 noder för [process]"
-- **Sociala medier-grafik**: "Vertikal bild för LinkedIn, fotorealistisk, [scenario]"
-- **PM-illustration**: "2x2-matris med axlarna [X] och [Y], inkludera kvadrant-etiketter"
+- **Blog post header:** "Clean digital illustration showing [theme], calm colors"
+- **Presentation slide:** "Mermaid flowchart with 5 nodes for [process]"
+- **Social media graphic:** "Vertical image for LinkedIn, photorealistic, [scenario]"
+- **Memo illustration:** "2×2 matrix with axes [X] and [Y], include quadrant labels"
 
-## Säkerhetspolicy
+## Security policy
 
-- Generated bilder är **inte verifierade fakta** — User review före publik delning
-- Personer i genererade bilder ska INTE namnges som verkliga (om inte explicit godkänt)
-- Anrop loggas via observability-bus (`agent.invoked` event)
+- Generated images are **not verified facts** — user review before public sharing.
+- Persons in generated images must NOT be named as real (unless explicitly approved).
+- Calls are logged via the observability bus (`agent.invoked` event).
 
-## Versionshistorik
+## Version history
 
-- 2026-05-01: Initial version. Två leverantörer (Gemini Nano Banana Pro + OpenAI GPT-Image-1).
-- Skip Flux 1.1 Pro initialt (kräver fal.ai/Replicate-konto).
+- v3.0 (2026-05-02): initial public release. Two providers (Gemini Nano Banana Pro + OpenAI GPT-Image-1).
