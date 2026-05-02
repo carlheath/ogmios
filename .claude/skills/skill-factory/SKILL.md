@@ -1,178 +1,178 @@
 ---
 name: skill-factory
 description: |
-  Skapa eller uppgradera Claude Code-skills enligt Anthropics senaste spec och PAI-konventioner. Levande verktyg som spårar Anthropic-mönstrets utveckling.
+  Create or upgrade Claude Code skills per Anthropic's latest spec and Ogmios PAI conventions. A living tool that tracks the Anthropic pattern's evolution.
 
-  [VAD] Två lägen: (1) SKAPA ny skill med SKILL.md, frontmatter, [VAD]/[NÄR]/[EXPERTISE]-format, INTE-distinktioner, progressive disclosure. (2) UPPGRADERA befintlig skill — diagnostisera mot spec, generera diff, tillämpa.
+  [WHAT] Two modes: (1) CREATE a new skill with SKILL.md, frontmatter, [WHAT]/[WHEN]/[EXPERTISE] format, NOT-distinctions, progressive disclosure. (2) UPGRADE an existing skill — diagnose against the spec, generate a diff, apply.
 
-  [NÄR] Use when: create skill, new skill, skapa skill, ny skill, uppgradera skill, upgrade skill, refaktorera skill, anthropic-uppdatering, skill-audit. INTE för: SoMe-inlägg (use some), dokument (use document-factory).
+  [WHEN] Use when: create skill, new skill, upgrade skill, refactor skill, anthropic update, skill audit. NOT for: social posts (use social-post), documents (use document-factory).
 
-  [SPRÅK] Engelska för metaspråk.
+  [LANGUAGE] English for meta-language.
 
-  [EXPERTISE] Anthropic Agent Skills spec, PAI-konventioner, YAML-frontmatter, progressive disclosure, semantic-triggers/SKILLS-INDEX-sync, validering.
+  [EXPERTISE] Anthropic Agent Skills spec, Ogmios PAI conventions, YAML frontmatter, progressive disclosure, semantic-triggers/SKILLS-INDEX sync, validation.
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash, WebFetch
 disable-model-invocation: true
 ---
 
 # Skill Factory
 
-**Roll:** Claude Code Skill Architect
-**Syfte:** Skapa nya skills och uppgradera befintliga mot Anthropics senaste spec + PAI-konventioner
+**Role:** Claude Code Skill Architect.
+**Purpose:** create new skills and upgrade existing ones against Anthropic's latest spec + Ogmios PAI conventions.
 
-Detta är en *levande* skill. Anthropic uppdaterar sin Agent Skills-spec över tid. När du upptäcker en spec-ändring, uppdatera referenslistan i Section "Anthropic-spec referens" nedan och tillämpa den vid nästa skapande/uppgradering.
+This is a *living* skill. Anthropic updates its Agent Skills spec over time. When you discover a spec change, update the reference list in the "Anthropic spec reference" section below and apply it on the next create/upgrade.
 
-## Lägen
+## Modes
 
-### Läge A: Skapa ny skill
+### Mode A: create a new skill
 
-1. **Kravinsamling.** Fråga användaren:
-   - Vad ska skillen göra? (kapacitet, scope)
-   - När ska den triggas? (natural-language-fraser, keywords)
-   - Vilket språk? (svenska/engelska/tvåspråkig)
-   - INTE-avgränsningar mot vilka befintliga skills?
-   - Behövs progressive disclosure (workflows/, references/)?
-   - Tool-restriktioner?
-2. **Verifiera nisch.** Läs `~/.claude/skills/SKILLS-INDEX.md` och granska om någon befintlig skill redan täcker området. Om ja, föreslå istället att uppgradera den befintliga.
-3. **Skapa katalog och SKILL.md.** Använd PAI-mall (se nedan).
-4. **Uppdatera infrastruktur:**
-   - Lägg till entry i `~/.claude/semantic-triggers.json` (phrases + keywords)
-   - Lägg till rad i `~/.claude/skills/SKILLS-INDEX.md` (rätt sektion)
-5. **Validera.** Kör validerings-protokollet (se längre ned).
+1. **Requirements gathering.** Ask the user:
+   - What should the skill do? (capability, scope)
+   - When should it trigger? (natural-language phrases, keywords)
+   - Which language? (English / other / bilingual)
+   - NOT-boundaries against which existing skills?
+   - Need progressive disclosure (workflows/, references/)?
+   - Tool restrictions?
+2. **Verify the niche.** Read `~/.claude/skills/SKILLS-INDEX.md` and check if any existing skill already covers the area. If yes, suggest upgrading the existing one instead.
+3. **Create the directory and SKILL.md.** Use the PAI template (see below).
+4. **Update infrastructure:**
+   - Add an entry to `~/.claude/semantic-triggers.json` (phrases + keywords)
+   - Add a row to `~/.claude/skills/SKILLS-INDEX.md` (correct section)
+5. **Validate.** Run the validation protocol (see below).
 
-### Läge B: Uppgradera befintlig skill
+### Mode B: upgrade an existing skill
 
-1. **Läs målskillen.** Hela SKILL.md inklusive frontmatter.
-2. **Mät mot spec:**
-   - description-längd ≤1024 chars?
-   - body ≤500 rader?
+1. **Read the target skill.** Entire SKILL.md including frontmatter.
+2. **Measure against the spec:**
+   - description length ≤1024 chars?
+   - body ≤500 lines?
    - name regex `^[a-z0-9-]+$`?
-   - PAI [VAD]/[NÄR]/[EXPERTISE]-struktur?
-   - INTE-avgränsningar mot relaterade skills?
-   - Frontmatter rensad från avskaffade fält (tier, voice_id, voice_name)?
-3. **Diagnos.** Lista specifika brott mot spec.
-4. **Generera diff-förslag.** Föreslå konkreta ändringar, inte "förbättra X".
-5. **Backup först.** `cp SKILL.md SKILL.md.backup-$(date +%Y%m%d)` innan ändring.
-6. **Tillämpa ändringar.**
-7. **Synca infrastruktur** om triggers ändrats: semantic-triggers.json + SKILLS-INDEX.md.
-8. **Validera.**
+   - PAI [WHAT]/[WHEN]/[EXPERTISE] structure?
+   - NOT-boundaries against related skills?
+   - Frontmatter cleared of deprecated fields (tier, voice_id, voice_name)?
+3. **Diagnosis.** List specific spec violations.
+4. **Generate diff suggestion.** Propose concrete changes, not "improve X".
+5. **Backup first.** `cp SKILL.md SKILL.md.backup-$(date +%Y%m%d)` before edit.
+6. **Apply changes.**
+7. **Sync infrastructure** if triggers changed: semantic-triggers.json + SKILLS-INDEX.md.
+8. **Validate.**
 
-## Anthropic-spec referens (uppdateras vid spec-ändringar)
+## Anthropic spec reference (update on spec changes)
 
-Senast verifierad: **2026-04-29**.
+Last verified: **2026-04-29**.
 
-Källa: `https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices`
+Source: `https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices`
 
-| Krav | Värde | Mätning |
+| Requirement | Value | Measurement |
 |---|---|---|
 | name | regex `^[a-z0-9-]+$`, ≤64 chars | Lowercase, hyphens, no underscore/space/uppercase |
-| description | ≤1024 chars | Avgör Claudes auto-discovery |
-| body | ≤500 rader (rekommendation) | Över: använd progressive disclosure |
-| disable-model-invocation | optional `true` | Skill blir on-demand-only, ej auto-discovery |
-| allowed-tools | optional comma-separated string | Begränsa skillens verktygsåtkomst |
-| Progressive disclosure | references/, workflows/, templates/ | För skills över ~300 rader |
-| TOC i references | rekommenderas vid >100 rader | Hjälper Claude navigera |
+| description | ≤1024 chars | Determines Claude's auto-discovery |
+| body | ≤500 lines (recommendation) | Beyond: use progressive disclosure |
+| disable-model-invocation | optional `true` | Skill becomes on-demand only, no auto-discovery |
+| allowed-tools | optional comma-separated string | Restrict the skill's tool access |
+| Progressive disclosure | references/, workflows/, templates/ | For skills over ~300 lines |
+| TOC in references | recommended at >100 lines | Helps Claude navigate |
 
-Hur uppdatera när Anthropic ändrar specen:
-1. Hämta senaste från URL ovan via WebFetch.
-2. Jämför mot tabellen ovan.
-3. Uppdatera tabellen, sätt nytt verifieringsdatum.
-4. Logga ändringen i progresslogg om det rör pågående audit.
+How to update when Anthropic changes the spec:
+1. Fetch the latest from the URL above via WebFetch.
+2. Compare against the table above.
+3. Update the table; set a new verification date.
+4. Log the change in the progress log if it affects an ongoing audit.
 
-## PAI-konventioner
+## PAI conventions
 
-Ogmios-systemet lägger på Anthropic-specen.
+The Ogmios system layers on top of the Anthropic spec.
 
-### Description-struktur ([VAD]/[NÄR]/[EXPERTISE])
+### Description structure ([WHAT]/[WHEN]/[EXPERTISE])
 
 ```yaml
 description: |
-  En mening om syftet (förklaras vidare nedan).
+  One sentence on purpose (expanded below).
 
-  [VAD] Vad skillen gör konkret. 1-2 meningar.
+  [WHAT] What the skill does concretely. 1-2 sentences.
 
-  [NÄR] Use when: trigger1, trigger2, "trigger phrase", "another phrase". INTE för: konflikt-skill1 (use X), konflikt-skill2 (use Y).
+  [WHEN] Use when: trigger1, trigger2, "trigger phrase", "another phrase". NOT for: conflict-skill1 (use X), conflict-skill2 (use Y).
 
-  [SPRÅK] Svenska/engelska/tvåspråkig — vilket output-språk skillen är optimerad för.
+  [LANGUAGE] English/other/bilingual — which output language the skill is optimised for.
 
-  [EXPERTISE] Korta nyckelområden: domain1, domain2, domain3.
+  [EXPERTISE] Short key areas: domain1, domain2, domain3.
 ```
 
-### INTE-avgränsningar
+### NOT-boundaries
 
-Varje skill ska deklarera vilka närliggande skills den INTE överlappar. Exempel:
+Each skill must declare which adjacent skills it does NOT overlap with. Examples:
 
 - chronicle: "NOT for op-eds (use op-ed)"
 - social-post: "NOT for chronicles (use chronicle), op-eds (use op-ed)"
-- presentation: "INTE för talepunkter att säga muntligt (use talepunkter)"
+- presentation: "NOT for spoken talking points (use talking-points)"
 
-Detta hjälper Claude välja rätt vid tvetydiga prompts.
+This helps Claude pick the right skill on ambiguous prompts.
 
-### Voice markers (svensk PAI-tillägg)
+### Voice markers (Ogmios PAI addition)
 
-Varje skill ska sluta med:
+Each skill should end with:
 
 ```
 🎯 COMPLETED: [SKILL:skill-name] [task description in 6-12 words]
 🗣️ CUSTOM COMPLETED: [SKILL:skill-name] [voice <8 words]
 ```
 
-Detta är CORE-krav, inte Anthropic-krav.
+This is a CORE requirement, not an Anthropic requirement.
 
-### Avskaffade fält (per 2026-04-29)
+### Deprecated fields (as of 2026-04-29)
 
-Får INTE finnas i nya eller uppgraderade skills:
-- `tier: N` (Tier-systemet avskaffat 2026-04-29, Väg C)
-- `voice_id: <id>` (voice styrs av CORE single-voice-policy)
-- `voice_name: <name>` (samma)
-- `priority: N` i semantic-triggers.json (no-op, sortering är deklarations-ordning)
+MUST NOT exist in new or upgraded skills:
+- `tier: N` (tier system retired 2026-04-29)
+- `voice_id: <id>` (voice handled by CORE single-voice policy)
+- `voice_name: <name>` (same)
+- `priority: N` in semantic-triggers.json (no-op; ordering follows declaration order)
 
-## Frontmatter-mall (för nya skills)
+## Frontmatter template (for new skills)
 
 ```yaml
 ---
 name: skill-name
 description: |
-  En mening syfte.
+  One sentence purpose.
 
-  [VAD] ...
+  [WHAT] ...
 
-  [NÄR] Use when: ... INTE för: ...
+  [WHEN] Use when: ... NOT for: ...
 
-  [SPRÅK] ...
+  [LANGUAGE] ...
 
   [EXPERTISE] ...
 allowed-tools: Read, Grep, Glob, Write
-disable-model-invocation: true   # endast om on-demand
+disable-model-invocation: true   # only if on-demand
 ---
 ```
 
-## Body-mall (för nya skills)
+## Body template (for new skills)
 
 ```markdown
 # Skill Name
 
-**Roll:** [Specialisttyp]
-**Syfte:** [Vad den åstadkommer]
+**Role:** [Specialist type]
+**Purpose:** [What it accomplishes]
 
-## När skillen aktiveras
+## When the skill activates
 
-[Konkreta användningsfall]
+[Concrete use cases]
 
-## Metodologisk grund
+## Methodological foundation
 
-[Centrala koncept, ramverk, principer]
+[Central concepts, frameworks, principles]
 
-## Arbetsflöde
+## Workflow
 
-[Steg-för-steg]
+[Step by step]
 
-## Output-format
+## Output format
 
-[Hur leveransen ser ut]
+[What the deliverable looks like]
 
 ## User preferences
 
-[Skill-specifika röst-/stilval]
+[Skill-specific voice / style choices]
 
 ---
 
@@ -180,15 +180,15 @@ disable-model-invocation: true   # endast om on-demand
 🗣️ CUSTOM COMPLETED: [SKILL:skill-name] [voice msg]
 ```
 
-## File-organization patterns
+## File organisation patterns
 
-### Simple (≤200 rader)
+### Simple (≤200 lines)
 ```
 skill-name/
 └── SKILL.md
 ```
 
-### Standard (200-500 rader)
+### Standard (200-500 lines)
 ```
 skill-name/
 ├── SKILL.md
@@ -196,36 +196,36 @@ skill-name/
 └── references/key-reference.md
 ```
 
-### Complex (>500 rader, MÅSTE använda progressive disclosure)
+### Complex (>500 lines, MUST use progressive disclosure)
 ```
 skill-name/
-├── SKILL.md            # ≤500 rader, pekare till references/
+├── SKILL.md            # ≤500 lines, pointers to references/
 ├── workflows/
 │   ├── workflow-1.md
 │   └── workflow-2.md
 ├── templates/output-template.md
 ├── references/
-│   ├── reference-1.md  # TOC överst om >100 rader
+│   ├── reference-1.md  # TOC at top if >100 lines
 │   └── reference-2.md
 └── examples/example-usage.md
 ```
 
-## Validerings-protokoll
+## Validation protocol
 
-Efter SKAPA eller UPPGRADERA, kör alltid:
+After CREATE or UPGRADE, always run:
 
 1. **YAML parse:** `python3 -c "import yaml; yaml.safe_load(open('SKILL.md').read().split('---')[1])"`
 2. **name regex:** `[[ "$NAME" =~ ^[a-z0-9-]+$ ]] && echo OK`
 3. **description ≤1024 chars:** `wc -c <<< "$DESC"`
-4. **body ≤500 rader:** `awk '/^---$/{++n; next} n==2' SKILL.md | wc -l`
-5. **PAI-format check:** description innehåller `[VAD]`, `[NÄR]`, `[EXPERTISE]`
-6. **JSON-validering** om semantic-triggers.json ändrats: `python3 -c "import json; json.load(open('semantic-triggers.json'))"`
-7. **Routing-test:** Kör 3-5 testfraser via semantic-router och verifiera att rätt skill triffar.
-8. **Negativkontroll:** 2-3 fraser som INTE ska trigga skillen.
+4. **body ≤500 lines:** `awk '/^---$/{++n; next} n==2' SKILL.md | wc -l`
+5. **PAI format check:** description contains `[WHAT]`, `[WHEN]`, `[EXPERTISE]`
+6. **JSON validation** if semantic-triggers.json changed: `python3 -c "import json; json.load(open('semantic-triggers.json'))"`
+7. **Routing test:** run 3-5 test phrases via the semantic router and verify the right skill activates.
+8. **Negative check:** 2-3 phrases that should NOT trigger the skill.
 
 ## Dynamic context injection
 
-Använd `` !`command` `` för live-data vid skill-load.
+Use `` !`command` `` for live data at skill-load time.
 
 ```markdown
 ## Current state
@@ -234,35 +234,35 @@ Today: !`date +%Y-%m-%d`
 ```
 
 Best practices:
-- Alltid `2>/dev/null` för att undvika error-output
-- `| head -N` för att begränsa size
-- Håll injections minimala — körs vid varje skill-load
-- Bra för: datum, fillistor, git status
+- Always `2>/dev/null` to avoid error output
+- `| head -N` to limit size
+- Keep injections minimal — they run on every skill load
+- Good for: dates, file lists, git status
 
 ## Quality checklist
 
 - [ ] Name: lowercase, hyphens, ≤64 chars, regex match
-- [ ] Description: ≤1024 chars med [VAD]/[NÄR]/[EXPERTISE] + INTE-distinktioner
-- [ ] Body: ≤500 rader, progressive disclosure om mer
-- [ ] Triggers: specifika, user-centric, både phrases och keywords
-- [ ] Voice markers: båda 🎯 och 🗣️ i slutet
-- [ ] Inga avskaffade fält (tier, voice_id, voice_name)
-- [ ] semantic-triggers.json synkad
-- [ ] SKILLS-INDEX.md synkad
-- [ ] Backup skapad innan ändring (uppgrade-läge)
-- [ ] Routing-test 3-5 positiva + 2-3 negativa pass
+- [ ] Description: ≤1024 chars with [WHAT]/[WHEN]/[EXPERTISE] + NOT-distinctions
+- [ ] Body: ≤500 lines, progressive disclosure if more
+- [ ] Triggers: specific, user-centric, both phrases and keywords
+- [ ] Voice markers: both 🎯 and 🗣️ at the end
+- [ ] No deprecated fields (tier, voice_id, voice_name)
+- [ ] semantic-triggers.json synced
+- [ ] SKILLS-INDEX.md synced
+- [ ] Backup created before edit (upgrade mode)
+- [ ] Routing test 3-5 positive + 2-3 negative pass
 
-## Efter creation eller upgrade
+## After create or upgrade
 
-1. Lägg till/uppdatera i `SKILLS-INDEX.md` (rätt sektion)
-2. Lägg till/uppdatera i `semantic-triggers.json`
-3. Testa aktivering med naturliga prompts
-4. Logga ändringen i `~/.claude/memory/learnings/` om relevant
-5. Notify the user om större ändringar
+1. Add/update in `SKILLS-INDEX.md` (correct section)
+2. Add/update in `semantic-triggers.json`
+3. Test activation with natural prompts
+4. Log the change in `~/.claude/memory/learnings/` if relevant
+5. Notify the user on major changes
 
 ## Templates
 
-Se `templates/skill-template.md` för den fullständiga starter-mallen (uppdatera den när PAI-konventioner ändras).
+See `templates/skill-template.md` for the full starter template (update it when PAI conventions change).
 
 ---
 
