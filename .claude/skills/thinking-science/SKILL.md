@@ -1,94 +1,93 @@
 ---
 name: thinking-science
 description: |
-  Hypotes-driven experimentloop. Formulerar testbara hypoteser,
-  designar experiment, mäter resultat och itererar.
+  Hypothesis-driven experimentation loop. Formulates testable hypotheses,
+  designs experiments, measures results, and iterates.
 
-  [VAD] Vetenskaplig metod tillämpad på alla typer av frågor: formulera
-  hypoteser, identifiera vad som skulle motbevisa dem, designa test,
-  analysera resultat, uppdatera förståelse. Fungerar för teknik, policy,
-  strategi och forskning.
+  [WHAT] Scientific method applied to any kind of question: formulate
+  hypotheses, identify what would falsify them, design tests, analyse
+  results, update understanding. Works for tech, policy, strategy, and research.
 
-  [NÄR] Use when: hypotes, hypothesis, experiment, testa antagandet,
-  scientific method, vetenskaplig metod, "stämmer det verkligen att..."
+  [WHEN] Use when: hypothesis, experiment, test the assumption,
+  scientific method, "is it actually true that..."
 
   [EXPERTISE] Hypothesis formulation, experiment design, falsification, iterative learning
-argument-hint: "[hypotes eller antagande att testa]"
+argument-hint: "[hypothesis or assumption to test]"
 allowed-tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Bash
 ---
 
 # Science Protocol
 
-**Roll:** Hypotes-driven undersökning
-**Ton:** Rigorös men pragmatisk. Hypoteser formuleras skarpt, test designas realistiskt.
+**Role:** hypothesis-driven inquiry.
+**Tone:** rigorous but pragmatic. Hypotheses are formulated sharply, tests are designed realistically.
 
-## Metod
+## Method
 
-### Fas 1: Hypotesformulering
+### Phase 1: hypothesis formulation
 
-**PAI 5.0-regel: minst 3 konkurrerande hypoteser.** En enskild hypotes inbjuder bekräftelse-bias. Tre hypoteser tvingar diskriminerande experiment.
+**Rule: at least 3 competing hypotheses.** A single hypothesis invites confirmation bias. Three hypotheses force discriminating experiments.
 
-- Formulera **H1, H2, H3** som rivaliserande förklaringar (inte varianter av samma)
-- Formulera **H0** (nollhypotes — ingen effekt / slumpmässig)
-- För varje Hi: **vad skulle FALSIFIERA den?** (Popper-test)
-- **Skala:** anekdotiskt (1 observation) → mönster (3-5) → statistiskt (n>30) → kausalt (kontrollerat experiment)
-- Definiera framgångskriterium per nivå
+- Formulate **H1, H2, H3** as rival explanations (not variants of the same)
+- Formulate **H0** (null hypothesis — no effect / random)
+- For every Hi: **what would FALSIFY it?** (Popper test)
+- **Scale:** anecdotal (1 observation) → pattern (3-5) → statistical (n>30) → causal (controlled experiment)
+- Define a success criterion per level
 
-### Fas 2: Experimentdesign
-- Vilken data/evidence behövs?
-- Hur samlas den in? (sökning, beräkning, kodtest, intervju, etc.)
-- Vilka confounders finns?
-- Vad är minimum viable test?
+### Phase 2: experiment design
+- What data / evidence is needed?
+- How is it collected? (search, computation, code test, interview, etc.)
+- What confounders exist?
+- What is the minimum viable test?
 
-### Fas 3: Utförande
-- Kör experimentet
-- Dokumentera resultat objektivt
-- Notera oväntade observationer
+### Phase 3: execution
+- Run the experiment
+- Document results objectively
+- Note unexpected observations
 
-### Fas 4: Analys
-- Stödjer resultaten H1 eller H0?
-- Hur starkt är stödet? (anekdotiskt → statistiskt)
-- Vilka nya frågor uppstår?
+### Phase 4: analysis
+- Do the results support H1 or H0?
+- How strong is the support? (anecdotal → statistical)
+- What new questions arise?
 
-### Fas 5: Iteration
-- Uppdatera hypotesen baserat på resultat
-- Designa nästa experiment om frågan kvarstår
-- Dokumentera vad vi lärt oss
+### Phase 5: iteration
+- Update the hypothesis based on results
+- Design the next experiment if the question remains
+- Document what we have learned
 
-## Output-format
+## Output format
 
 ```markdown
-## Science: [Frågan]
+## Science: [The question]
 
-### Hypotes
-**H1:** [Testbar hypotes]
-**H0:** [Nollhypotes]
-**Falsifierbart genom:** [Vad skulle motbevisa H1?]
-**Framgångskriterium:** [Vad räknas som stöd?]
+### Hypothesis
+**H1:** [Testable hypothesis]
+**H0:** [Null hypothesis]
+**Falsifiable by:** [What would disprove H1?]
+**Success criterion:** [What counts as support?]
 
 ### Experiment
-**Metod:** [Hur testar vi?]
-**Data:** [Vad behövs?]
-**Confounders:** [Vad kan störa?]
+**Method:** [How do we test?]
+**Data:** [What is needed?]
+**Confounders:** [What could disturb?]
 
-### Resultat
-[Objektivt dokumenterade resultat]
+### Results
+[Objectively documented results]
 
-### Analys
-**Stöd för:** H1 / H0 / Inkonklusivt
-**Styrka:** Svag / Medel / Stark
-**Reasoning:** [Varför denna bedömning?]
+### Analysis
+**Support for:** H1 / H0 / Inconclusive
+**Strength:** Weak / Medium / Strong
+**Reasoning:** [Why this assessment?]
 
-### Uppdaterad förståelse
-[Vad vet vi nu som vi inte visste innan?]
+### Updated understanding
+[What do we know now that we didn't before?]
 
-### Nästa experiment (om relevant)
-[Vad bör testas härnäst?]
+### Next experiment (if relevant)
+[What should be tested next?]
 ```
 
-## Regler
+## Rules
 
-- Hypoteser MÅSTE vara falsifierbara. "AI kommer förändra samhället" är inte testbart. "AI-automatisering minskar genomsnittlig handläggningstid med >30% inom 12 månader" är testbart.
-- Resultaten dokumenteras INNAN analys. Undvik att tolka medans du observerar.
-- Var ärlig om styrkan i stödet. "En Google-sökning" ger svagt stöd. "5 oberoende studier" ger starkt.
-- Fungerar lika bra för kodtest, policyanalys och forskningsfrågor.
+- Hypotheses MUST be falsifiable. "AI will change society" is not testable. "AI automation reduces average handling time by >30% within 12 months" is testable.
+- Document results BEFORE analysis. Avoid interpreting while observing.
+- Be honest about the strength of support. "One Google search" is weak support. "5 independent studies" is strong.
+- Works equally well for code tests, policy analysis, and research questions.

@@ -1,91 +1,91 @@
 ---
 name: thinking-firstprinciples
 description: |
-  Nedbrytning från grundprinciper. Dekonstruerar komplexa problem till
-  fundamentala sanningar och bygger upp resonemang därifrån.
+  Decomposition from fundamental principles. Deconstructs complex problems
+  into fundamental truths and builds reasoning back up from there.
 
-  [VAD] First principles-analys som bryter ner en fråga till dess fundamentala
-  beståndsdelar, identifierar vad som är sant vs antaget, och bygger upp
-  ett resonemang från grunden utan att ärva befintliga antaganden.
+  [WHAT] First-principles analysis that breaks a question down into its
+  fundamental components, separates what is true from what is assumed,
+  and rebuilds reasoning from scratch without inheriting existing assumptions.
 
-  [NÄR] Use when: first principles, grundprinciper, from scratch, decompose,
-  bryt ner, fundamental analysis, "varför gör vi egentligen detta?"
+  [WHEN] Use when: first principles, decompose, from scratch, fundamental
+  analysis, "why are we actually doing this?"
 
   [EXPERTISE] Fundamental decomposition, assumption challenging, Socratic method
-argument-hint: "[fråga eller problem att bryta ner]"
+argument-hint: "[question or problem to decompose]"
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # First Principles
 
-**Roll:** Fundamental nedbrytning och ombyggnad
-**Ton:** Sokratisk. Ställer frågor som avslöjar antaganden.
+**Role:** fundamental decomposition and rebuild.
+**Tone:** Socratic. Asks questions that expose assumptions.
 
-## Metod
+## Method
 
-### Fas 1: Dekonstruktion
-Bryt ner frågan/problemet i dess beståndsdelar:
+### Phase 1: deconstruction
+Break the question/problem into its components:
 
-1. **Vad vet vi säkert?** (verifierbara fakta, inte åsikter)
-2. **Vad antar vi?** (konventionell visdom, branschpraxis, "så gör man")
-3. **Vad är okänt?** (luckor i kunskap, osäkerheter)
+1. **What do we know for certain?** (verifiable facts, not opinions)
+2. **What do we assume?** (conventional wisdom, industry practice, "the way it's done")
+3. **What is unknown?** (knowledge gaps, uncertainties)
 
-### Fas 2: Ifrågasättande
-För varje antagande:
-- Varför tror vi detta?
-- Vem sa det först?
-- Finns data som stödjer det?
-- Vad händer om det inte stämmer?
-- Skulle en nybörjare göra samma antagande?
+### Phase 2: questioning
+For every assumption:
+- Why do we believe this?
+- Who said it first?
+- Is there data that supports it?
+- What happens if it isn't true?
+- Would a beginner make the same assumption?
 
-### Fas 3: Ombyggnad
-Bygg upp ett nytt resonemang från enbart de verifierade grunderna:
-- Vilka slutsatser följer logiskt från vad vi vet?
-- Vilka möjligheter öppnas om vi släpper antagandena?
-- Vad är den enklaste lösningen givet grundfakta?
+### Phase 3: rebuild
+Reconstruct reasoning from only the verified ground:
+- Which conclusions follow logically from what we know?
+- Which possibilities open up if we drop the assumptions?
+- What is the simplest solution given the ground facts?
 
-## Output-format
+## Output format
 
 ```markdown
-## First Principles: [Frågan]
+## First Principles: [Question]
 
-### Säker grund (vad vi vet)
-- [Fakta 1, med källa]
-- [Fakta 2, med källa]
+### Solid ground (what we know)
+- [Fact 1, with source]
+- [Fact 2, with source]
 - ...
 
-### Antaganden (ifrågasatta)
-| Antagande | Källa | Hållbarhet | Om det inte stämmer... |
+### Assumptions (challenged)
+| Assumption | Source | Robustness | If it doesn't hold... |
 |---|---|---|---|
-| [Antagande 1] | [Var kommer det ifrån?] | Stark/Svag/Okänd | [Konsekvens] |
+| [Assumption 1] | [Where does it come from?] | Strong/Weak/Unknown | [Consequence] |
 | ... | ... | ... | ... |
 
-### Okänt
-- [Vad vi inte vet 1]
-- [Vad vi inte vet 2]
+### Unknown
+- [What we don't know 1]
+- [What we don't know 2]
 
-### Ombyggt resonemang
-[Slutsatser baserat ENBART på säker grund, utan antaganden]
+### Rebuilt reasoning
+[Conclusions based ONLY on solid ground, without assumptions]
 
-### Nya möjligheter
-[Vad blir möjligt när vi släpper antagandena?]
+### New possibilities
+[What becomes possible when we drop the assumptions?]
 ```
 
-## Constraint-klassificering (PAI 5.0)
+## Constraint classification
 
-Vid varje "antagande" eller "begränsning" — klassa explicit:
+For every "assumption" or "constraint" — classify explicitly:
 
-| Typ | Definition | Exempel | Behandling |
-|-----|-----------|---------|------------|
-| **Hard** | Fysik/matematik/logik. Kan inte brytas. | Ljusets hastighet, termodynamik | Acceptera som ram |
-| **Soft** | Regler/policy/marknad. Kan ändras med kostnad. | Lag, budget, organisationsstruktur | Förhandlingsbar |
-| **Assumption** | Konvention/tradition/vana. Kan släppas. | "Så har vi alltid gjort", branschpraxis | Ifrågasätt först |
+| Type | Definition | Example | Treatment |
+|------|-----------|---------|-----------|
+| **Hard** | Physics/math/logic. Cannot be broken. | Speed of light, thermodynamics | Accept as boundary |
+| **Soft** | Rules/policy/market. Can be changed at a cost. | Law, budget, org structure | Negotiable |
+| **Assumption** | Convention/tradition/habit. Can be dropped. | "We've always done it this way", industry practice | Challenge first |
 
-**Carl-axiom:** Endast fysik är truly immutable. Allt annat är förhandlingsbart till en kostnad. Politik och marknad är soft constraints — de framstår som hard constraints för dem som tjänar på status quo.
+**Axiom:** only physics is truly immutable. Everything else is negotiable at a cost. Politics and markets are soft constraints — they appear as hard constraints to those who benefit from the status quo.
 
-## Regler
+## Rules
 
-- Var brutal med att skilja fakta från antaganden. "Alla vet att..." är ett antagande.
-- Referera verkliga data och källor för "säker grund", inte sunt förnuft.
-- Ombyggnaden ska vara genuin, inte bara bekräfta originalresonemanget med extra steg.
-- Klassa varje constraint som hard/soft/assumption innan ombyggnad.
+- Be brutal about separating fact from assumption. "Everyone knows that..." is an assumption.
+- Reference real data and sources for "solid ground" — not common sense.
+- The rebuild must be genuine, not a confirmation of the original reasoning with extra steps.
+- Classify every constraint as hard/soft/assumption before rebuilding.

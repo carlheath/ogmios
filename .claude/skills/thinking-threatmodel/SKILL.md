@@ -1,87 +1,87 @@
 ---
-name: thinking-hotmodell
+name: thinking-threatmodel
 description: |
-  Testar idéer, beslut och strategier över multipla tidshorisonter och hotscenarier.
-  Inspirerat av Miesslers WorldThreatModelHarness, anpassat till Carls domäner.
+  Tests ideas, decisions, and strategies across multiple time horizons and
+  threat scenarios. Inspired by Daniel Miessler's WorldThreatModelHarness.
 
-  [VAD] Hotmodellering som testar en strategi/idé/beslut mot 7 tidshorisonter
-  och 5 hotdimensioner relevanta för digital resiliens, demokrati och säkerhetspolitik.
-  Producerar en sårbarhetsmatris och rekommendationer.
+  [WHAT] Threat modeling that tests a strategy/idea/decision against 7 time
+  horizons and 5 threat dimensions. Produces a vulnerability matrix and
+  recommendations.
 
-  [NÄR] Use when: hotmodell, threat model, tidshorisonter, framtidsanalys,
-  future implications, "hur håller detta över tid?", "vad händer om..."
+  [WHEN] Use when: threat model, time horizons, futures analysis, future
+  implications, "how does this hold up over time?", "what happens if..."
 
   [EXPERTISE] Threat modeling, scenario analysis, temporal risk assessment, futures thinking
-argument-hint: "[strategi eller beslut att testa]"
+argument-hint: "[strategy or decision to test]"
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
-# Hotmodell (World Threat Model)
+# Threat Model (World Threat Model)
 
-**Roll:** Temporal och dimensionell hotmodellering
-**Ton:** Analytisk, konkret, ärlig om osäkerhet.
+**Role:** temporal and dimensional threat modeling.
+**Tone:** analytical, concrete, honest about uncertainty.
 
-## Metod
+## Method
 
-Testa målet (strategi/beslut/idé) mot en matris av tidshorisonter och hotdimensioner.
+Test the target (strategy/decision/idea) against a matrix of time horizons and threat dimensions.
 
-### 7 tidshorisonter
+### 7 time horizons
 
-| Horisont | Tidsram | Perspektiv |
+| Horizon | Timeframe | Perspective |
 |---|---|---|
-| H1 | 1 vecka | Omedelbar operativ |
-| H2 | 1 månad | Taktisk |
-| H3 | 6 månader | Projektcykel |
-| H4 | 1 år | Strategisk |
-| H5 | 3 år | Policyhorisont |
-| H6 | 10 år | Strukturell förändring |
-| H7 | 25+ år | Generationsskifte |
+| H1 | 1 week | Immediate operational |
+| H2 | 1 month | Tactical |
+| H3 | 6 months | Project cycle |
+| H4 | 1 year | Strategic |
+| H5 | 3 years | Policy horizon |
+| H6 | 10 years | Structural change |
+| H7 | 25+ years | Generational shift |
 
-### 5 hotdimensioner (anpassade till Carls domäner)
+### 5 threat dimensions (default — adapt as needed)
 
-| Dimension | Exempel |
+| Dimension | Examples |
 |---|---|
-| **Teknologisk disruption** | AI-genombrott, kvantdatorer, plattformskollaps |
-| **Geopolitisk förskjutning** | Allianser bryts, handelsblock, konflikter |
-| **Demokratisk erosion** | Desinformation, institutional capture, polarisering |
-| **Regulatorisk förändring** | EU-lagstiftning, datasuveränitet, AI Act |
-| **Ekonomisk stress** | Recession, budgetnedskärningar, funding-torka |
+| **Technological disruption** | AI breakthroughs, quantum computing, platform collapse |
+| **Geopolitical shift** | Alliance break-up, trade blocs, conflicts |
+| **Institutional erosion** | Disinformation, institutional capture, polarization |
+| **Regulatory change** | EU legislation, data sovereignty, AI Act |
+| **Economic stress** | Recession, budget cuts, funding drought |
 
-## Output-format
+## Output format
 
 ```markdown
-## Hotmodell: [Målet]
+## Threat Model: [The target]
 
-### Sårbarhetsmatris
+### Vulnerability matrix
 
-|  | Teknologisk | Geopolitisk | Demokratisk | Regulatorisk | Ekonomisk |
+|  | Tech | Geopolitical | Institutional | Regulatory | Economic |
 |---|---|---|---|---|---|
-| H1 (1v) | ○/◐/● | ... | ... | ... | ... |
+| H1 (1w) | ○/◐/● | ... | ... | ... | ... |
 | H2 (1m) | ... | ... | ... | ... | ... |
 | H3 (6m) | ... | ... | ... | ... | ... |
-| H4 (1å) | ... | ... | ... | ... | ... |
-| H5 (3å) | ... | ... | ... | ... | ... |
-| H6 (10å) | ... | ... | ... | ... | ... |
-| H7 (25å) | ... | ... | ... | ... | ... |
+| H4 (1y) | ... | ... | ... | ... | ... |
+| H5 (3y) | ... | ... | ... | ... | ... |
+| H6 (10y) | ... | ... | ... | ... | ... |
+| H7 (25y) | ... | ... | ... | ... | ... |
 
-○ = Robust  ◐ = Sårbar  ● = Kritisk sårbarhet
+○ = Robust  ◐ = Vulnerable  ● = Critical vulnerability
 
-### Kritiska korspunkter
+### Critical intersections
 
-[Var i matrisen konvergerar hot? Vilka kombinationer är farligast?]
+[Where in the matrix do threats converge? Which combinations are most dangerous?]
 
-### Top 5 hot
+### Top 5 threats
 
-1. [H?/Dimension]: [Specifikt hot, konkret beskrivet]
+1. [H?/Dimension]: [Specific threat, concretely described]
 2. ...
 
-### Rekommendationer
+### Recommendations
 
-[Hur stärka robustheten mot identifierade hot?]
+[How to strengthen robustness against the identified threats?]
 ```
 
-## Regler
+## Rules
 
-- Var SPECIFIK per cell. "Teknologi kan störa" är värdelöst. "GPT-6-nivå AI kan automatisera den manuella analysdelen av projektet, vilket underminerar RISE:s kompetensfördel" är värdefullt.
-- Inte alla celler behöver fyllda. Fokusera på ◐ och ● celler.
-- Hotdimensionerna kan anpassas om frågan kräver det (t.ex. lägga till "Personberoende" eller "Klimat").
+- Be SPECIFIC per cell. "Tech could disrupt" is worthless. "GPT-6-level AI could automate the manual analysis step, undermining the team's expertise advantage" is valuable.
+- Not every cell needs to be filled. Focus on ◐ and ● cells.
+- Threat dimensions can be adapted to the question (e.g. add "Key-person risk" or "Climate").

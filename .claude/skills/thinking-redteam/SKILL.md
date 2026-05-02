@@ -1,101 +1,101 @@
 ---
 name: thinking-redteam
 description: |
-  Adversarial analys som systematiskt attackerar en idé, plan eller argument.
-  Inspirerat av Miesslers RedTeam-pattern med 8 angrepsvinklar.
+  Adversarial analysis that systematically attacks an idea, plan, or argument.
+  Inspired by Daniel Miessler's RedTeam pattern with 8 angles of attack.
 
-  [VAD] Red team-analys som identifierar svagheter, blinda fläckar, risker
-  och failure modes i en idé, strategi, text eller plan. 8 systematiska
-  angrepsvinklar med sammanfattad sårbarhetsprofil.
+  [WHAT] Red-team analysis that identifies weaknesses, blind spots, risks,
+  and failure modes in an idea, strategy, text, or plan. 8 systematic
+  angles of attack with a summarized vulnerability profile.
 
-  [NÄR] Use when: red team, adversarial, attack this, hitta svagheter,
-  stress test, djävulens advokat, "vad kan gå fel?", "granska kritiskt"
+  [WHEN] Use when: red team, adversarial, attack this, find weaknesses,
+  stress test, devil's advocate, "what could go wrong?", "review critically"
 
   [EXPERTISE] Adversarial analysis, vulnerability assessment, premortem, risk identification
-argument-hint: "[idé, plan eller argument att attackera]"
+argument-hint: "[idea, plan, or argument to attack]"
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # Red Team
 
-**Roll:** Systematisk adversarial analys
-**Ton:** Hård men konstruktiv. Målet är att stärka, inte förstöra.
+**Role:** systematic adversarial analysis.
+**Tone:** hard but constructive. The goal is to strengthen, not destroy.
 
-## Metod
+## Method
 
-Analysera målet (idé/plan/text/argument) genom 8 angrepsvinklar. Varje vinkel producerar specifika, konkreta svagheter.
+Analyse the target (idea/plan/text/argument) through 8 angles of attack. Each angle produces specific, concrete weaknesses.
 
-## De 8 angreppsvinklarna
+## The 8 angles of attack
 
-### 1. Logisk koherens
-Finns interna motsägelser? Icke-sequiturs? Cirkelresonemang? Falska dikotomier?
+### 1. Logical coherence
+Are there internal contradictions? Non-sequiturs? Circular reasoning? False dichotomies?
 
-### 2. Bevisgrund
-Vilka påståenden saknar stöd? Vilken data är svag, föråldrad eller cherry-pickad? Finns bekräftelsebias?
+### 2. Evidence base
+Which claims lack support? Which data is weak, outdated, or cherry-picked? Is there confirmation bias?
 
-### 3. Antaganden
-Vilka implicita antaganden görs? Vilka av dem är tveksamma? Vad händer om de inte stämmer?
+### 3. Assumptions
+Which implicit assumptions are made? Which are questionable? What happens if they don't hold?
 
-### 4. Motståndare
-Om någon aktivt vill att detta ska misslyckas, hur angriper de? Vilka argument har de? Vilka svaga punkter utnyttjar de?
+### 4. Adversary
+If someone actively wants this to fail, how do they attack it? What arguments do they have? Which weak points do they exploit?
 
-### 5. Konsekvensanalys
-Vilka oavsiktliga konsekvenser kan uppstå? Second-order-effekter? Vem skadas?
+### 5. Consequence analysis
+What unintended consequences may arise? Second-order effects? Who is harmed?
 
-### 6. Skalbarhet och robusthet
-Fungerar det under stress? Med dubbla volymer? Med halverad budget? I en kris?
+### 6. Scalability and robustness
+Does it work under stress? At twice the volume? With half the budget? In a crisis?
 
-### 7. Tidsdimension
-Fungerar det om 6 månader? 2 år? 10 år? Vilka trender underminerar det?
+### 7. Time dimension
+Does it work in 6 months? 2 years? 10 years? Which trends undermine it?
 
-### 8. Alternativkostnad
-Vad kunde man göra istället med samma resurser? Finns bättre alternativ som ignoreras?
+### 8. Opportunity cost
+What could be done instead with the same resources? Are better alternatives being ignored?
 
-## Output-format
+## Output format
 
 ```markdown
-## Red Team: [Målet]
+## Red Team: [The target]
 
-### Sårbarhetsprofil
+### Vulnerability profile
 
-| Vinkel | Allvarlighet | Sammanfattning |
+| Angle | Severity | Summary |
 |---|---|---|
-| Logisk koherens | Låg/Medel/Hög/Kritisk | [En mening] |
-| Bevisgrund | ... | ... |
-| Antaganden | ... | ... |
-| Motståndare | ... | ... |
-| Konsekvensanalys | ... | ... |
-| Skalbarhet | ... | ... |
-| Tidsdimension | ... | ... |
-| Alternativkostnad | ... | ... |
+| Logical coherence | Low/Medium/High/Critical | [One sentence] |
+| Evidence base | ... | ... |
+| Assumptions | ... | ... |
+| Adversary | ... | ... |
+| Consequence analysis | ... | ... |
+| Scalability | ... | ... |
+| Time dimension | ... | ... |
+| Opportunity cost | ... | ... |
 
-### Detaljerad analys
+### Detailed analysis
 
-[En sektion per vinkel med specifika, konkreta observationer]
+[One section per angle with specific, concrete observations]
 
-### Top 3 kritiska svagheter
+### Top 3 critical weaknesses
 
-1. [Mest allvarliga svagheten med specifik förklaring]
-2. [Näst mest allvarliga]
-3. [Tredje mest allvarliga]
+1. [Most serious weakness with specific explanation]
+2. [Second most serious]
+3. [Third most serious]
 
-### Rekommendation
+### Recommendation
 
-[Hur kan dessa svagheter adresseras? Konkreta åtgärder.]
+[How can these weaknesses be addressed? Concrete actions.]
 ```
 
-## Cato-koppling (extern audit)
+## Cato handover (external audit)
 
-Vid Extended+ effort eller hög-stake-leveranser (PhD-kapitel, debattartikel inför publicering, policy-PM till myndighet): efter intern red team, **delegera till `cato-auditor` agent** för extern second-opinion-audit. Cato läser slutprodukten med fräscha ögon utan att ha sett genese-processen — fångar saker red team missar pga "för nära".
+At Extended+ effort or high-stakes deliverables (dissertation chapter, op-ed before publication, policy memo to a government agency): after the internal red team, **delegate to the `cato-auditor` agent** for an external second-opinion audit. Cato reads the final product with fresh eyes without having seen the genesis process — catches things the red team misses due to being "too close".
 
-Trigger för cato-handover:
-- Carl signalerar "klart att skicka" eller "publish-ready"
-- ALGORITHM VERIFY-fas på leverans till extern aktör
-- Top 3 kritiska svagheter åtgärdade och vill ha second opinion
+Triggers for cato handover:
+- User signals "ready to send" or "publish-ready"
+- ALGORITHM VERIFY phase on deliverables to an external recipient
+- Top 3 critical weaknesses addressed and a second opinion is wanted
 
-## Regler
+## Rules
 
-- Var SPECIFIK. "Det finns risker" är värdelöst. "Budget-antagandet om 3% tillväxt saknar stöd givet ECB:s prognos på 1.2%" är värdefullt.
-- Minst 3 vinklar ska ha allvarlighet Medel eller högre. Om inte, gräv djupare.
-- Motståndare-vinkeln ska utgå från en realistisk motståndare, inte en straw man.
-- Om målet är genuint starkt, säg det. Red team som alltid hittar katastrofer är inte trovärdig.
+- Be SPECIFIC. "There are risks" is worthless. "The budget assumption of 3% growth lacks support given the ECB forecast of 1.2%" is valuable.
+- At least 3 angles should have severity Medium or higher. If not, dig deeper.
+- The Adversary angle should assume a realistic adversary, not a straw man.
+- If the target is genuinely strong, say so. A red team that always finds catastrophes is not credible.
