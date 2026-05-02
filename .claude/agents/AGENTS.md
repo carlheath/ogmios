@@ -1,100 +1,109 @@
-# AGENTS — Ogmios agent-katalog
+# AGENTS — Ogmios agent registry
 
-Navigations-dokument över alla agenter i `~/.claude/agents/`. Skapad i PAI 5.0-uppgraderingen Sektion 4.
+Navigation document for all agents in `~/.claude/agents/`.
 
-**Roll:** Navigations-doc, INTE kärnartefakt. semantic-router fortsätter läsa `~/.claude/hooks/semantic-triggers.json`. AGENTS.md är för Carl-transparens + framtida konsumenter (DelegationGuard nudges, vecko-rapport).
+**Role:** navigation document, not a core artefact. The semantic-router continues to read `~/.claude/hooks/semantic-triggers.json`. AGENTS.md exists for transparency, DelegationGuard nudges, and weekly reporting.
 
-**Bevarandekrav:** code-engineer + security-engineer + test-engineer förblir explicit-only (Sprint 4 / F3.3-fix). Får INTE auto-discoveras.
+**Preservation requirement:** code-engineer, security-engineer, and test-engineer remain explicit-only. They MUST NOT be auto-discovered.
 
-## Befintliga 13 agenter
+## Research and processing agents
 
-| Agent | Modell | Triggers (sammanfattat) | Skills (rekommenderade) | MCP (rekommenderade) | Status |
-|-------|--------|-------------------------|--------------------------|------------------------|--------|
-| **academic-researcher** | sonnet | phd, doktorand, avhandling, thesis, dissertation, litteraturöversikt | academic, granska | zotero, arxiv, kb | aktiv |
-| **kronika-researcher** | sonnet | krönika, chronicle, opinion piece, bloggtext | carl-kronika, granska | exa, brightdata, searxng | aktiv |
-| **omvarld-researcher** | sonnet | omvärld, geopolitik, hybridhot, Nordic, Baltic, ryssland, NATO | omvarld-* (signal/struktur/kontext/syntes) | exa, searxng, brightdata, kb | aktiv |
-| **person-researcher** | sonnet | person research, vem är, who is, personakt, bakgrund om | person-osint, ekonomisk-osint | linkedin, exa, brightdata | aktiv |
-| **meeting-processor** | sonnet | mötesanteckningar, process meeting, åtgärder från möte | arkivet-anteckning, granska | obsidian | aktiv |
-| **project-processor** | sonnet | projektrapport, statusrapport, leveransrapport, projektsammanfattning | arkivet-anteckning, technical-writing | obsidian | aktiv |
-| **source-processor** | sonnet | readwise, zotero, bearbeta källa, source to note | arkivet-anteckning, granska | obsidian, zotero, brightdata | aktiv |
-| **ml-researcher** | sonnet | ml, ai models, huggingface, machine learning | engineering, technical-writing | huggingface, context7 | aktiv |
-| **social-researcher** | sonnet | bluesky, sociala medier, social listening | some, granska | bluesky | aktiv |
-| **ux-researcher** | sonnet | ux, design patterns, tillgänglighet, accessibility | design | exa, brightdata | aktiv |
-| **code-engineer** | haiku | (EXPLICIT-ONLY: @code-engineer eller "code review" namnge) | engineering, security | github, context7 | explicit-only |
-| **security-engineer** | (sonnet?) | (EXPLICIT-ONLY: @security-engineer eller "security audit" namnge) | security, engineering | github, context7 | explicit-only |
-| **test-engineer** | (sonnet?) | (EXPLICIT-ONLY: @test-engineer eller "test coverage" namnge) | engineering | github, context7 | explicit-only |
+| Agent | Model | Triggers (summary) | Recommended skills | Recommended MCP | Status |
+|-------|-------|-------------------|--------------------|-----------------|--------|
+| **academic-researcher** | sonnet | phd, dissertation, thesis, literature review | academic, fact-check | zotero, arxiv, kb | active |
+| **chronicle-researcher** | sonnet | chronicle, opinion piece, blog post | chronicle, fact-check | exa, brightdata, searxng | active |
+| **intelligence-researcher** | sonnet | geopolitics, hybrid threats, foreign affairs | intelligence-* (signal/structure/context/synthesis) | exa, searxng, brightdata, kb | active |
+| **person-researcher** | sonnet | person research, who is, background, profile | person-osint, financial-osint | linkedin, exa, brightdata | active |
+| **meeting-processor** | sonnet | meeting notes, action items, follow-up | obsidian-note, fact-check | obsidian | active |
+| **project-processor** | sonnet | project report, status report, deliverable summary | obsidian-note, technical-writing | obsidian | active |
+| **source-processor** | sonnet | readwise, zotero, source to note | obsidian-note, fact-check | obsidian, zotero, brightdata | active |
+| **ml-researcher** | sonnet | ml, ai models, huggingface, machine learning | engineering, technical-writing | huggingface, context7 | active |
+| **social-researcher** | sonnet | social media, bluesky, social listening | social-post, fact-check | bluesky | active |
+| **ux-researcher** | sonnet | ux, design patterns, accessibility | design | exa, brightdata | active |
 
-## Nya agenter (PAI 5.0-uppgradering Fas 4)
+## Explicit-only engineering agents
 
-| Agent | Modell + bridge | Roll | Skills | MCP | API-script |
-|-------|-----------------|------|--------|------|------------|
-| **gemini-researcher** | opus dirigent + Gemini Pro 2.5 | Långkontext-research (NATO-rapporter, SOU, paper-batch) | omvarld-* | exa, searxng | `~/.claude/scripts/call-gemini` |
-| **cato-auditor** | opus dirigent + Gemini + GPT cross-check | Cross-vendor adversarial review av krönika/PM/kod | granska, thinking-redteam | (none direct) | `~/.claude/scripts/call-cross-vendor` |
-| **bild-skapare** | opus dirigent + Gemini Nano Banana Pro / GPT-Image-1 | Bilder för bloggposter, presentationer, sociala medier | (none) | (none direct) | `~/.claude/scripts/call-image-api` |
-| **forge-coder** | opus dirigent + GPT-5 (direkt API, ej codex CLI) | Cross-vendor code producer för viktiga kod-projekt | engineering, security, technical-writing | github, context7 | `~/.claude/scripts/call-openai-code` |
+These never auto-discover. Invoke by `@agent-name` or direct naming.
 
-## Orkestrerings-regler
+| Agent | Model | Trigger | Skills | MCP |
+|-------|-------|---------|--------|------|
+| **code-engineer** | haiku | `@code-engineer` or "code review" | engineering, security | github, context7 |
+| **security-engineer** | sonnet | `@security-engineer` or "security audit" | security, engineering | github, context7 |
+| **test-engineer** | sonnet | `@test-engineer` or "test coverage" | engineering | github, context7 |
 
-### När anropa specialist-agent (auto-discovery)
-- Trigger-fras matchar agent-description (semantic-router-detection)
-- DelegationGuard nudgar mot specialist om general-purpose valdes med matchande trigger
-- Algorithm PLAN-fas vid Advanced+ tier väljer minst 1 agent från denna lista (om triggers matchar)
+## Cross-vendor agents
 
-### När INTE anropa specialist
-- Carls explicita-only-agenter (code-engineer, security-engineer, test-engineer) — bara vid `@agent-name` eller direkt namngivning
-- Triviala uppgifter där main-context-kompetens räcker
+These shell out to non-Claude vendors via helper scripts in `~/.claude/scripts/`.
 
-### Cross-vendor-default
+| Agent | Bridge | Role | Skills | API script |
+|-------|--------|------|--------|------------|
+| **gemini-researcher** | Gemini Pro 2.5 | Long-context research (large reports, paper batches) | intelligence-* | `~/.claude/scripts/call-gemini` |
+| **cato-auditor** | Gemini + GPT cross-check | Cross-vendor adversarial review of text or code | fact-check, thinking-redteam | `~/.claude/scripts/call-cross-vendor` |
+| **image-creator** | Gemini Nano Banana Pro / GPT-Image-1 | Images for posts, presentations, social media | (none) | `~/.claude/scripts/call-image-api` |
+| **forge-coder** | GPT-5 (direct API) | Cross-vendor code producer for important code projects | engineering, security, technical-writing | `~/.claude/scripts/call-openai` |
 
-| Situation | Default agent | Anledning |
-|-----------|---------------|-----------|
-| Stora dokument (NATO/SOU/papers) | gemini-researcher | Gemini Pro 2.5 har 2M-token-fönster |
-| Krönika/PM/kod kvalitetsgranskning vid Advanced+ | cato-auditor | Cross-vendor-perspektiv mot blind-fläckar |
-| Bilder för publik delning | bild-skapare | Carl-review före publicering |
-| Komplex kod-uppgift | forge-coder | Cross-vendor producer för production-grade kod |
+## Orchestration rules
 
-### Säkerhetspolicy (cross-vendor)
+### When to invoke a specialist agent (auto-discovery)
+- A trigger phrase matches the agent description (via semantic-router detection).
+- DelegationGuard nudges toward a specialist when `general-purpose` was selected despite a matching trigger.
+- The Algorithm PLAN phase at Advanced+ tier selects at least one agent from this list (when triggers match).
 
-**cato-auditor används INTE för:**
-- Sjukvårdsberedskap-material
-- NATO-relaterat material (klassat eller kontextuellt känsligt)
-- Personuppgifter (utöver publik OSINT)
+### When NOT to invoke a specialist
+- Explicit-only agents (code-engineer, security-engineer, test-engineer) — only when named.
+- Trivial tasks where main-context competence suffices.
 
-**Bild-skapare:** alla genererade bilder Carl-review före publik användning.
+### Cross-vendor defaults
 
-**Cross-vendor data:** alla anrop till Gemini + OpenAI skickar data till tredje part. Inte aktivera för känsliga kontext.
+| Situation | Default agent | Reason |
+|-----------|---------------|--------|
+| Large documents (long reports, paper batches) | gemini-researcher | Gemini Pro 2.5 has a 2M-token context window |
+| Text or code quality review at Advanced+ | cato-auditor | Cross-vendor perspective for blind-spot detection |
+| Images for public sharing | image-creator | User review before publication |
+| Complex code task | forge-coder | Cross-vendor producer for production-grade code |
 
-## Anropsflöde
+### Cross-vendor security policy
+
+**cato-auditor MUST NOT be used for:**
+- Sensitive operational material classified by your organisation.
+- Material under non-disclosure or with regulatory constraints.
+- Personal data beyond publicly available OSINT.
+
+**image-creator:** all generated images get a human review before public use.
+
+**Cross-vendor data flow:** every call to Gemini or OpenAI sends data to a third party. Do not enable for sensitive contexts.
+
+## Invocation flow
 
 ```
-Carl prompt
+user prompt
   ↓
 prompt-processor (mode + tier classification)
   ↓
-semantic-router (triggers semantic-triggers.json)
+semantic-router (reads semantic-triggers.json)
   ↓
-DelegationGuard (nudgar mot specialist om matchning)
+DelegationGuard (nudges toward specialist when matched)
   ↓
-[Carl/AI väljer agent]
+[user/AI selects agent]
   ↓
 Task tool → agent
   ↓
-agent läser CONTEXT_ROUTING / sina skills / sina MCP
+agent reads its skills and MCP whitelist
   ↓
-[För cross-vendor: agent shellar till call-gemini/call-cross-vendor/etc]
+[for cross-vendor: agent shells out to call-gemini / call-cross-vendor / etc.]
   ↓
-agent returnerar output
+agent returns output
   ↓
-PostToolUse:Task → CapabilityAudit emit capability.invoked event
+PostToolUse:Task → CapabilityAudit emits a capability.invoked event
 ```
 
-## Versionshistorik
+## Version history
 
-- **2026-05-01 v1.0:** Initial AGENTS.md vid PAI 5.0-uppgradering Sektion 4. 13 befintliga + 4 nya agenter dokumenterade.
+- **v3.0 (2026-05-02):** initial public release. 10 research agents + 3 explicit-only engineering agents + 4 cross-vendor agents.
 
-## Beroende-pekare
+## Dependencies
 
-- **semantic-triggers.json** (`~/.claude/hooks/semantic-triggers.json`) — router-input för auto-discovery
-- **DelegationGuard.hook.ts** — proaktiva nudges från general-purpose till specialist
-- **CapabilityAudit.hook.ts** — emittar capability.invoked-events för Algorithm VERIFY-fas
-- **Capabilities.md** (`~/.claude/system/Capabilities.md`) — closed enumeration av thinking-skills (delmängd av detta dokument)
+- **semantic-triggers.json** (`~/.claude/hooks/semantic-triggers.json`) — router input for auto-discovery
+- **DelegationGuard.hook.ts** — proactive nudges from `general-purpose` to specialists
+- **CapabilityAudit.hook.ts** — emits capability.invoked events for the Algorithm VERIFY phase
+- **Capabilities.md** (`~/.claude/system/Capabilities.md`) — closed enumeration of thinking-skills (subset of this document)
