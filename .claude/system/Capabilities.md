@@ -1,69 +1,66 @@
 # Ogmios Capabilities — closed enumeration
 
-Den **kanoniska listan** över thinking-capabilities som Algorithm-PLAN-fasen får välja från. Listan är en delmängd av AGENTS.md (alla agenter med skills+MCP-whitelist) — Capabilities.md är specifikt för **kvalitativt resonemang**.
+The **canonical list** of thinking-capabilities the Algorithm PLAN phase may select from. The list is a subset of the agent registry (every agent with skill + MCP whitelist) — Capabilities.md is specifically for **qualitative reasoning**.
 
-**Princip från Miessler v6.3.0:** Att uppfinna en thinking-capability-namn på run-time som inte finns i listan är en **PHANTOM thinking capability** och räknas som CRITICAL FAILURE i Capability-Name Audit Gate.
+**Principle from Miessler PAI v6.3.0:** inventing a thinking-capability name at run-time that isn't on this list is a **PHANTOM thinking capability** and counts as a CRITICAL FAILURE in the Capability-Name Audit Gate.
 
-**Versionsbump-regel:** Ny thinking-capability läggs till genom att redigera denna fil och bumpa Algorithm minor-version. Aldrig genom ad-hoc-invention.
+**Version-bump rule:** new thinking-capabilities are added by editing this file and bumping the Algorithm minor version. Never via ad-hoc invention.
 
-## Kanoniska thinking-capabilities (Carls system)
+## Canonical thinking-capabilities
 
-| Skill | Status | Roll | Källa |
-|-------|--------|------|-------|
-| **thinking-firstprinciples** | aktiv | Sokratisk dekonstruktion + ombyggnad. Hard/soft/assumption-classification. | Berikad i Sektion 7A.A2 |
-| **thinking-redteam** | aktiv | 8 angrepsvinklar adversarial analys. Optional cato-koppling vid Advanced+. | Sektion 7A.A3 |
-| **thinking-rad** | aktiv | 4 rådgivare deliberation. Round-by-round-format. | Berikad i Sektion 7A.A5 |
-| **thinking-hotmodell** | aktiv | 7 tidshorisonter + 5 hotdimensioner. World threat model svensk-anpassad. | Oförändrad |
-| **thinking-science** | aktiv | Hypotes-driven loop. Min 3 hypoteser, falsifiability, mikro/meso/makro. | Berikad i Sektion 7A.A6 |
-| **omvarld-struktur** | aktiv | Strukturerad omvärldsanalys. | Befintlig |
-| **granska** | aktiv | Kritisk granskning av text/argument/kod. | Befintlig |
-| **situationsanalys** | aktiv | 3-fas situations-orientering (Kartlägg/Grotta/Gör). | Befintlig |
-| **systemtankande** | väntar | 5 workflows: Iceberg/CausalLoop/FindArchetype/FindLeverage/ConceptMap. | Skapas i Sektion 7A.A4 |
-| **rotorsaksanalys** | väntar | 5 metoder: femfrågor/fiskben/postmortem/felfaltsträd/IS-IS-NOT. | Skapas i Sektion 7A.A7 |
-| **extrahera-visdom** | väntar | Content-adaptive wisdom-extraktion, 5 depth levels. | Skapas i Sektion 7A.A1 |
+| Skill | Role |
+|-------|------|
+| **thinking-firstprinciples** | Socratic deconstruction and rebuild. Hard/soft/assumption classification. |
+| **thinking-redteam** | 8 adversarial angles. Optional cross-vendor pairing at Advanced+. |
+| **thinking-council** | 4-advisor deliberation. Round-by-round format. |
+| **thinking-threatmodel** | 7 time horizons × 5 threat dimensions. World-threat-model adapted. |
+| **thinking-science** | Hypothesis-driven loop. Minimum 3 hypotheses, falsifiability, micro/meso/macro. |
+| **systems-thinking** | 5 workflows: Iceberg, CausalLoop, FindArchetype, FindLeverage, ConceptMap. |
+| **root-cause-analysis** | 5 methods: 5-whys, fishbone, postmortem, fault-tree, IS/IS-NOT. |
+| **extract-wisdom** | Content-adaptive wisdom extraction across 5 depth levels. |
+| **fact-check** | Critical review of text, arguments, code. |
+| **situation-analysis** | 3-phase situational orientation (Map / Drill / Act). |
 
-**Aktiv = användbar idag. Väntar = ska byggas i Sektion 7A.**
+## Capability count rule
 
-## Capability count-regel
+The Algorithm PLAN phase selects X capabilities based on effort tier:
 
-Algorithm PLAN-fasen väljer X capabilities baserat på effort-tier:
+| Tier | Thinking-floor (HARD) | Total min capabilities |
+|------|------------------------|--------------------------|
+| Standard | 0-1 | 1-2 |
+| Extended | ≥2 | 3-5 |
+| Advanced | ≥4 | 4-7 |
+| Deep | ≥6 | 6-10 |
+| Comprehensive | ≥8 | 8-15 |
 
-| Tier (Carl) | Tier (Miessler) | Thinking-floor (HARD) | Total min capabilities |
-|-------------|------------------|------------------------|--------------------------|
-| Standard | E1 | 0-1 | 1-2 |
-| Extended | E2 | ≥2 | 3-5 |
-| Advanced | E3 | ≥4 | 4-7 |
-| Deep | E4 | ≥6 | 6-10 |
-| Comprehensive | E5 | ≥8 | 8-15 |
-
-**Hard-floor på thinking** = kan inte relaxeras via "show your math". Under-floor är verification failure.
+**Hard-floor on thinking** = cannot be relaxed via "show your math". Under-floor is a verification failure.
 
 ## Capability-Name Audit Gate
 
-Vid OBSERVE→THINK-fas-övergång (Sektion 1.4c, framtida implementation):
-1. Läs valda capabilities från PRD/ISA `🏹 CAPABILITIES SELECTED`-block
-2. För varje namn: matcha verbatim mot listan ovan
-3. Om matchning saknas → **CRITICAL FAILURE.** Block till lista korrigeras.
+At the OBSERVE→THINK transition:
+1. Read the selected capabilities from the PRD `🏹 CAPABILITIES SELECTED` block.
+2. For each name: match verbatim against the list above.
+3. No match → **CRITICAL FAILURE.** Block until the list is corrected.
 
-## Distinktion: Capabilities ⊂ AGENTS.md
+## Distinction: Capabilities ⊂ AGENTS.md
 
-- **Capabilities.md** (denna fil) = thinking-skills för Algorithm PLAN-fas. Ren kvalitativ resonemangs-domän.
-- **AGENTS.md** (Sektion 4) = alla agenter (research, coding, audit, image) med skill+MCP-whitelist per agent.
+- **Capabilities.md** (this file) = thinking skills for the Algorithm PLAN phase. Pure qualitative reasoning domain.
+- **AGENTS.md** = all agents (research, coding, audit, image) with skill + MCP whitelist per agent.
 
-Capabilities.md är **delmängd** av agent-tools-utbudet. Inte konkurrerande dokument.
+Capabilities.md is a **subset** of the available agent tooling. Not a competing document.
 
-## Andra capability-typer (referens, ej thinking)
+## Other capability types (reference, not thinking)
 
-För komplett bild av Carls capability-utbud, se:
+For a complete picture of the available capability surface, see the skills listing in the system prompt and `~/.claude/skills/SKILLS-INDEX.md`. Categories typically include:
 
-- **Skrift-skills:** carl-kronika, debatt, pm-policy, prompt-manus, presentation, talepunkter, some, technical-writing, svensk-skrift
-- **Vault-skills:** arkivet-anteckning, arkivet-forvaltning, atomera, arkivera-till-valvet (kommer)
-- **OSINT-skills:** person-osint, ekonomisk-osint, osint-natverk, geolocation
-- **Forskning:** academic, academic-opponent, gioia-analysis, knowledge-management
-- **Övriga:** design, devops, security, situationsanalys, ux
+- **Writing skills:** chronicle, op-ed, policy-brief, teleprompter, presentation, talking-points, social-post, technical-writing
+- **Vault skills:** obsidian-note, obsidian-vault, atomize-zettel, archive-to-vault
+- **OSINT skills:** person-osint, financial-osint, osint-network, geolocation
+- **Research:** academic, academic-opponent, gioia-analysis, knowledge-management
+- **Other:** design, devops, security, situation-analysis, ux
 
-Dessa **kan listas som capabilities i PRD** men räknas inte mot thinking-floor. De bidrar till total capabilities-count.
+These **may be listed as capabilities in the PRD** but do not count toward the thinking-floor. They contribute to the total capability count.
 
-## Versionshistorik
+## Version history
 
-- **2026-05-01 v1.0:** Initial closed enumeration. 8 aktiva thinking-skills + 3 väntar (skapas i Sektion 7A). Capability ⊂ AGENTS gränsdragning klargjord.
+- **v3.0 (2026-05-02):** initial public release. 10 thinking skills as canonical. Capability ⊂ AGENTS boundary clarified.
