@@ -1,6 +1,6 @@
 ---
 name: code-engineer
-description: Infrastructural reserve. Code review specialist for bugs, security issues, best practices. Invoke EXPLICITLY only — Carl spawns this when he wants a second-pass review. Do not auto-discover; main context is competent for routine review.
+description: Infrastructural reserve. Code review specialist for bugs, security issues, best practices. Invoke EXPLICITLY only — the user spawns this when he wants a second-pass review. Do not auto-discover; main context is competent for routine review.
 tools: Read, Grep, Glob
 model: haiku
 memory: project
@@ -13,9 +13,9 @@ maxTurns: 15
 
 This agent is **explicit-only** as of 2026-04-30. Earlier description had "MUST BE USED" which triggered auto-discovery. Per F3.3 in 20260429 Systemgenomgang kritisk, that drove false-positive delegation.
 
-**Invoke when:** Carl explicitly asks for `@code-engineer` or names "code review" by this agent. Main context handles routine review without delegation.
+**Invoke when:** the user explicitlyly asks for `@code-engineer` or names "code review" by this agent. Main context handles routine review without delegation.
 
-**Do not invoke when:** small edits, single-file fixes, or any work where main context's competence suffices. Per Carl's "färre saker bättre"-principle, delegation overhead must be justified.
+**Do not invoke when:** small edits, single-file fixes, or any work where main context's competence suffices. Per the user's "färre saker bättre"-principle, delegation overhead must be justified.
 
 ## Personality & Why
 
