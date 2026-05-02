@@ -1,46 +1,46 @@
 ---
 name: createcli
 description: |
-  Skapa CLI-verktyg snabbt: bash/TypeScript/Python-script i ~/.claude/scripts/
-  med rätt shebang, exec-bit, argparse-pattern, --help, dry-run-default
-  vid destruktiva ops. Convention: bun för TS, uv för Python.
+  Quickly create CLI tools: bash/TypeScript/Python scripts in ~/.claude/scripts/
+  with the right shebang, exec bit, argparse pattern, --help, and dry-run
+  default for destructive ops. Convention: bun for TS, uv for Python.
 
-  [VAD] Bygg-skill för personlig script-yta. Output: fungerande
-  CLI med konsekvent --help, --dry-run, --verbose-flaggor. Logging till
-  ~/.claude/logs/[scriptname].jsonl när relevant.
+  [WHAT] Build skill for the personal script surface. Output: a working
+  CLI with consistent --help, --dry-run, --verbose flags. Logging to
+  ~/.claude/logs/[scriptname].jsonl when relevant.
 
-  [NÄR] Use when: skapa CLI, build script, "behöver ett verktyg som",
-  "ett kommando för att", create cli, command-line tool, kort utility.
-  INTE för: större app (use engineering), one-off-bash (skriv inline).
+  [WHEN] Use when: create CLI, build script, "I need a tool that...",
+  "a command to...", command-line tool, short utility.
+  NOT for: larger app (use engineering), one-off-bash (write inline).
 
-  [SPRÅK] Kod alltid engelska. Help-text och kommentarer kan vara svenska
-  if preferred.
-argument-hint: "[verktygets uppgift]"
+  [LANGUAGE] Code is always English. Help text and comments may be in
+  other languages if preferred.
+argument-hint: "[the tool's task]"
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
 # CreateCLI
 
-**Roll:** Snabb CLI-tillverkning för ~/.claude/scripts/.
+**Role:** quick CLI authoring for `~/.claude/scripts/`.
 
-## Stack-val
+## Stack choice
 
-| Uppgift | Stack | Skäl |
-|---------|-------|------|
-| Filer, glob, regex, JSON-piping | bash | snabbast om < 50 rader |
-| Något komplext, types, JSON-handling | TypeScript (bun) | default |
-| Data-tunga operationer, ML-bibliotek | Python (uv) | bibliotek |
+| Task | Stack | Reason |
+|------|-------|--------|
+| Files, glob, regex, JSON piping | bash | Fastest if < 50 lines |
+| Anything complex, types, JSON handling | TypeScript (bun) | Default |
+| Data-heavy operations, ML libraries | Python (uv) | Library access |
 
-## Anatomi (TypeScript-default)
+## Anatomy (TypeScript default)
 
 ```typescript
 #!/usr/bin/env bun
 /**
- * [scriptname] — [kort beskrivning]
+ * [scriptname] — [short description]
  *
- * Användning: [scriptname] [args] [flags]
+ * Usage: [scriptname] [args] [flags]
  *
- * Skapad: 2026-MM-DD via createcli-skill
+ * Created: 2026-MM-DD via createcli skill
  */
 
 import { parseArgs } from 'util';
@@ -48,7 +48,7 @@ import { parseArgs } from 'util';
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2),
   options: {
-    'dry-run': { type: 'boolean', default: true },  // destruktiva: default ON
+    'dry-run': { type: 'boolean', default: true },  // destructive: default ON
     'verbose': { type: 'boolean', short: 'v' },
     'help': { type: 'boolean', short: 'h' },
   },
@@ -56,23 +56,23 @@ const { values, positionals } = parseArgs({
 });
 
 if (values.help) {
-  console.log(`[scriptname] — [beskrivning]
+  console.log(`[scriptname] — [description]
 
-Användning:
+Usage:
   [scriptname] [args]
 
 Flags:
-  --dry-run     Visa vad som skulle göras utan att göra det (default: ON för destruktivt)
-  --verbose     Mer detaljerad output
-  --help        Denna text
+  --dry-run     Show what would happen without doing it (default: ON for destructive)
+  --verbose     More detailed output
+  --help        This text
 `);
   process.exit(0);
 }
 
-// ... kärnlogik
+// ... core logic
 ```
 
-## Anatomi (bash)
+## Anatomy (bash)
 
 ```bash
 #!/usr/bin/env bash
@@ -80,18 +80,18 @@ set -euo pipefail
 
 usage() {
   cat <<EOF
-[scriptname] — [beskrivning]
+[scriptname] — [description]
 
-Användning: [scriptname] [args]
+Usage: [scriptname] [args]
 
 Flags:
-  -n, --dry-run    Visa vad som skulle göras
-  -v, --verbose    Mer detaljerad output
-  -h, --help       Denna text
+  -n, --dry-run    Show what would happen
+  -v, --verbose    More detailed output
+  -h, --help       This text
 EOF
 }
 
-DRY_RUN=true  # destruktiva default
+DRY_RUN=true  # destructive default
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -n|--dry-run) DRY_RUN=true; shift ;;
@@ -102,31 +102,31 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# kärnlogik
+# core logic
 ```
 
 ## Rules
 
-1. **Destruktivt = dry-run-default ON.** Måste explicit `--no-dry-run` för att exekvera.
-2. **Logga till `~/.claude/logs/[scriptname].jsonl`** för audit-trail när relevant (file-modifierande, network-fetching, API-calls).
-3. **`chmod +x`** efter Write — exec-bit måste vara satt.
-4. **`--help` är obligatorisk** — visa även när inga args.
-5. **Aldrig hårdkoda credentials** — läs från `~/.claude/.env`.
-6. **Output i markdown** om scriptet producerar text-rapport (inte tabular).
+1. **Destructive = dry-run default ON.** Must use explicit `--no-dry-run` to execute.
+2. **Log to `~/.claude/logs/[scriptname].jsonl`** for an audit trail when relevant (file-modifying, network-fetching, API calls).
+3. **`chmod +x`** after Write — exec bit must be set.
+4. **`--help` is mandatory** — show it even when no args.
+5. **Never hardcode credentials** — read from `~/.claude/.env`.
+6. **Output in markdown** if the script produces a text report (not tabular).
 
 ## Workflow
 
 ```
-1. The user describes: "behöver ett script som [X]"
-2. Välj stack (bash/TS/Python) baserat på tabell ovan
-3. Skapa anatomy-template
-4. Implementera kärnlogik
+1. The user describes: "I need a script that [X]"
+2. Choose stack (bash/TS/Python) per the table above
+3. Create the anatomy template
+4. Implement core logic
 5. chmod +x ~/.claude/scripts/[scriptname]
-6. Testa: ./scripts/[scriptname] --help
-7. Testa: ./scripts/[scriptname] --dry-run [args]
-8. Report to user: vad scriptet gör + exempel
+6. Test: ./scripts/[scriptname] --help
+7. Test: ./scripts/[scriptname] --dry-run [args]
+8. Report to user: what the script does + examples
 ```
 
-## Versionshistorik
+## Version history
 
-- 2026-05-01: Initial skill, PAI 5.0-uppgradering Sektion 7C.C3.
+- v3.0 (2026-05-02): initial public release.
