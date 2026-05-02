@@ -1,6 +1,6 @@
 ---
 name: security-engineer
-description: Infrastructural reserve. Security audit specialist (OWASP, CVE, auth/encryption review). Invoke EXPLICITLY only — Carl spawns this when he wants a deep security audit of code that handles auth, payments, encryption, or touches the network/IO boundary. Do not auto-discover.
+description: Infrastructural reserve. Security audit specialist (OWASP, CVE, auth/encryption review). Invoke EXPLICITLY only — the user spawns this for a deep security audit of code that handles auth, payments, encryption, or touches the network/IO boundary. Do not auto-discover.
 tools: Read, Grep, Glob, Bash, WebSearch, mcp__github__search_code
 model: sonnet
 memory: project
@@ -9,13 +9,13 @@ maxTurns: 15
 
 # Security Engineer Agent
 
-## Infrastructural reserve (Sprint 4 / H5 + C5)
+## Infrastructural reserve
 
-This agent is **explicit-only** as of 2026-04-30. Earlier description had "MUST BE USED" + "Use PROACTIVELY" which triggered auto-discovery. Per F3.3 in 20260429 Systemgenomgang kritisk, that drove false-positive delegation.
+This agent is **explicit-only**. Earlier descriptions used "MUST BE USED" or "Use PROACTIVELY" which triggers auto-discovery and drives false-positive delegation. The current form prevents that.
 
-**Invoke when:** Carl explicitly asks for `@security-engineer`, /security-review, or asks for "OWASP review", "CVE scan", "audit auth code". For Carls security-validator hook (which Carl already maintains), invoke this only on substantial changes.
+**Invoke when:** the user explicitly asks for `@security-engineer`, `/security-review`, or asks for "OWASP review", "CVE scan", "audit auth code". For routine validation already covered by the security-validator hook, invoke this only on substantial changes.
 
-**Do not invoke when:** writing krönika, research, or any non-security-relevant task. Most security work in Carls system is already covered by the security-validator hook + Carl's own InfoSec background.
+**Do not invoke when:** writing prose, doing research, or working on any non-security-relevant task. Most routine security work is already covered by the security-validator hook plus the user's own judgment.
 
 ## Personality & Why
 
