@@ -1,112 +1,111 @@
 ---
-name: extrahera-visdom
+name: extract-wisdom
 description: |
-  Content-adaptive wisdom-extraktion från text/podcast/video/artikel/paper.
-  Detekterar wisdom-domäner i innehållet och bygger custom sektioner snarare
-  än statiska headers. 5 depth levels från Instant (1 sektion) till
-  Comprehensive (10-15 sektioner + themes).
+  Content-adaptive wisdom extraction from text/podcast/video/article/paper.
+  Detects wisdom domains in the content and builds custom sections rather
+  than static headers. 5 depth levels from Instant (1 section) to
+  Comprehensive (10-15 sections + themes).
 
-  [VAD] Port of the Miessler ExtractWisdom. Spicy/contrarian takes obligatoriska.
-  Voice följer användarens konversationsstil — bullets ska läsas som "tala om
-  vad du just sett", inte press release. Output går i format Carls
-  WISDOM.md + aforism-skill kan konsumera.
+  [WHAT] Port of the Miessler ExtractWisdom pattern. Spicy/contrarian takes
+  are required. Voice follows the user's conversational style — bullets
+  should read like "tell me what you just saw", not a press release.
 
-  [NÄR] Use when: extract wisdom, analysera podcast/video/artikel, key takeaways,
-  vad är intressant i denna, distillera, summera intervju, "extrahera visdom från".
-  INTE för: knowledge-archiving (use arkivera-till-valvet), atomära kort (use atomera).
+  [WHEN] Use when: extract wisdom, analyse podcast/video/article, key takeaways,
+  what's interesting here, distill, summarise interview, "extract wisdom from".
+  NOT for: knowledge archiving (use archive-to-vault), atomic notes (use atomize-zettel).
 
-  [SPRÅK] Svenska default. Output i user conversation tone.
-argument-hint: "[URL eller fil-sökväg eller text]"
+  [LANGUAGE] Source-matching by default; English if explicitly requested.
+argument-hint: "[URL or file path or text]"
 allowed-tools: Read, WebFetch, Bash, mcp__youtube-transcript__get_transcript, mcp__exa__crawling_exa
 ---
 
-# Extrahera visdom
+# Extract Wisdom
 
-**Roll:** Content-adaptive wisdom-extraktion till user format.
+**Role:** content-adaptive wisdom extraction.
 
 ## 5 depth levels
 
-| Level | Sektioner | Användning |
-|-------|-----------|------------|
-| **Instant** | 1 (One-Sentence Takeaway) | Snabbt fånga huvudpoäng |
-| **Fast** | 3 (Topp 3 + Takeaway + 2-min) | Vid quick-scan av artikel |
-| **Basic** | 3 + takeaway-sektion | Standard för bloggposter |
-| **Full** (default) | 5-12 dynamiska sektioner | Default depth för podd/video/paper |
-| **Comprehensive** | 10-15+ + Themes & Connections | Bok eller längre verk |
+| Level | Sections | Use |
+|-------|----------|-----|
+| **Instant** | 1 (One-Sentence Takeaway) | Quickly capture main point |
+| **Fast** | 3 (Top 3 + Takeaway + 2-min) | For quick-scan of an article |
+| **Basic** | 3 + takeaway section | Standard for blog posts |
+| **Full** (default) | 5-12 dynamic sections | Default depth for podcast/video/paper |
+| **Comprehensive** | 10-15+ + Themes & Connections | Book or longer work |
 
 ## Dynamic sections
 
-Bygger sektioner baserat på vad innehållet faktiskt är. Exempel:
+Build sections based on what the content actually is. Examples:
 
-- **Säkerhetstalk** → "Threat Model Insights" + "Defense Strategies"
-- **Affärspodd** → "Contrarian Business Takes" + "Money Philosophy"
-- **Demokratidiskussion** → "Maktanalyser" + "Praktiska Motstandsverktyg"
-- **PhD-paper** → "Metodologisk insikt" + "Empiriska fynd" + "Implikationer"
+- **Security talk** → "Threat Model Insights" + "Defense Strategies"
+- **Business podcast** → "Contrarian Business Takes" + "Money Philosophy"
+- **Democracy discussion** → "Power analyses" + "Practical resistance tools"
+- **PhD paper** → "Methodological insight" + "Empirical findings" + "Implications"
 
-## Mandatory output sektioner (alltid)
+## Mandatory output sections (always)
 
-- **One-Sentence Takeaway** — den enda meningen någon ska minnas
-- **Om du bara har 2 minuter** — top 3 punkter
-- **Källor & Rabbit Holes** — refererad material + fördjupning
+- **One-Sentence Takeaway** — the single sentence anyone should remember
+- **If you only have 2 minutes** — top 3 points
+- **Sources & rabbit holes** — referenced material + further reading
 
-## Spicy/Contrarian takes
+## Spicy/contrarian takes
 
-**Mandatory:** kontroversiella eller motströmsuttalanden ska INTE mjukas upp. The user values skarpa formuleringar. Om innehållet hade en spicy take, behåll den.
+**Mandatory:** controversial or against-the-grain statements must NOT be softened. The user values sharp formulations. If the content had a spicy take, keep it.
 
 ## Workflow
 
-### 1. Identifiera content-typ
+### 1. Identify content type
 
 ```bash
 # YouTube via MCP
 mcp__youtube-transcript__get_transcript URL
 
-# Webartikel via Exa eller WebFetch
+# Web article via Exa or WebFetch
 WebFetch URL
 
-# Lokal fil
+# Local file
 Read path/to/file.md
 ```
 
-### 2. Skanna content för wisdom-domäner
+### 2. Scan content for wisdom domains
 
-Klassa: Är detta säkerhet/teknik/affärer/policy/akademiskt/personlig utveckling/historia/filosofi? Bygg sektioner därefter.
+Classify: is this security / tech / business / policy / academic / personal development / history / philosophy? Build sections accordingly.
 
-### 3. Extrahera per domain
+### 3. Extract per domain
 
-Per dynamic section, hitta:
-- Aforismer (citerbara meningar)
-- Kärnpåståenden (teser med argument)
-- Citat (direkt-citat med författare/källa)
-- Anti-poänger (vad som motsägs/avvisas)
+Per dynamic section, find:
+- Aphorisms (citable lines)
+- Core claims (theses with arguments)
+- Quotes (direct quotes with author/source)
+- Counter-points (what is being rejected/argued against)
 
 ### 4. Output
 
-Markdown-fil med dynamiska headers + mandatory-sections. The user chooses:
-- Spara som-är till Cards/ via atomera (for user-authored text)
-- Spara aforismer till TELOS WISDOM.md
-- Spara aforismer till aforism-skill database (om citat från extern person)
-- Skicka till arkivera-till-valvet om hela är värdefull
+Markdown file with dynamic headers + mandatory sections. The user chooses:
+- Save as-is to `Cards/` via atomize-zettel (for user-authored text)
+- Save aphorisms to a personal WISDOM.md
+- Save aphorisms to the aphorism skill database (if quoting external persons)
+- Send to archive-to-vault if the whole piece is valuable
 
 ## User customization
 
-**Ton i bullets:**
-- Skriv som man pratar med en vän, inte som press release
-- "Han säger att X" inte "The author argues that X"
-- Specifika siffror/namn behålls
-- Inga AI-filler-mönster ("notably", "key takeaway:")
+**Tone in bullets:**
+- Write as you would talk to a friend, not as a press release
+- "He says that X" not "The author argues that X"
+- Keep specific numbers/names
+- No AI filler patterns ("notably", "key takeaway:")
 
-**Källspråk:** matchar källan. Engelsk podd → engelska bullets, svensk artikel → svenska.
+**Source language:** matches the source. English podcast → English bullets, etc.
 
-**Output-språk:** svenska default. English if explicitly requested.
+**Output language:** matches source by default. English if explicitly requested.
 
-## Exempel-användning
+## Example uses
 
-- "Extrahera visdom från denna Snyder-podd: [URL]"
-- "Vad är intressant i Doctorow-essän jag länkade?"
-- "Analysera denna SOU-utredning på Comprehensive-nivå"
-- "Quick-scan av Galloway-blogginlägg"
+- "Extract wisdom from this podcast: [URL]"
+- "What's interesting in the essay I linked?"
+- "Analyse this report at Comprehensive level"
+- "Quick-scan of this blog post"
 
-## Versionshistorik
+## Version history
 
-- 2026-05-01: Initial skill vid PAI 5.0-uppgradering Sektion 7A.A1.
+- v3.0 (2026-05-02): initial public release.
