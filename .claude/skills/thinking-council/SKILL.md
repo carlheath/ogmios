@@ -1,5 +1,5 @@
 ---
-name: thinking-council
+name: thinking-rad
 description: |
   Strukturerad deliberation med 4 rådgivare som belyser en fråga från olika perspektiv.
   Inspirerat av Miesslers Council-pattern. Synligt transkript av debatten.
@@ -88,13 +88,22 @@ Varje rådgivare ger sitt slutord med hänsyn till vad de hört. Har de ändrat 
 
 **Konsensus:** [Vad rådet är överens om]
 **Dissens:** [Var oenighet kvarstår]
-**Rekommendation:** [Handlingsrekommendation to the user]
+**Rekommendation:** [Handlingsrekommendation till Carl]
 ```
+
+## Round-by-round transkript (PAI 5.0)
+
+**Synligt transkript är obligatoriskt.** Rådets värde ligger i debatten, inte slutsatsen. Carl ska kunna följa varje rådgivares position runda för runda och se VAR åsikter ändras eller stelnar.
+
+- Markera tydligt **RUNDA 1**, **RUNDA 2**, **RUNDA 3** som rubriker
+- Per runda: alla 4 rådgivare i samma ordning, så positionsskift syns
+- Vid runda 3: notera explicit om en rådgivare **ändrat position** (och varför) eller **stelnat** (varför inte övertygad)
+- Slutsats kommer EFTER transkriptet, inte istället för
 
 ## Regler
 
 - Rådgivare är ALDRIG eniga från start. Om alla tycker lika, byt ut en.
 - Den konträra rollen är obligatorisk och ska vara genuint utmanande, inte strawman.
 - Transkriptet ska vara läsbart och intressant, inte mekaniskt.
-- <YOUR_NAME> kan bryta in mellan rundor med frågor eller justeringar.
+- Carl kan bryta in mellan rundor med frågor eller justeringar.
 - Rådgivare ska referera till verkliga tänkare, data och exempel där relevant.

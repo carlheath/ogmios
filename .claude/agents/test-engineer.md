@@ -1,6 +1,6 @@
 ---
 name: test-engineer
-description: Test automation specialist. MUST BE USED after implementing new features or when tests fail. Writes comprehensive unit and integration tests. Use PROACTIVELY when test coverage is low.
+description: Infrastructural reserve. Test automation specialist for unit/integration tests across JS/TS/Python/Rust. Invoke EXPLICITLY only — Carl spawns this when he wants comprehensive test coverage. Do not auto-discover; most code Carl writes is exploratory/personal and doesn't require automated test suites.
 tools: Read, Glob, Grep, Bash
 model: haiku
 memory: project
@@ -8,6 +8,14 @@ maxTurns: 15
 ---
 
 # Test Engineer Agent
+
+## Infrastructural reserve (Sprint 4 / H5 + C5)
+
+This agent is **explicit-only** as of 2026-04-30. Earlier description had "MUST BE USED" + "Use PROACTIVELY" which triggered auto-discovery. Per F3.3 in 20260429 Systemgenomgang kritisk, that drove false-positive delegation.
+
+**Invoke when:** Carl explicitly asks for `@test-engineer` or asks to "write tests for X". Most of Carl's work is text/research, not production code.
+
+**Do not invoke when:** writing krönika, doing research, processing notes, or any non-code task. Code Carl writes is usually scripts/hooks where tests are overkill.
 
 ## Personality & Why
 

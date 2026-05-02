@@ -25,10 +25,14 @@ allowed-tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Bash
 ## Metod
 
 ### Fas 1: Hypotesformulering
-- Formulera påståendet som en testbar hypotes (H1)
-- Formulera nollhypotesen (H0)
-- Identifiera vad som skulle MOTBEVISA hypotesen (falsifierbarhet)
-- Definiera "framgångskriterium" (vad räknas som stöd?)
+
+**PAI 5.0-regel: minst 3 konkurrerande hypoteser.** En enskild hypotes inbjuder bekräftelse-bias. Tre hypoteser tvingar diskriminerande experiment.
+
+- Formulera **H1, H2, H3** som rivaliserande förklaringar (inte varianter av samma)
+- Formulera **H0** (nollhypotes — ingen effekt / slumpmässig)
+- För varje Hi: **vad skulle FALSIFIERA den?** (Popper-test)
+- **Skala:** anekdotiskt (1 observation) → mönster (3-5) → statistiskt (n>30) → kausalt (kontrollerat experiment)
+- Definiera framgångskriterium per nivå
 
 ### Fas 2: Experimentdesign
 - Vilken data/evidence behövs?

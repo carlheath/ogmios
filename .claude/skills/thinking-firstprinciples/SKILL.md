@@ -71,8 +71,21 @@ Bygg upp ett nytt resonemang från enbart de verifierade grunderna:
 [Vad blir möjligt när vi släpper antagandena?]
 ```
 
+## Constraint-klassificering (PAI 5.0)
+
+Vid varje "antagande" eller "begränsning" — klassa explicit:
+
+| Typ | Definition | Exempel | Behandling |
+|-----|-----------|---------|------------|
+| **Hard** | Fysik/matematik/logik. Kan inte brytas. | Ljusets hastighet, termodynamik | Acceptera som ram |
+| **Soft** | Regler/policy/marknad. Kan ändras med kostnad. | Lag, budget, organisationsstruktur | Förhandlingsbar |
+| **Assumption** | Konvention/tradition/vana. Kan släppas. | "Så har vi alltid gjort", branschpraxis | Ifrågasätt först |
+
+**Carl-axiom:** Endast fysik är truly immutable. Allt annat är förhandlingsbart till en kostnad. Politik och marknad är soft constraints — de framstår som hard constraints för dem som tjänar på status quo.
+
 ## Regler
 
 - Var brutal med att skilja fakta från antaganden. "Alla vet att..." är ett antagande.
 - Referera verkliga data och källor för "säker grund", inte sunt förnuft.
 - Ombyggnaden ska vara genuin, inte bara bekräfta originalresonemanget med extra steg.
+- Klassa varje constraint som hard/soft/assumption innan ombyggnad.

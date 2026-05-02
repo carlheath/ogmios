@@ -10,8 +10,6 @@ description: |
   user flow, design system, visual design, accessibility
 
   [EXPERTISE] User-centered design, visual design, UI patterns, accessibility
-
-  🚨 TIER 1 - AUTO-ACTIVATION. No confirmation needed.
 allowed-tools: Read, Grep, Glob, Write
 triggers:
   # English triggers
@@ -43,7 +41,7 @@ domains:
   - design systems
   - visual design
   - accessibility
-voice_id: <YOUR_VOICE_ID>
+voice_id: JBFqnCBsd6RMkjVDRZzb
 voice_name: George
 voice_gender: female
 tier: 1

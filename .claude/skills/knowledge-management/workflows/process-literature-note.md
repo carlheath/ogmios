@@ -10,7 +10,7 @@ Transform literature notes from academic papers into atomic Cards and integrate 
 - Converting research notes to Cards
 
 ## Prerequisites
-- Load <YOUR_VAULT> context
+- Load vault context
 - Zotero entry exists (if paper)
 - Literature note created in <your_vault>/Sources/
 

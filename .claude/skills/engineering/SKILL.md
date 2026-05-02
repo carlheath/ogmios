@@ -10,8 +10,6 @@ description: |
   kod, implementera, bygg, fixa, debugga, optimera
 
   [EXPERTISE] TypeScript, Python, web development, testing, clean code
-
-  🚨 TIER 1 - AUTO-ACTIVATION. No confirmation needed.
 triggers:
   # English triggers
   - code
@@ -62,7 +60,7 @@ domains:
   - backend
   - frontend
   - api
-voice_id: <YOUR_VOICE_ID>
+voice_id: JBFqnCBsd6RMkjVDRZzb
 voice_name: George
 voice_gender: male
 tier: 1

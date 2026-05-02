@@ -10,8 +10,6 @@ description: |
   scalability, arkitektur, systemdesign, teknikval, skalbarhet
 
   [EXPERTISE] Architecture patterns, trade-off analysis, scalability, integration
-
-  🚨 TIER 2 - ON-DEMAND ACTIVATION.
 allowed-tools: Read, Grep, Glob, Write
 triggers:
   # English triggers
@@ -48,7 +46,7 @@ domains:
   - cloud architecture
   - microservices
   - api design
-voice_id: <YOUR_VOICE_ID>
+voice_id: JBFqnCBsd6RMkjVDRZzb
 voice_name: George
 voice_gender: female
 tier: 2

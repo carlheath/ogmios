@@ -1,7 +1,7 @@
 ---
 name: mermaid
-description: Generate Mermaid diagrams from user requirements. Supports flowcharts, sequence diagrams, class diagrams, ER diagrams, Gantt charts, and 18 more diagram types.
-allowed-tools: Read Write Edit
+description: Generates Mermaid diagram code from natural-language descriptions. Supports 23 diagram types including flowcharts, sequence diagrams, class diagrams, state diagrams, ER diagrams, Gantt charts, mindmaps, timelines, gitgraphs, quadrant charts, C4 architecture, Sankey diagrams, user journeys, and more. Use when the user asks to visualize a process, system, dataflow, hierarchy, decision tree, or timeline as a diagram, or mentions Mermaid, flowchart, sequence diagram, class diagram, ER diagram, Gantt, mindmap, or "draw a diagram". Output is rendered Mermaid code wrapped in mermaid code blocks, ready to paste into Markdown. Activated on demand via /mermaid invocation; not auto-selected by Claude (disable-model-invocation is set).
+allowed-tools: Read, Write, Edit
 metadata:
   argument-hint: "[diagram description or requirements]"
 disable-model-invocation: true

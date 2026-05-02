@@ -1,8 +1,8 @@
 ---
-name: thinking-threatmodel
+name: thinking-hotmodell
 description: |
   Testar idéer, beslut och strategier över multipla tidshorisonter och hotscenarier.
-  Inspirerat av Miesslers WorldThreatModelHarness, anpassat till <YOUR_NAME>'s domäner.
+  Inspirerat av Miesslers WorldThreatModelHarness, anpassat till Carls domäner.
 
   [VAD] Hotmodellering som testar en strategi/idé/beslut mot 7 tidshorisonter
   och 5 hotdimensioner relevanta för digital resiliens, demokrati och säkerhetspolitik.
@@ -37,7 +37,7 @@ Testa målet (strategi/beslut/idé) mot en matris av tidshorisonter och hotdimen
 | H6 | 10 år | Strukturell förändring |
 | H7 | 25+ år | Generationsskifte |
 
-### 5 hotdimensioner (anpassade till <YOUR_NAME>'s domäner)
+### 5 hotdimensioner (anpassade till Carls domäner)
 
 | Dimension | Exempel |
 |---|---|
@@ -82,6 +82,6 @@ Testa målet (strategi/beslut/idé) mot en matris av tidshorisonter och hotdimen
 
 ## Regler
 
-- Var SPECIFIK per cell. "Teknologi kan störa" är värdelöst. "GPT-6-nivå AI kan automatisera den manuella analysdelen av projektet, vilket underminerar <YOUR_ORGANIZATION>'s competitive advantage" är värdefullt.
+- Var SPECIFIK per cell. "Teknologi kan störa" är värdelöst. "GPT-6-nivå AI kan automatisera den manuella analysdelen av projektet, vilket underminerar RISE:s kompetensfördel" är värdefullt.
 - Inte alla celler behöver fyllda. Fokusera på ◐ och ● celler.
 - Hotdimensionerna kan anpassas om frågan kräver det (t.ex. lägga till "Personberoende" eller "Klimat").

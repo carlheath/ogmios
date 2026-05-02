@@ -84,6 +84,15 @@ Vad kunde man göra istället med samma resurser? Finns bättre alternativ som i
 [Hur kan dessa svagheter adresseras? Konkreta åtgärder.]
 ```
 
+## Cato-koppling (extern audit)
+
+Vid Extended+ effort eller hög-stake-leveranser (PhD-kapitel, debattartikel inför publicering, policy-PM till myndighet): efter intern red team, **delegera till `cato-auditor` agent** för extern second-opinion-audit. Cato läser slutprodukten med fräscha ögon utan att ha sett genese-processen — fångar saker red team missar pga "för nära".
+
+Trigger för cato-handover:
+- Carl signalerar "klart att skicka" eller "publish-ready"
+- ALGORITHM VERIFY-fas på leverans till extern aktör
+- Top 3 kritiska svagheter åtgärdade och vill ha second opinion
+
 ## Regler
 
 - Var SPECIFIK. "Det finns risker" är värdelöst. "Budget-antagandet om 3% tillväxt saknar stöd givet ECB:s prognos på 1.2%" är värdefullt.
