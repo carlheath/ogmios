@@ -1,0 +1,300 @@
+#!/usr/bin/env bun
+/**
+ * recall — BM25-lite retrieval över Ogmios-minne
+ *
+ * Carl-port av Miessler MemoryRetriever.ts (Sektion 2.5). Söker över:
+ * - ~/.claude/memory/KNOWLEDGE/{Personer,Organisationer,Platser,Händelser,Koncept,Källor,Forskning}/
+ * - ~/.claude/memory/WORK/{slug}/PRD.md (eller ISA.md efter migration)
+ * - ~/.claude/memory/learnings/*.jsonl (selektivt)
+ *
+ * READ-ONLY tool. Aldrig modifierar filer.
+ *
+ * USAGE:
+ *   recall "query terms"                    # Default top 5, raw, alla domains
+ *   recall "putin" --top 3                  # Top 3 träffar
+ *   recall "demokrati" --type Koncept       # Bara en KNOWLEDGE-typ
+ *   recall "PhD" --scope work               # Bara WORK/-mappar
+ *   recall "ratings" --scope learnings      # Bara learnings/-JSONLs
+ *
+ * RANKING (BM25-lite):
+ *   - title-match: +10 per query-term
+ *   - tag/Länkar-match: +5 per query-term
+ *   - related-match: +3 per query-term
+ *   - body-frequency: BM25 (k1=1.5, b=0.75)
+ */
+
+import { readFileSync, readdirSync, existsSync, statSync } from 'fs';
+import { join, basename } from 'path';
+import { homedir } from 'os';
+
+const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
+const KNOWLEDGE_DIR = join(PAI_DIR, 'memory', 'KNOWLEDGE');
+const WORK_DIR = join(PAI_DIR, 'memory', 'WORK');
+const LEARNINGS_DIR = join(PAI_DIR, 'memory', 'learnings');
+
+const KNOWLEDGE_TYPES = ['Personer', 'Organisationer', 'Platser', 'Händelser', 'Koncept', 'Källor', 'Forskning'];
+
+const BM25_K1 = 1.5;
+const BM25_B = 0.75;
+const TITLE_W = 10;
+const TAG_W = 5;
+const RELATED_W = 3;
+const DEFAULT_TOP = 5;
+const MAX_EXCERPT = 1500;
+
+interface Note {
+  filePath: string;
+  title: string;
+  body: string;
+  tags: string[];
+  related: string[];
+  type: string;
+  scope: 'knowledge' | 'work' | 'learnings';
+  wordCount: number;
+}
+
+interface Scored {
+  note: Note;
+  score: number;
+}
+
+// ─── Frontmatter parser ───
+
+function parseFrontmatter(content: string): { fm: Record<string, any>; body: string } {
+  const m = content.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { fm: {}, body: content };
+  const fm: Record<string, any> = {};
+  for (const line of m[1].split('\n')) {
+    const c = line.indexOf(':');
+    if (c <= 0) continue;
+    if (line.startsWith('  ') || line.startsWith('\t') || line.startsWith('-')) continue;
+    const key = line.slice(0, c).trim();
+    let val: any = line.slice(c + 1).trim();
+    if (val.startsWith('[') && val.endsWith(']')) {
+      val = val.slice(1, -1).split(',').map((s: string) => s.trim().replace(/['"]/g, '')).filter(Boolean);
+    } else if (val.startsWith('"') && val.endsWith('"')) {
+      val = val.slice(1, -1);
+    }
+    fm[key] = val;
+  }
+  return { fm, body: content.slice(m[0].length) };
+}
+
+function extractWikilinks(text: string): string[] {
+  const out: string[] = [];
+  const re = /\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    out.push(m[1].trim());
+  }
+  return out;
+}
+
+// ─── Discovery ───
+
+function discoverKnowledge(): Note[] {
+  const notes: Note[] = [];
+  for (const type of KNOWLEDGE_TYPES) {
+    const dir = join(KNOWLEDGE_DIR, type);
+    if (!existsSync(dir)) continue;
+    try {
+      const files = readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_') && f !== 'README.md');
+      for (const f of files) {
+        const fp = join(dir, f);
+        try {
+          const raw = readFileSync(fp, 'utf-8');
+          const { fm, body } = parseFrontmatter(raw);
+          const title = (fm.title as string) || f.replace('.md', '');
+          const tags: string[] = [];
+          if (Array.isArray(fm.Länkar)) tags.push(...fm.Länkar);
+          if (Array.isArray(fm.tags)) tags.push(...fm.tags);
+          tags.push(...extractWikilinks(raw));
+          const related: string[] = [];
+          if (Array.isArray(fm.related)) {
+            for (const r of fm.related) {
+              if (typeof r === 'object' && r.slug) related.push(r.slug);
+              else if (typeof r === 'string') related.push(r);
+            }
+          }
+          notes.push({
+            filePath: fp,
+            title,
+            body,
+            tags: tags.map((t) => t.toLowerCase()),
+            related: related.map((r) => r.toLowerCase()),
+            type,
+            scope: 'knowledge',
+            wordCount: body.split(/\s+/).filter(Boolean).length,
+          });
+        } catch {}
+      }
+    } catch {}
+  }
+  return notes;
+}
+
+function discoverWork(): Note[] {
+  const notes: Note[] = [];
+  if (!existsSync(WORK_DIR)) return notes;
+  try {
+    const slugs = readdirSync(WORK_DIR).filter((d) => {
+      try {
+        return statSync(join(WORK_DIR, d)).isDirectory() && !d.startsWith('_');
+      } catch { return false; }
+    });
+    for (const slug of slugs) {
+      // ISA.md först (post-migration), PRD.md fallback
+      for (const fname of ['ISA.md', 'PRD.md']) {
+        const fp = join(WORK_DIR, slug, fname);
+        if (!existsSync(fp)) continue;
+        try {
+          const raw = readFileSync(fp, 'utf-8');
+          const { fm, body } = parseFrontmatter(raw);
+          notes.push({
+            filePath: fp,
+            title: (fm.task as string) || slug,
+            body,
+            tags: [(fm.effort as string) || '', (fm.phase as string) || ''].filter(Boolean).map((t) => t.toLowerCase()),
+            related: [],
+            type: fname.replace('.md', ''),
+            scope: 'work',
+            wordCount: body.split(/\s+/).filter(Boolean).length,
+          });
+          break; // bara en per slug
+        } catch {}
+      }
+    }
+  } catch {}
+  return notes;
+}
+
+// ─── Scoring ───
+
+function tokenize(t: string): string[] {
+  return t.toLowerCase().replace(/[^\wåäö-]/g, ' ').split(/\s+/).filter((x) => x.length > 1);
+}
+
+function scoreNote(note: Note, queryTerms: string[], avgWords: number): number {
+  let score = 0;
+  const titleLower = note.title.toLowerCase();
+  const bodyLower = note.body.toLowerCase();
+
+  for (const term of queryTerms) {
+    if (titleLower.includes(term)) score += TITLE_W;
+    if (note.tags.some((tag) => tag.includes(term) || term.includes(tag))) score += TAG_W;
+    if (note.related.some((r) => r.includes(term))) score += RELATED_W;
+
+    const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const matches = bodyLower.match(re);
+    const tf = matches ? matches.length : 0;
+    if (tf > 0) {
+      const num = tf * (BM25_K1 + 1);
+      const den = tf + BM25_K1 * (1 - BM25_B + BM25_B * (note.wordCount / Math.max(avgWords, 1)));
+      score += num / den;
+    }
+  }
+  return score;
+}
+
+function extractExcerpt(note: Note, queryTerms: string[]): string {
+  const priorityHeaders = ['## Thesis', '## Background', '## Key Facts', '## Context', '## Evidence', '## Notes', '## Summary', '## Criteria'];
+  for (const h of priorityHeaders) {
+    const idx = note.body.indexOf(h);
+    if (idx === -1) continue;
+    const after = note.body.slice(idx + h.length);
+    const next = after.search(/\n## /);
+    const sec = next > -1 ? after.slice(0, next) : after.slice(0, MAX_EXCERPT);
+    if (sec.trim().length > 20) return sec.trim().slice(0, MAX_EXCERPT);
+  }
+  // fallback: paragraf med högst term-density
+  const paragraphs = note.body.split(/\n\n+/).filter((p) => p.trim().length > 30);
+  if (paragraphs.length === 0) return note.body.slice(0, MAX_EXCERPT);
+  let best = paragraphs[0];
+  let bestD = 0;
+  for (const p of paragraphs) {
+    let hits = 0;
+    for (const t of queryTerms) {
+      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      const m = p.toLowerCase().match(re);
+      if (m) hits += m.length;
+    }
+    const d = hits / p.split(/\s+/).length;
+    if (d > bestD) { bestD = d; best = p; }
+  }
+  return best.slice(0, MAX_EXCERPT);
+}
+
+// ─── CLI ───
+
+function usage(): never {
+  console.error(`Usage: recall <query> [--top N] [--type TYPE] [--scope all|knowledge|work|learnings]`);
+  console.error(`Types: ${KNOWLEDGE_TYPES.join(', ')}`);
+  process.exit(1);
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  let top = DEFAULT_TOP;
+  let typeFilter: string | null = null;
+  let scope: 'all' | 'knowledge' | 'work' | 'learnings' = 'all';
+  const queryParts: string[] = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--top') top = parseInt(args[++i], 10) || DEFAULT_TOP;
+    else if (a === '--type') typeFilter = args[++i];
+    else if (a === '--scope') scope = args[++i] as any;
+    else if (a === '--help' || a === '-h') usage();
+    else queryParts.push(a);
+  }
+
+  const query = queryParts.join(' ').trim();
+  if (!query) usage();
+
+  const queryTerms = tokenize(query);
+  if (queryTerms.length === 0) {
+    console.error('recall: query gav inga sökbara termer');
+    process.exit(1);
+  }
+
+  // Discovery
+  let allNotes: Note[] = [];
+  if (scope === 'all' || scope === 'knowledge') allNotes.push(...discoverKnowledge());
+  if (scope === 'all' || scope === 'work') allNotes.push(...discoverWork());
+
+  if (typeFilter) allNotes = allNotes.filter((n) => n.type === typeFilter);
+
+  if (allNotes.length === 0) {
+    console.log(`Inga noter att söka i (scope=${scope}, type=${typeFilter || 'all'})`);
+    process.exit(0);
+  }
+
+  const avgWords = allNotes.reduce((s, n) => s + n.wordCount, 0) / allNotes.length;
+
+  const scored: Scored[] = allNotes
+    .map((note) => ({ note, score: scoreNote(note, queryTerms, avgWords) }))
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, top);
+
+  if (scored.length === 0) {
+    console.log(`Inga träffar för "${query}" (sökt i ${allNotes.length} noter)`);
+    process.exit(0);
+  }
+
+  // Output
+  console.log(`# Recall: "${query}"\n`);
+  console.log(`${scored.length} träffar (av ${allNotes.length} noter, scope=${scope}${typeFilter ? `, type=${typeFilter}` : ''})\n`);
+
+  for (let i = 0; i < scored.length; i++) {
+    const { note, score } = scored[i];
+    console.log(`---\n## ${i + 1}. ${note.title}`);
+    console.log(`**Score:** ${score.toFixed(2)} | **Type:** ${note.type} | **Scope:** ${note.scope}`);
+    console.log(`**File:** \`${note.filePath}\``);
+    console.log('');
+    console.log(extractExcerpt(note, queryTerms));
+    console.log('');
+  }
+}
+
+main();

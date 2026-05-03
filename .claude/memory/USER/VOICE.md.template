@@ -1,0 +1,59 @@
+# Writing Style — Voice Profile
+
+> **TEMPLATE.** Rename to `VOICE.md` and customise.
+> This file is auto-loaded into every session via `~/.claude/CLAUDE.md`.
+
+## Purpose
+
+Document how you actually write so the assistant can match your register.
+
+## Critical rules
+
+### Things you NEVER do
+
+List your hard constraints. Examples:
+
+- No em-dashes (— or –). Use comma, period, or semicolon.
+- No "Not X. It is Y." constructions.
+- No subheadings inside chronicles.
+
+### Multiple registers
+
+You probably write differently in different contexts. Document each register:
+
+#### 1. Chronicle / blog
+- Tone:
+- Length:
+- Structure:
+- Voice markers:
+
+#### 2. Academic
+- Tone:
+- Citation style:
+- Common methodologies:
+
+#### 3. Social media
+- Platforms:
+- Length:
+- Tone per platform:
+
+#### 4. Speech / talks
+- Pace:
+- Common openings:
+
+## Things to avoid
+
+- AI patterns to strip (configure your list)
+- Filler phrases to delete
+- Constructions that sound mechanical
+
+## Style markers
+
+- Sentence length variation
+- Paragraph length pattern
+- Use of first person
+- Use of rhetorical questions
+
+## Last updated
+
+YYYY-MM-DD

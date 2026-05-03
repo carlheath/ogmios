@@ -1,0 +1,29 @@
+#!/bin/bash
+# depersonalize-config.sh.example - sensitive check values
+#
+# Copy to depersonalize-config.sh and customize for your own data.
+# This file is sourced by depersonalize-check.sh.
+# NEVER commit your real depersonalize-config.sh to a public repository
+# (it's gitignored by default).
+
+# ElevenLabs voice IDs to check for (your private voice IDs)
+VOICE_IDS=()
+
+# Known contact names to check for (people whose names should NOT appear in your public release)
+CONTACT_NAMES=()
+
+# Add as many as you need. Example:
+# VOICE_IDS=("YourVoiceIdHere1" "YourVoiceIdHere2")
+# CONTACT_NAMES=("First Last" "Another Person")
+
+# Names of you and immediate references (your name and surname)
+PRINCIPAL_TERMS=()
+# Example: PRINCIPAL_TERMS=("FirstName" "LastName" "username" "FirstNameLastName")
+
+# Personal projects, websites, social handles
+PERSONAL_PROJECTS=()
+# Example: PERSONAL_PROJECTS=("ProjectName" "your-domain.com" "your.handle.social")
+
+# Employer domains and organizations
+EMPLOYER_DOMAINS=()
+# Example: EMPLOYER_DOMAINS=("company.com" "EmployerName")

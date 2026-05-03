@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Listar alla skills under ~/.claude/skills/ med total storlek i bytes,
+# sorterat desc. Format: SIZE  SKILL_NAME
+set -euo pipefail
+
+SKILLS_DIR="${HOME}/.claude/skills"
+
+if [[ ! -d "${SKILLS_DIR}" ]]; then
+  echo "skills-dir saknas: ${SKILLS_DIR}" >&2
+  exit 1
+fi
+
+for skill in "${SKILLS_DIR}"/*/; do
+  [[ -d "${skill}" ]] || continue
+  name="$(basename "${skill}")"
+  size="$(find "${skill}" -type f -print0 | xargs -0 stat -f '%z' 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+  printf '%s\t%s\n' "${size}" "${name}"
+done | sort -rn -k1,1 | awk -F'\t' '{printf "%10d  %s\n", $1, $2}'

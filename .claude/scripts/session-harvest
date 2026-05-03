@@ -1,0 +1,306 @@
+#!/usr/bin/env bun
+/**
+ * session-harvest — Mining från CC-transcripts till learnings + KNOWLEDGE-kandidater
+ *
+ * Carl-port av Miessler SessionHarvester.ts (Sektion 2.6.3). Läser från
+ * ~/.claude/projects/<cwd-slug>/*.jsonl-transcripts och extraherar:
+ *
+ * 9 pattern-grupper med svenska + engelska:
+ * - CORRECTION (egentligen, vänta, no I meant, låt mig förklara)
+ * - ERROR (error, failed, permission denied)
+ * - INSIGHT (insåg att, lärde mig, viktig:)
+ * - DECISION (vi bestämde, valde X över Y)
+ * - PREFERENCE (alltid, aldrig, föredrar)
+ * - MILESTONE (deployed, skickade, publicerade)
+ * - PROBLEM (buggen är, root cause)
+ * - ENTITY (entity-mining för 7 KNOWLEDGE-typer)
+ *
+ * USAGE:
+ *   session-harvest --recent 5             # Senaste 5 sessioner
+ *   session-harvest --all                   # Alla sessioner senaste 7 dagar
+ *   session-harvest --session UUID          # Specifik session
+ *   session-harvest --dry-run               # Visa utan skrivning
+ *   session-harvest --mine                  # Bara entity-mining (skriv till _harvest-queue)
+ *
+ * OUTPUT:
+ *   - Default: append till learnings/auto-extracted.md
+ *   - --mine: append till KNOWLEDGE/_harvest-queue.md
+ */
+
+import { readFileSync, readdirSync, existsSync, statSync, appendFileSync, mkdirSync } from 'fs';
+import { join } from 'path';
+import { homedir } from 'os';
+
+const HOME = homedir();
+const CLAUDE_DIR = join(HOME, '.claude');
+const CWD_SLUG = CLAUDE_DIR.replace(/[\/\.]/g, '-');
+const PROJECTS_DIR = join(HOME, '.claude', 'projects', CWD_SLUG);
+const LEARNINGS_DIR = join(CLAUDE_DIR, 'memory', 'learnings');
+const KNOWLEDGE_DIR = join(CLAUDE_DIR, 'memory', 'KNOWLEDGE');
+
+// Pattern-grupper (svenska + engelska)
+const PATTERNS = {
+  CORRECTION: [
+    /\b(egentligen|vänta|låt mig förklara|nej jag menade|inte riktigt|missförstod)\b/i,
+    /\b(actually|wait|no I meant|let me clarify|that's not quite right|you misunderstood)\b/i,
+  ],
+  ERROR: [
+    /\b(error:|failed:|exception:|stderr:|command failed|permission denied|not found)\b/i,
+    /\b(fel:|misslyckades:|undantag:|okänt kommando)\b/i,
+  ],
+  INSIGHT: [
+    /\b(insåg att|lärde mig att|viktig:|för nästa gång|note to self|key insight)\b/i,
+    /\b(realized that|learned that|discovered that|lesson:|insikt:)\b/i,
+  ],
+  DECISION: [
+    /(?:vi|jag) (?:bestämde|valde|gick med|prioriterade)\b/i,
+    /(?:we|i) (?:decided|chose|went with|picked|selected)\b/i,
+    /(?:trade-?off|prefer .+ to|chose .+ over)\b/i,
+  ],
+  PREFERENCE: [
+    /\b(alltid|aldrig|föredrar|reglen är|standarden är)\b/i,
+    /\b(always|never|prefer|the rule is|the convention is)\b/i,
+  ],
+  MILESTONE: [
+    /(?:det |det här |that |this )(?:fungerar|funkade|deployats|publicerades)\b/i,
+    /(?:it |that |this )(?:works?|worked|shipped|deployed|launched)\b/i,
+    /(?:pushade|merge:de|publicerade|färdig|klar)\b/i,
+  ],
+  PROBLEM: [
+    /(?:the |)(?:issue|problem|bug|failure|crash) (?:is|was|seems)\b/i,
+    /(?:problemet|buggen|felet) (?:är|var|verkar)\b/i,
+    /\b(?:root cause|caused by|the reason|turns out|orsakas av)\b/i,
+  ],
+};
+
+// Entity patterns (shorter version of signal-capture)
+// Configure for your domain — these mine entities the user references.
+const ENTITY_PATTERNS: Array<{ type: string; patterns: RegExp[] }> = [
+  { type: 'People', patterns: [
+    // Add patterns for frequently-referenced names
+  ]},
+  { type: 'Organizations', patterns: [
+    /\b(NATO|EU|UN|OECD|IMF)\b/g,  // common international acronyms
+  ]},
+  { type: 'Places', patterns: [
+    // Add patterns for frequently-referenced places
+  ]},
+  { type: 'Events', patterns: [
+    // Add patterns for frequently-referenced events
+  ]},
+];
+
+interface HarvestEntry {
+  sessionId: string;
+  timestamp: string;
+  type: string;
+  text: string;
+}
+
+interface EntityCandidate {
+  sessionId: string;
+  timestamp: string;
+  entityType: string;
+  name: string;
+  context: string;  // 50 chars context kring matchen
+}
+
+// ─── CLI ───
+
+function usage(): never {
+  console.error(`Usage: session-harvest [--recent N|--all|--session UUID] [--dry-run] [--mine]`);
+  process.exit(1);
+}
+
+function listSessionFiles(): string[] {
+  if (!existsSync(PROJECTS_DIR)) {
+    console.error(`session-harvest: PROJECTS_DIR ${PROJECTS_DIR} saknas`);
+    return [];
+  }
+  try {
+    return readdirSync(PROJECTS_DIR)
+      .filter((f) => f.endsWith('.jsonl'))
+      .map((f) => join(PROJECTS_DIR, f))
+      .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+  } catch (e) {
+    console.error(`session-harvest: kunde inte läsa ${PROJECTS_DIR}: ${e}`);
+    return [];
+  }
+}
+
+function processSessionFile(
+  filePath: string,
+  doMining: boolean
+): { learnings: HarvestEntry[]; entities: EntityCandidate[] } {
+  const learnings: HarvestEntry[] = [];
+  const entities: EntityCandidate[] = [];
+  const sessionId = filePath.split('/').pop()!.replace('.jsonl', '');
+
+  let content: string;
+  try {
+    content = readFileSync(filePath, 'utf-8');
+  } catch {
+    return { learnings, entities };
+  }
+
+  const lines = content.split('\n').filter(Boolean);
+  for (const line of lines) {
+    let entry: any;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue;
+    }
+
+    const text = extractText(entry);
+    if (!text || text.length < 10) continue;
+    const ts = entry.timestamp || new Date().toISOString();
+
+    // Pattern-mining
+    for (const [type, pats] of Object.entries(PATTERNS)) {
+      for (const pat of pats) {
+        if (pat.test(text)) {
+          const snippet = text.slice(0, 200);
+          learnings.push({ sessionId, timestamp: ts, type, text: snippet });
+          break; // bara första match per typ per text
+        }
+      }
+    }
+
+    // Entity-mining (om --mine)
+    if (doMining) {
+      for (const group of ENTITY_PATTERNS) {
+        for (const pat of group.patterns) {
+          const matches = text.match(pat);
+          if (!matches) continue;
+          for (const m of matches) {
+            const idx = text.indexOf(m);
+            const context = text.slice(Math.max(0, idx - 30), idx + m.length + 30);
+            entities.push({
+              sessionId,
+              timestamp: ts,
+              entityType: group.type,
+              name: m,
+              context,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return { learnings, entities };
+}
+
+function extractText(entry: any): string {
+  if (typeof entry.message === 'string') return entry.message;
+  if (entry.message?.content) {
+    if (typeof entry.message.content === 'string') return entry.message.content;
+    if (Array.isArray(entry.message.content)) {
+      return entry.message.content
+        .map((c: any) => (typeof c === 'string' ? c : c.text || ''))
+        .join(' ');
+    }
+  }
+  return '';
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  let recent: number | null = null;
+  let all = false;
+  let sessionId: string | null = null;
+  let dryRun = false;
+  let doMining = false;
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--recent') recent = parseInt(args[++i], 10) || 5;
+    else if (a === '--all') all = true;
+    else if (a === '--session') sessionId = args[++i];
+    else if (a === '--dry-run') dryRun = true;
+    else if (a === '--mine') doMining = true;
+    else if (a === '--help' || a === '-h') usage();
+  }
+
+  if (!recent && !all && !sessionId) {
+    recent = 5; // default
+  }
+
+  let files = listSessionFiles();
+
+  if (sessionId) {
+    files = files.filter((f) => f.includes(sessionId!));
+  } else if (recent) {
+    files = files.slice(0, recent);
+  } else if (all) {
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    files = files.filter((f) => statSync(f).mtimeMs > cutoff);
+  }
+
+  if (files.length === 0) {
+    console.error('session-harvest: inga session-filer matchade');
+    process.exit(0);
+  }
+
+  console.error(`Bearbetar ${files.length} session-filer${doMining ? ' (mining-mode)' : ''}...`);
+
+  const allLearnings: HarvestEntry[] = [];
+  const allEntities: EntityCandidate[] = [];
+
+  for (const f of files) {
+    const { learnings, entities } = processSessionFile(f, doMining);
+    allLearnings.push(...learnings);
+    allEntities.push(...entities);
+  }
+
+  console.log(`# Session-harvest output\n`);
+  console.log(`Files: ${files.length}`);
+  console.log(`Learnings: ${allLearnings.length}`);
+  if (doMining) console.log(`Entity-kandidater: ${allEntities.length}`);
+  console.log('');
+
+  // Distribution
+  const byType: Record<string, number> = {};
+  for (const l of allLearnings) byType[l.type] = (byType[l.type] || 0) + 1;
+  console.log('## Learnings per typ');
+  for (const [t, c] of Object.entries(byType)) console.log(`- ${t}: ${c}`);
+
+  if (doMining) {
+    const byEntity: Record<string, number> = {};
+    for (const e of allEntities) byEntity[e.entityType] = (byEntity[e.entityType] || 0) + 1;
+    console.log('\n## Entity-kandidater per typ');
+    for (const [t, c] of Object.entries(byEntity)) console.log(`- ${t}: ${c}`);
+  }
+
+  if (dryRun) {
+    console.log('\n[DRY RUN — ingen skrivning]');
+    return;
+  }
+
+  // Skriv learnings
+  if (allLearnings.length > 0) {
+    if (!existsSync(LEARNINGS_DIR)) mkdirSync(LEARNINGS_DIR, { recursive: true });
+    const learningsFile = join(LEARNINGS_DIR, 'auto-extracted.md');
+    const block = `\n## Harvest ${new Date().toISOString()}\n\n` +
+      allLearnings.map((l) => `- [${l.type}] (${l.sessionId.slice(0, 8)}) ${l.text}`).join('\n') +
+      '\n';
+    appendFileSync(learningsFile, block);
+    console.log(`\n✓ Skrev ${allLearnings.length} learnings till ${learningsFile}`);
+  }
+
+  // Skriv entity-kandidater (om --mine)
+  if (doMining && allEntities.length > 0) {
+    if (!existsSync(KNOWLEDGE_DIR)) mkdirSync(KNOWLEDGE_DIR, { recursive: true });
+    const queueFile = join(KNOWLEDGE_DIR, '_harvest-queue.md');
+    const block = `\n## Harvest ${new Date().toISOString()}\n\n` +
+      allEntities.map((e) =>
+        `- [${e.entityType}] **${e.name}** (session ${e.sessionId.slice(0, 8)})\n  > ${e.context.replace(/\n/g, ' ')}`
+      ).join('\n') +
+      '\n';
+    appendFileSync(queueFile, block);
+    console.log(`✓ Skrev ${allEntities.length} entity-kandidater till ${queueFile}`);
+  }
+}
+
+main();

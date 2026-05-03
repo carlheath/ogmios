@@ -1,0 +1,64 @@
+# Obsidian Vault Conventions
+
+> **EXAMPLE.** Configure for your own vault.
+
+## Vault location
+
+```
+VAULT_PATH=~/Obsidian/Vault
+```
+
+## New file destination
+
+New files always go to: `${VAULT_PATH}/Unsorted/`
+
+## Frontmatter format
+
+```yaml
+---
+MOC: "[[NNN Name MOC]]"
+Created: YYYY-MM-DD
+Modified: YYYY-MM-DD
+Links:
+  - "[[Topic 1]]"
+  - "[[Topic 2]]"
+tags:
+  - status-new
+Type:
+---
+```
+
+## Field rules
+
+- `MOC`: exactly one, from canonical list. Always double brackets with quotes.
+- `Created` / `Modified`: YYYY-MM-DD format. Both required.
+- `Links`: ALL non-status metadata as wikilinks (topics, hierarchy, organizational refs, year markers).
+- `tags`: status ONLY. Canonical values:
+  - `status-new`
+  - `status-active`
+  - `status-done`
+  - `status-draft`
+- `Type`: empty for manual notes (or template-specific value).
+
+## Canonical MOCs
+
+Configure your own list. Example:
+
+- `Concepts MOC`
+- `Topics MOC`
+- `Notes MOC`
+- `People MOC`
+- `Projects MOC`
+- `Texts MOC`
+- `Sources MOC`
+- `Research MOC`
+
+## Templates
+
+Stored in `${VAULT_PATH}/Templates/` — read-only.
+
+## Tools
+
+- **Obsidian CLI:** `~/.claude/scripts/obs` (if configured)
+- **Local REST API:** port 27124 with API key
+- **Obsidian MCP:** `read-note`, `search-vault`, `edit-note`, `create-note`

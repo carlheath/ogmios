@@ -1,0 +1,242 @@
+#!/usr/bin/env bun
+/**
+ * synthesize-learnings — Aggregera ratings + signals + reflections + events till veckorapport
+ *
+ * Carl-port av Miessler LearningPatternSynthesis.ts (Sektion 2.6.5). Läser:
+ * - learnings/ratings.jsonl (RatingCapture)
+ * - learnings/signals.jsonl (signal-capture)
+ * - learnings/reflections/algorithm-reflections.jsonl (Algorithm LEARN-fas)
+ * - learnings/agent-delegations.jsonl (DelegationGuard)
+ * - state/events.jsonl (observability-bus, Sektion 3)
+ * - learnings/security-events.jsonl (security-pipeline, Sektion 6)
+ *
+ * Output: ~/.claude/memory/learnings/synthesis/YYYY-MM/weekly-patterns-YYYY-WW.md
+ *
+ * USAGE:
+ *   synthesize-learnings --week        # Senaste 7 dagar
+ *   synthesize-learnings --month       # Senaste 30 dagar
+ *   synthesize-learnings --since 2026-04-15
+ */
+
+import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from 'fs';
+import { join } from 'path';
+import { homedir } from 'os';
+
+const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
+const LEARNINGS_DIR = join(PAI_DIR, 'memory', 'learnings');
+const STATE_DIR = join(PAI_DIR, 'state');
+const SYNTHESIS_DIR = join(LEARNINGS_DIR, 'synthesis');
+
+interface Period {
+  since: number;
+  until: number;
+  label: string;
+}
+
+function readJsonl(filePath: string): any[] {
+  if (!existsSync(filePath)) return [];
+  try {
+    return readFileSync(filePath, 'utf-8')
+      .split('\n')
+      .filter(Boolean)
+      .map((l) => {
+        try { return JSON.parse(l); } catch { return null; }
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function inPeriod(entry: any, period: Period): boolean {
+  const ts = entry.timestamp || entry.created || entry.created_at;
+  if (!ts) return false;
+  const t = new Date(ts).getTime();
+  return t >= period.since && t <= period.until;
+}
+
+// ─── Sammanställningar ───
+
+function summarizeRatings(period: Period): string {
+  const entries = readJsonl(join(LEARNINGS_DIR, 'ratings.jsonl')).filter((e) => inPeriod(e, period));
+  if (entries.length === 0) return '*Inga ratings under perioden.*\n';
+
+  const ratings = entries.map((e) => parseInt(e.rating, 10)).filter((r) => !isNaN(r));
+  const mean = ratings.reduce((s, r) => s + r, 0) / ratings.length;
+  const min = Math.min(...ratings);
+  const max = Math.max(...ratings);
+
+  let out = `**Antal:** ${entries.length}  |  **Mean:** ${mean.toFixed(1)}  |  **Min:** ${min}  |  **Max:** ${max}\n\n`;
+
+  // Distribution
+  const dist: Record<number, number> = {};
+  for (const r of ratings) dist[r] = (dist[r] || 0) + 1;
+  out += '**Distribution:**\n';
+  for (let r = 1; r <= 10; r++) {
+    if (dist[r]) out += `- ${r}/10: ${dist[r]}\n`;
+  }
+  return out + '\n';
+}
+
+function summarizeSignals(period: Period): string {
+  const entries = readJsonl(join(LEARNINGS_DIR, 'signals.jsonl')).filter((e) => inPeriod(e, period));
+  if (entries.length === 0) return '*Inga signaler under perioden.*\n';
+
+  const byType: Record<string, number> = {};
+  for (const e of entries) byType[e.type] = (byType[e.type] || 0) + 1;
+
+  let out = `**Antal:** ${entries.length}\n\n`;
+  for (const [t, c] of Object.entries(byType)) out += `- ${t}: ${c}\n`;
+  return out + '\n';
+}
+
+function summarizeAgents(period: Period): string {
+  const entries = readJsonl(join(LEARNINGS_DIR, 'agent-delegations.jsonl')).filter((e) => inPeriod(e, period));
+  if (entries.length === 0) return '*Inga agent-delegations under perioden.*\n';
+
+  const byAgent: Record<string, number> = {};
+  for (const e of entries) {
+    const a = e.subagent_type || '(missing)';
+    byAgent[a] = (byAgent[a] || 0) + 1;
+  }
+
+  const total = entries.length;
+  const generalPurpose = byAgent['general-purpose'] || 0;
+  const generalPct = ((generalPurpose / total) * 100).toFixed(0);
+
+  let out = `**Total Task-anrop:** ${total}  |  **general-purpose:** ${generalPct}% (mål <50%)\n\n`;
+  const sorted = Object.entries(byAgent).sort((a, b) => b[1] - a[1]);
+  for (const [agent, c] of sorted) out += `- ${agent}: ${c}\n`;
+  return out + '\n';
+}
+
+function summarizeReflections(period: Period): string {
+  const entries = readJsonl(join(LEARNINGS_DIR, 'reflections', 'algorithm-reflections.jsonl')).filter((e) => inPeriod(e, period));
+  if (entries.length === 0) return '*Inga Algorithm-reflektioner under perioden.*\n';
+
+  const ratings = entries.map((e) => parseInt(e.algorithm_quality_rating, 10)).filter((r) => !isNaN(r));
+  let out = `**Algorithm-körningar:** ${entries.length}\n\n`;
+  if (ratings.length > 0) {
+    const mean = ratings.reduce((s, r) => s + r, 0) / ratings.length;
+    out += `**Algorithm-quality mean:** ${mean.toFixed(1)}/10\n\n`;
+  }
+
+  const tierDist: Record<string, number> = {};
+  for (const e of entries) {
+    const t = e.effort_level || '(unknown)';
+    tierDist[t] = (tierDist[t] || 0) + 1;
+  }
+  out += '**Per tier:**\n';
+  for (const [t, c] of Object.entries(tierDist)) out += `- ${t}: ${c}\n`;
+  return out + '\n';
+}
+
+function summarizeSecurity(period: Period): string {
+  const entries = readJsonl(join(LEARNINGS_DIR, 'security-events.jsonl')).filter((e) => inPeriod(e, period));
+  if (entries.length === 0) return '*Inga security-events under perioden.*\n';
+
+  const byEvent: Record<string, number> = {};
+  for (const e of entries) byEvent[e.eventType] = (byEvent[e.eventType] || 0) + 1;
+
+  let out = `**Total events:** ${entries.length}\n\n`;
+  for (const [t, c] of Object.entries(byEvent)) out += `- ${t}: ${c}\n`;
+  return out + '\n';
+}
+
+function summarizeObservability(period: Period): string {
+  const entries = readJsonl(join(STATE_DIR, 'events.jsonl')).filter((e) => inPeriod(e, period));
+  if (entries.length === 0) return '*Inga observability-events under perioden.*\n';
+
+  const byType: Record<string, number> = {};
+  for (const e of entries) byType[e.type] = (byType[e.type] || 0) + 1;
+
+  let out = `**Total events:** ${entries.length}\n\n`;
+  const sorted = Object.entries(byType).sort((a, b) => b[1] - a[1]);
+  for (const [t, c] of sorted) out += `- ${t}: ${c}\n`;
+  return out + '\n';
+}
+
+// ─── Main ───
+
+function usage(): never {
+  console.error(`Usage: synthesize-learnings [--week|--month|--since YYYY-MM-DD]`);
+  process.exit(1);
+}
+
+const args = process.argv.slice(2);
+let periodLabel = 'week';
+let since = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (a === '--week') {
+    since = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    periodLabel = 'week';
+  } else if (a === '--month') {
+    since = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    periodLabel = 'month';
+  } else if (a === '--since') {
+    const d = args[++i];
+    since = new Date(d).getTime();
+    if (isNaN(since)) {
+      console.error(`Ogiltigt datum: ${d}`);
+      process.exit(1);
+    }
+    periodLabel = `since-${d}`;
+  } else if (a === '--help' || a === '-h') usage();
+}
+
+const period: Period = {
+  since,
+  until: Date.now(),
+  label: periodLabel,
+};
+
+const sinceISO = new Date(period.since).toISOString().split('T')[0];
+const untilISO = new Date(period.until).toISOString().split('T')[0];
+
+// Bygg rapport
+const report: string[] = [];
+report.push(`# Veckosyntes ${sinceISO} → ${untilISO}`);
+report.push('');
+report.push(`*Auto-genererad ${new Date().toISOString()} av synthesize-learnings*`);
+report.push('');
+
+report.push('## Ratings');
+report.push('');
+report.push(summarizeRatings(period));
+
+report.push('## Signals');
+report.push('');
+report.push(summarizeSignals(period));
+
+report.push('## Agent-användning');
+report.push('');
+report.push(summarizeAgents(period));
+
+report.push('## Algorithm-reflektioner');
+report.push('');
+report.push(summarizeReflections(period));
+
+report.push('## Security-events');
+report.push('');
+report.push(summarizeSecurity(period));
+
+report.push('## Observability event-distribution');
+report.push('');
+report.push(summarizeObservability(period));
+
+const reportText = report.join('\n');
+
+// Skriv
+const now = new Date();
+const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+const week = Math.ceil((now.getDate() + new Date(now.getFullYear(), now.getMonth(), 1).getDay()) / 7);
+const outDir = join(SYNTHESIS_DIR, ym);
+if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, `weekly-patterns-${ym}-W${week}.md`);
+writeFileSync(outPath, reportText);
+
+// Output till stdout också
+console.log(reportText);
+console.error(`\n✓ Rapport skriven till: ${outPath}`);

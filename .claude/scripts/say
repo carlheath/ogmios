@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# say — Mid-session voice notification bridge to Ogmios voice-server.
+#
+# Usage:
+#   ~/.claude/scripts/say "Found root cause: missing type guard on line 118"
+#   ~/.claude/scripts/say --kind insight "Hypothesis confirmed"
+#   ~/.claude/scripts/say --kind decision "Pivoting from remote to local launchd"
+#   ~/.claude/scripts/say --kind blocker "Cannot proceed without API key"
+#
+# Robustness layers (PAI 5.0):
+#   - Strict input sanitization (only alphanum + basic punct) → no validation errors
+#   - Native macOS /usr/bin/say fallback if voice-server unreachable
+
+set -e
+
+KIND=""
+if [ "$1" = "--kind" ]; then
+  KIND="$2"
+  shift 2
+fi
+
+MSG="$*"
+if [ -z "$MSG" ]; then
+  echo "Usage: say [--kind insight|decision|blocker|milestone] <message>" >&2
+  exit 1
+fi
+
+if [ -n "$KIND" ]; then
+  case "$KIND" in
+    insight)   MSG="Insight: $MSG" ;;
+    decision)  MSG="Decision: $MSG" ;;
+    blocker)   MSG="Blocker: $MSG" ;;
+    milestone) MSG="Milestone: $MSG" ;;
+    *)         MSG="$KIND: $MSG" ;;
+  esac
+fi
+
+VOICE_URL="${VOICE_SERVER_URL:-http://localhost:8888}/notify"
+HEALTH_URL="${VOICE_SERVER_URL:-http://localhost:8888}/health"
+
+# Strict sanitization — strip everything except alphanum, space, and basic punct.
+# Server validation is conservative; this guarantees we never trigger "Invalid characters".
+SAFE=$(printf '%s' "$MSG" | LC_ALL=C tr -cd 'A-Za-z0-9 .,:!?\-')
+SAFE=$(echo "$SAFE" | tr -s ' ')
+
+# Try voice-server first: probe /health to confirm reachability.
+# If healthy, fire-and-forget /notify (it's synchronous TTS + ElevenLabs and may take >3s,
+# so we don't wait for response — health probe is the liveness signal).
+if curl -s -m 1 -o /dev/null "$HEALTH_URL" 2>/dev/null; then
+  curl -s -m 10 -X POST "$VOICE_URL" \
+    -H 'Content-Type: application/json' \
+    -d "$(printf '{"message":"%s"}' "$SAFE")" \
+    > /dev/null 2>&1 &
+  echo "🔊 said: $SAFE" >&2
+  exit 0
+fi
+
+# Fallback: native macOS say (Daniel = en-GB, closest to Ogmios George)
+if command -v /usr/bin/say >/dev/null 2>&1; then
+  /usr/bin/say -v Daniel "$SAFE" >/dev/null 2>&1 &
+  echo "🔊 said (fallback): $SAFE" >&2
+  printf '{"ts":"%s","reason":"voice-server-unreachable-used-native-fallback","msg":"%s"}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$SAFE" \
+    >> "${HOME}/.claude/logs/voice-server-incidents.jsonl" 2>/dev/null || true
+  exit 0
+fi
+
+echo "🔊 said (silent — no voice channel): $SAFE" >&2
+exit 0

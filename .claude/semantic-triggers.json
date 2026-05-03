@@ -1,0 +1,839 @@
+{
+  "version": "3.0.0",
+  "description": "Skill routing: keyword/phrase → skill mapping. Model reads this for trigger matching.",
+  "skills": {
+    "carl-kronika": {
+      "taskType": "writing",
+      "phrases": [
+        "krönika",
+        "bloggtext",
+        "bloggpost",
+        "kortare text",
+        "skriv något om",
+        "reflektera över",
+        "opinion piece",
+        "personal take on"
+      ],
+      "keywords": [
+        "krönika",
+        "blogg",
+        "bloggtext",
+        "bloggpost",
+        "opinion"
+      ]
+    },
+    "debatt": {
+      "taskType": "writing",
+      "phrases": [
+        "argumentera för",
+        "debattinlägg",
+        "replik",
+        "DN Debatt",
+        "SvD Opinion",
+        "gör ett argument"
+      ],
+      "keywords": [
+        "debatt",
+        "debattartikel",
+        "op-ed",
+        "insändare",
+        "replik"
+      ]
+    },
+    "promotera-minne": {
+      "taskType": "meta",
+      "phrases": [
+        "promotera minne",
+        "promotera till globalt",
+        "granska projekt-minne",
+        "veckovis minnesgranskning",
+        "memory promotion",
+        "inbox-rensning av minne",
+        "är detta minne stabilt",
+        "ska detta upp i globalt"
+      ],
+      "keywords": [
+        "promotera-minne",
+        "promotera minne",
+        "dual-memory",
+        "memory promotion",
+        "projekt-minne",
+        "globalt minne",
+        "minnesinbox",
+        "memory inbox"
+      ]
+    },
+    "some": {
+      "taskType": "writing",
+      "phrases": [
+        "social media post",
+        "inlägg på",
+        "post on bluesky",
+        "linkedin post",
+        "tråd om",
+        "dela på"
+      ],
+      "keywords": [
+        "sociala medier",
+        "some",
+        "bluesky",
+        "mastodon",
+        "linkedin",
+        "inlägg"
+      ]
+    },
+    "svensk-skrift": {
+      "taskType": "writing",
+      "phrases": [
+        "polera texten",
+        "gör den mer som mig",
+        "säkra rösten",
+        "förbättra svenskan",
+        "rensa AI-mönster",
+        "lyft språket",
+        "redigera detta",
+        "edit this",
+        "improve the swedish",
+        "make this sound like me",
+        "språk-edit"
+      ],
+      "keywords": [
+        "polera",
+        "editera",
+        "edit",
+        "förbättra svenska",
+        "carls röst",
+        "AI-mönster",
+        "stilförbättring"
+      ]
+    },
+    "prompt-manus": {
+      "taskType": "writing",
+      "phrases": [
+        "manus för prompter",
+        "skriv för uppläsning",
+        "text för teleprompter",
+        "manus minuter",
+        "uppläsningsmanus",
+        "video-manus",
+        "voiceover-manus",
+        "podcast-skript"
+      ],
+      "keywords": [
+        "prompt-manus",
+        "prompter-manus",
+        "teleprompter",
+        "läsmanus",
+        "uppläsningsmanus",
+        "voiceover",
+        "youtube-manus"
+      ]
+    },
+    "osint-natverk": {
+      "taskType": "research",
+      "phrases": [
+        "kartlägg nätverk",
+        "kopplingar mellan",
+        "vilka är kopplade till",
+        "vem hänger ihop med",
+        "påverkansnätverk",
+        "ideologiskt kluster",
+        "network mapping"
+      ],
+      "keywords": [
+        "nätverksanalys",
+        "network analysis",
+        "SNA",
+        "social network analysis",
+        "gruppanalys",
+        "påverkansnätverk",
+        "network osint",
+        "kluster",
+        "brycks-noder"
+      ]
+    },
+    "pm-policy": {
+      "taskType": "writing",
+      "phrases": [
+        "policy document",
+        "beslutsunderlag",
+        "memo about",
+        "remissvar",
+        "promemoria"
+      ],
+      "keywords": [
+        "pm",
+        "promemoria",
+        "policy brief",
+        "beslutsunderlag",
+        "remissvar"
+      ]
+    },
+    "talepunkter": {
+      "taskType": "writing",
+      "phrases": [
+        "förbered för intervju",
+        "talking points for",
+        "budskap för",
+        "vad ska jag säga om"
+      ],
+      "keywords": [
+        "talepunkter",
+        "talking points",
+        "radiointervju",
+        "tv-intervju",
+        "tal"
+      ]
+    },
+    "presentation": {
+      "taskType": "writing",
+      "phrases": [
+        "förbered presentation",
+        "keynote about",
+        "workshop on",
+        "slides for"
+      ],
+      "keywords": [
+        "föreläsning",
+        "presentation",
+        "keynote",
+        "workshop",
+        "panel",
+        "seminarium"
+      ]
+    },
+    "academic": {
+      "taskType": "academic",
+      "phrases": [
+        "academic paper",
+        "vetenskaplig text",
+        "literature review",
+        "analysera källor",
+        "thesis section",
+        "find out about",
+        "ta reda på",
+        "research this",
+        "undersök forskning",
+        "vad vet vi om",
+        "litteraturöversikt",
+        "systematic review",
+        "hitta källor"
+      ],
+      "keywords": [
+        "akademisk",
+        "vetenskaplig",
+        "uppsats",
+        "rapport",
+        "avhandling",
+        "litteraturöversikt",
+        "research",
+        "undersök",
+        "ta reda på",
+        "find sources",
+        "zotero",
+        "peer-reviewed",
+        "imrad"
+      ]
+    },
+    "academic-opponent": {
+      "taskType": "academic",
+      "phrases": [
+        "opponera",
+        "granska avhandling",
+        "review dissertation",
+        "review paper",
+        "läs och kritisera mitt kapitel",
+        "vetenskaplig granskning",
+        "critique paper",
+        "opponentskap"
+      ],
+      "keywords": [
+        "opponent",
+        "opponera",
+        "slutseminarium",
+        "disputation",
+        "peer review",
+        "academic review",
+        "kapitelgranskning"
+      ]
+    },
+    "technical-writing": {
+      "taskType": "writing",
+      "phrases": [
+        "write documentation",
+        "readme for",
+        "api documentation",
+        "installation guide"
+      ],
+      "keywords": [
+        "readme",
+        "documentation",
+        "api docs",
+        "tutorial",
+        "guide"
+      ]
+    },
+    "omvarld-signal": {
+      "taskType": "research",
+      "phrases": [
+        "vad händer med",
+        "scan for",
+        "bevaka",
+        "trender inom",
+        "signals about"
+      ],
+      "keywords": [
+        "omvärldsbevakning",
+        "signalspaning",
+        "trendspaning",
+        "svaga signaler"
+      ]
+    },
+    "omvarld-struktur": {
+      "taskType": "analysis",
+      "phrases": [
+        "testa hypotes",
+        "källkritik",
+        "alternativa förklaringar",
+        "red team this"
+      ],
+      "keywords": [
+        "hypotesprövning",
+        "källkritik",
+        "ach",
+        "premortem"
+      ]
+    },
+    "omvarld-kontext": {
+      "taskType": "analysis",
+      "phrases": [
+        "vad betyder detta för",
+        "implications of",
+        "implikationer av",
+        "validera mot"
+      ],
+      "keywords": [
+        "implikationsanalys",
+        "vad betyder detta för oss",
+        "validering"
+      ]
+    },
+    "omvarld-syntes": {
+      "taskType": "analysis",
+      "phrases": [
+        "sammanfatta läget",
+        "strategisk översikt",
+        "helhetsbild av",
+        "synthesize"
+      ],
+      "keywords": [
+        "analysbrief",
+        "lägesbild",
+        "scenariobeskrivning",
+        "strategisk sammanfattning"
+      ]
+    },
+    "engineering": {
+      "taskType": "coding",
+      "phrases": [
+        "implementera detta",
+        "write code for",
+        "skriv kod för",
+        "skapa en funktion",
+        "bygg en"
+      ],
+      "keywords": [
+        "code",
+        "implement",
+        "build",
+        "bug",
+        "debug",
+        "fix",
+        "refactor",
+        "optimize",
+        "kod",
+        "implementera",
+        "bygg",
+        "fixa"
+      ]
+    },
+    "architecture": {
+      "taskType": "coding",
+      "phrases": [
+        "designa ett system",
+        "arkitektur för",
+        "hur ska vi strukturera",
+        "technical decision"
+      ],
+      "keywords": [
+        "architecture",
+        "system design",
+        "adr",
+        "tech stack",
+        "arkitektur",
+        "systemdesign"
+      ]
+    },
+    "security": {
+      "taskType": "coding",
+      "phrases": [
+        "security review",
+        "säkerhetsgranskning",
+        "vulnerability check",
+        "penetration test"
+      ],
+      "keywords": [
+        "security",
+        "säkerhet",
+        "vulnerability",
+        "OWASP",
+        "encryption",
+        "authentication"
+      ]
+    },
+    "devops": {
+      "taskType": "coding",
+      "phrases": [
+        "deploy to",
+        "set up CI",
+        "pipeline for",
+        "docker compose",
+        "infrastructure as code"
+      ],
+      "keywords": [
+        "deploy",
+        "kubernetes",
+        "docker",
+        "CI/CD",
+        "pipeline",
+        "container"
+      ]
+    },
+    "design": {
+      "taskType": "design",
+      "phrases": [
+        "design interface",
+        "user experience for",
+        "wireframe for",
+        "prototype this"
+      ],
+      "keywords": [
+        "design",
+        "ui",
+        "ux",
+        "wireframe",
+        "prototype",
+        "mockup",
+        "gränssnitt"
+      ]
+    },
+    "data-analysis": {
+      "taskType": "analysis",
+      "phrases": [
+        "analyze this data",
+        "analysera denna data",
+        "vad visar datan",
+        "visualize"
+      ],
+      "keywords": [
+        "data analysis",
+        "statistics",
+        "visualization",
+        "sql",
+        "metrics"
+      ]
+    },
+    "ekonomisk-osint": {
+      "taskType": "research",
+      "phrases": [
+        "follow the money",
+        "ägarstruktur",
+        "vem äger",
+        "beneficial owner",
+        "PEP check"
+      ],
+      "keywords": [
+        "follow the money",
+        "ägarstruktur",
+        "beneficial owner",
+        "sanktioner",
+        "UBO"
+      ]
+    },
+    "geolocation": {
+      "taskType": "analysis",
+      "phrases": [
+        "var är detta",
+        "where is this",
+        "identify location",
+        "geolokalisera"
+      ],
+      "keywords": [
+        "geolocate",
+        "identify location",
+        "where is this",
+        "geolokalisera"
+      ]
+    },
+    "knowledge-management": {
+      "taskType": "meta",
+      "phrases": [
+        "organize notes",
+        "organisera anteckningar",
+        "create structure for",
+        "link notes",
+        "pkm strategy"
+      ],
+      "keywords": [
+        "knowledge management",
+        "pkm",
+        "zettelkasten"
+      ]
+    },
+    "arkivet-anteckning": {
+      "taskType": "meta",
+      "phrases": [
+        "skapa anteckning",
+        "create note",
+        "ny anteckning",
+        "spara som anteckning",
+        "anteckning om",
+        "person-kort om",
+        "mötesanteckning",
+        "koncept-kort",
+        "forskningsanteckning",
+        "daglig anteckning",
+        "nytt projekt",
+        "spara artikel",
+        "nytt recept",
+        "uppdatera metadata på"
+      ],
+      "keywords": [
+        "anteckning",
+        "minnesanteckning",
+        "ny anteckning",
+        "skapa anteckning",
+        "person-kort",
+        "mötesanteckning",
+        "koncept",
+        "kort",
+        "card"
+      ]
+    },
+    "arkivet-forvaltning": {
+      "taskType": "meta",
+      "phrases": [
+        "vault health",
+        "hur mår valvet",
+        "fixa metadata",
+        "bulk metadata",
+        "sortera unsorted",
+        "flytta filer",
+        "organisera valvet",
+        "orphans",
+        "deadends",
+        "unresolved links",
+        "dataview query",
+        "plugin hjälp",
+        "vault underhåll",
+        "hälsokontroll",
+        "tag cleanup"
+      ],
+      "keywords": [
+        "vault",
+        "förvaltning",
+        "bulk",
+        "orphans",
+        "deadends",
+        "underhåll",
+        "cleanup",
+        "hälsokontroll",
+        "dataview",
+        "vault health"
+      ]
+    },
+    "skill-factory": {
+      "taskType": "meta",
+      "phrases": [
+        "skapa ny skill",
+        "create new skill",
+        "build a skill for"
+      ],
+      "keywords": [
+        "create skill",
+        "new skill",
+        "skill template"
+      ]
+    },
+    "document-factory": {
+      "taskType": "meta",
+      "phrases": [
+        "skapa dokument",
+        "create document",
+        "write PRD",
+        "skriv RFC",
+        "new ADR"
+      ],
+      "keywords": [
+        "create document",
+        "new document",
+        "write prd",
+        "rfc",
+        "adr"
+      ]
+    },
+    "gioia-analysis": {
+      "taskType": "analysis",
+      "phrases": [
+        "gioia analysis",
+        "intervjuanalys",
+        "transkriptanalys",
+        "kvalitativ kodning"
+      ],
+      "keywords": [
+        "gioia",
+        "intervjuanalys",
+        "transkriptanalys",
+        "kvalitativ kodning"
+      ]
+    },
+    "convert-doc": {
+      "taskType": "utility",
+      "phrases": [
+        "convert to markdown",
+        "konvertera till markdown",
+        "pdf to text",
+        "extract text from"
+      ],
+      "keywords": [
+        "convert",
+        "konvertera",
+        "pdf to markdown",
+        "docx to md"
+      ]
+    },
+    "docx": {
+      "taskType": "utility",
+      "phrases": [
+        "create word document",
+        "skapa worddokument",
+        "skriv worddokument",
+        "exportera till word",
+        "word doc",
+        ".docx-fil",
+        "word-fil",
+        "make a word doc"
+      ],
+      "keywords": [
+        "word",
+        "worddokument",
+        "word-dokument",
+        "docx",
+        ".docx",
+        "word-fil"
+      ]
+    },
+    "pptx": {
+      "taskType": "utility",
+      "phrases": [
+        "create powerpoint",
+        "skapa powerpoint",
+        "exportera till pptx",
+        "exportera presentationen",
+        "make slide deck",
+        "build slide deck"
+      ],
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        ".pptx",
+        "bildspel",
+        "slide deck",
+        "slideshow"
+      ]
+    },
+    "xlsx": {
+      "taskType": "utility",
+      "phrases": [
+        "create spreadsheet",
+        "skapa kalkylblad",
+        "skapa excel",
+        "exportera till excel",
+        "build excel",
+        "fix the spreadsheet"
+      ],
+      "keywords": [
+        "excel",
+        "kalkylblad",
+        "spreadsheet",
+        "xlsx",
+        ".xlsx",
+        ".csv",
+        "kalkyl"
+      ]
+    },
+    "pdf": {
+      "taskType": "utility",
+      "phrases": [
+        "create pdf",
+        "skapa pdf",
+        "merge pdf",
+        "fill pdf form",
+        "extract from pdf",
+        "fyll i pdf"
+      ],
+      "keywords": [
+        "pdf",
+        "pdf-fil",
+        ".pdf",
+        "pdf form",
+        "ocr"
+      ]
+    },
+    "granska": {
+      "taskType": "analysis",
+      "phrases": [
+        "granska texten",
+        "faktagranska",
+        "kontrollera fakta",
+        "quality check"
+      ],
+      "keywords": [
+        "granska",
+        "faktagranska",
+        "verifiera",
+        "kontrollera"
+      ]
+    },
+    "person-osint": {
+      "taskType": "research",
+      "phrases": [
+        "personundersökning",
+        "bakgrundskontroll",
+        "due diligence",
+        "vem är",
+        "who is"
+      ],
+      "keywords": [
+        "personundersökning",
+        "bakgrundskontroll",
+        "due diligence",
+        "person-osint",
+        "vem är"
+      ]
+    },
+    "situationsanalys": {
+      "taskType": "analysis",
+      "phrases": [
+        "hjälp mig förstå",
+        "vad behöver jag veta om",
+        "okänt område",
+        "jag vet inte tillräckligt om"
+      ],
+      "keywords": [
+        "situationsanalys",
+        "hjälp mig förstå",
+        "vad behöver jag veta"
+      ]
+    },
+    "thinking-rad": {
+      "taskType": "thinking",
+      "phrases": [
+        "sammankalla rådet",
+        "rådslå",
+        "council",
+        "multipla perspektiv",
+        "strukturerad debatt"
+      ],
+      "keywords": [
+        "råd",
+        "council",
+        "deliberation",
+        "perspektiv"
+      ]
+    },
+    "thinking-redteam": {
+      "taskType": "thinking",
+      "phrases": [
+        "red team",
+        "adversarial",
+        "attack this",
+        "hitta svagheter",
+        "stress test",
+        "djävulens advokat"
+      ],
+      "keywords": [
+        "redteam",
+        "adversarial",
+        "svagheter",
+        "stress test"
+      ]
+    },
+    "thinking-firstprinciples": {
+      "taskType": "thinking",
+      "phrases": [
+        "first principles",
+        "grundprinciper",
+        "from scratch",
+        "bryt ner"
+      ],
+      "keywords": [
+        "first principles",
+        "grundprinciper",
+        "decompose",
+        "fundamental"
+      ]
+    },
+    "thinking-hotmodell": {
+      "taskType": "thinking",
+      "phrases": [
+        "threat model",
+        "hotmodell",
+        "framtidsanalys",
+        "testa över tidshorisonter"
+      ],
+      "keywords": [
+        "hotmodell",
+        "threat model",
+        "tidshorisonter",
+        "framtid"
+      ]
+    },
+    "thinking-science": {
+      "taskType": "thinking",
+      "phrases": [
+        "hypothesis",
+        "hypotes",
+        "experiment",
+        "testa antagandet",
+        "vetenskaplig metod"
+      ],
+      "keywords": [
+        "hypotes",
+        "hypothesis",
+        "experiment",
+        "vetenskaplig metod"
+      ]
+    },
+    "mermaid": {
+      "taskType": "diagram",
+      "phrases": [
+        "rita ett mermaid",
+        "skapa ett diagram",
+        "flowchart",
+        "sequence diagram",
+        "sekvensdiagram",
+        "rita upp",
+        "visualisera struktur"
+      ],
+      "keywords": [
+        "mermaid",
+        "diagram",
+        "flowchart",
+        "ritning",
+        "graph",
+        "sekvensdiagram"
+      ]
+    }
+  }
+}

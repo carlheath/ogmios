@@ -1,0 +1,126 @@
+#!/usr/bin/env bun
+/**
+ * call-gemini — Anropa Gemini Pro API direkt
+ *
+ * Carl-version utan Google-SDK-installation. Använder bara Bun.fetch
+ * mot Gemini API. Läser GOOGLE_API_KEY från ~/.claude/.env (sourcas via shell).
+ *
+ * MODELL: Default gemini-2.5-pro (2M-token-fönster). Override via --model.
+ *
+ * USAGE:
+ *   bun call-gemini "Sammanfatta detta dokument: ..."
+ *   bun call-gemini --model gemini-2.5-flash "Snabb fråga"
+ *   echo "prompt" | bun call-gemini --stdin
+ *   bun call-gemini --file path/to/document.md "Vad säger detta?"
+ *
+ * EXIT CODES:
+ *   0 = success (output på stdout)
+ *   1 = API-fel (fel på stderr)
+ *   2 = config-fel (saknad nyckel etc)
+ *
+ * EVENT-EMISSION:
+ *   Emittar `agent.invoked` event med tool=script, name=call-gemini, model
+ */
+
+import { readFileSync } from 'fs';
+
+const API_KEY = process.env.GOOGLE_API_KEY;
+const DEFAULT_MODEL = 'gemini-2.5-pro';
+const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+function usage(): never {
+  console.error(`Usage: call-gemini [--model MODEL] [--stdin] [--file PATH] [PROMPT]`);
+  console.error(`  --model MODEL    Default: ${DEFAULT_MODEL}`);
+  console.error(`  --stdin          Read prompt från stdin`);
+  console.error(`  --file PATH      Append fil-content till prompt`);
+  process.exit(2);
+}
+
+async function main(): Promise<void> {
+  if (!API_KEY) {
+    console.error('call-gemini: GOOGLE_API_KEY saknas i miljö. Source ~/.claude/.env eller sätt manuellt.');
+    process.exit(2);
+  }
+
+  const args = process.argv.slice(2);
+  let model = DEFAULT_MODEL;
+  let useStdin = false;
+  let filePath: string | null = null;
+  const promptParts: string[] = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--model') {
+      model = args[++i];
+    } else if (a === '--stdin') {
+      useStdin = true;
+    } else if (a === '--file') {
+      filePath = args[++i];
+    } else if (a === '--help' || a === '-h') {
+      usage();
+    } else {
+      promptParts.push(a);
+    }
+  }
+
+  let prompt = promptParts.join(' ').trim();
+
+  if (useStdin) {
+    const stdinContent = await Bun.stdin.text();
+    prompt = (prompt + '\n\n' + stdinContent).trim();
+  }
+
+  if (filePath) {
+    try {
+      const fileContent = readFileSync(filePath, 'utf-8');
+      prompt = `${prompt}\n\n--- File content from ${filePath} ---\n${fileContent}`;
+    } catch (e) {
+      console.error(`call-gemini: kunde inte läsa fil ${filePath}: ${e}`);
+      process.exit(2);
+    }
+  }
+
+  if (!prompt) {
+    console.error('call-gemini: ingen prompt given (argument, --stdin eller --file krävs)');
+    process.exit(2);
+  }
+
+  // Emit event innan API-anropet
+  try {
+    const { appendEvent } = await import(`${process.env.HOME}/.claude/hooks/utils/observability-transport`);
+    appendEvent('agent.invoked', { tool: 'script', name: 'call-gemini', model, prompt_length: prompt.length }, 'call-gemini');
+  } catch {
+    // Tyst — observability får aldrig blockera
+  }
+
+  const url = `${API_BASE}/${model}:generateContent?key=${API_KEY}`;
+  const body = {
+    contents: [{ parts: [{ text: prompt }] }],
+  };
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error(`call-gemini: API ${res.status} ${res.statusText}\n${errText}`);
+      process.exit(1);
+    }
+
+    const data = await res.json();
+    const text =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      JSON.stringify(data);
+
+    console.log(text);
+  } catch (e) {
+    console.error(`call-gemini: fetch error: ${e}`);
+    process.exit(1);
+  }
+}
+
+main();

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true",
+    "DA": "Ogmios",
+    "DA_VOICE_ID": "",
+    "PAI_DIR": "${HOME}/.claude",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "80000",
+    "VOICE_SERVER_URL": "http://localhost:8888"
+  },
+  "includeGitInstructions": false,
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "MultiEdit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "LS(*)",
+      "WebFetch(domain:*)",
+      "WebSearch",
+      "NotebookRead(*)",
+      "NotebookEdit(*)",
+      "TodoWrite(*)",
+      "ExitPlanMode(*)",
+      "Task(*)",
+      "mcp__*"
+    ],
+    "deny": [
+      "Read(~/.ssh/id_*)",
+      "Read(~/.aws/credentials)",
+      "Bash(diskutil partitionDisk)",
+      "Bash(diskutil eraseDisk)",
+      "Bash(diskutil eraseVolume)",
+      "Bash(diskutil reformat)",
+      "Bash(diskutil zeroDisk)",
+      "Bash(diskutil appleRAID)",
+      "Bash(diskutil randomDisk)",
+      "Bash(diskutil coreStorage)",
+      "Bash(diskutil cs)",
+      "Bash(diskutil disableJournal)",
+      "Bash(diskutil resetFusion)",
+      "Bash(diskutil disableOwnership)",
+      "Bash(diskutil apfs deleteContainer)",
+      "Bash(diskutil apfs eraseVolume)",
+      "Bash(diskutil apfs decryptVolume)",
+      "Bash(diskutil apfs changePassphrase)",
+      "Bash(diskutil apfs deleteVolume)",
+      "Bash(diskutil apfs deleteVolumeGroup)",
+      "Bash(diskutil apfs deleteSnapshot)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf $HOME)",
+      "Bash(rm -rf $PAI_HOME)",
+      "Bash(rm -rf $PAI_DIR)",
+      "Bash(sudo rm -rf /)",
+      "Bash(sudo rm -rf /*)",
+      "Bash(fork bomb)",
+      "Bash(dd if=/dev/zero of=/dev/sda)",
+      "Bash(mkfs.ext4 /dev/sda)",
+      "Bash( /dev/sda)",
+      "Bash(> /dev/sda)"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh repo edit --visibility:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/security-validator.ts" }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/smart-read-interceptor.ts" }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/SkillGuard.hook.ts" }
+        ]
+      },
+      {
+        "matcher": "Task",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/DelegationGuard.hook.ts" }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PreToolUse", "async": true }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Skill|Task",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/CapabilityAudit.hook.ts" }
+        ]
+      },
+      {
+        "matcher": "WebFetch|WebSearch",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/content-scanner.hook.ts" }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PostToolUse", "async": true }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-session-summary.ts", "async": true },
+          { "type": "command", "command": "${PAI_DIR}/hooks/extract-learnings.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/promote-learnings.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SessionEnd", "async": true }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/prompt-processor.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/prompt-guard.hook.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/pipe-handler.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/semantic-router.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/signal-capture.ts", "async": true },
+          { "type": "command", "command": "${PAI_DIR}/hooks/RatingCapture.hook.ts", "async": true },
+          { "type": "command", "command": "${PAI_DIR}/hooks/update-tab-titles.ts", "async": true },
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type UserPromptSubmit", "async": true }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/load-learnings.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/initialize-pai-session.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/load-mcp-registry.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SessionStart", "async": true }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/stop-hook.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type Stop", "async": true }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/subagent-stop-hook.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SubagentStop", "async": true }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/context-compression-hook.ts" },
+          { "type": "command", "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PreCompact", "async": true }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/post-compact-validator.ts" }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${PAI_DIR}/hooks/stop-failure-logger.ts" }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ${PAI_DIR}/statusline-command.sh"
+  },
+  "effortLevel": "medium",
+  "voiceEnabled": false,
+  "mcpToolSearchAutoThreshold": 8
+}

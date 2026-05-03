@@ -1,0 +1,254 @@
+#!/usr/bin/env bun
+/**
+ * knowledge-harvest — Schema-validering + maintenance över KNOWLEDGE-yta
+ *
+ * Carl-port av Miessler KnowledgeHarvester.ts (Sektion 2.6.4). 5 subkommandon:
+ *
+ *   knowledge-harvest status            Quick health-overview
+ *   knowledge-harvest validate          Schema-validera alla noder mot _schema.md
+ *   knowledge-harvest contradictions    Hitta tag-overlapping noder med temporal overlap
+ *   knowledge-harvest index             Generera _index.md MOC-dashboard
+ *   knowledge-harvest develop           Surface seedlings för Carl-berikning
+ *
+ * READ-ONLY mestadels. `index` skriver `_index.md`. Övriga rapporterar bara.
+ */
+
+import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'fs';
+import { join } from 'path';
+import { homedir } from 'os';
+
+const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
+const KNOWLEDGE_DIR = join(PAI_DIR, 'memory', 'KNOWLEDGE');
+const KNOWLEDGE_TYPES = ['Personer', 'Organisationer', 'Platser', 'Händelser', 'Koncept', 'Källor', 'Forskning'];
+const SKIP_FILES = new Set(['_schema.md', '_inbox.md', '_harvest-queue.md', '_index.md', 'README.md']);
+
+interface Note {
+  filePath: string;
+  type: string;
+  fm: Record<string, any>;
+  body: string;
+  mtime: number;
+}
+
+function parseFrontmatter(content: string): { fm: Record<string, any>; body: string } {
+  const m = content.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { fm: {}, body: content };
+  const fm: Record<string, any> = {};
+  for (const line of m[1].split('\n')) {
+    const c = line.indexOf(':');
+    if (c <= 0) continue;
+    if (line.startsWith('  ') || line.startsWith('-')) continue;
+    const key = line.slice(0, c).trim();
+    let val: any = line.slice(c + 1).trim();
+    if (val.startsWith('[') && val.endsWith(']')) {
+      val = val.slice(1, -1).split(',').map((s: string) => s.trim().replace(/['"]/g, '')).filter(Boolean);
+    }
+    fm[key] = val;
+  }
+  return { fm, body: content.slice(m[0].length) };
+}
+
+function discoverAll(): Note[] {
+  const out: Note[] = [];
+  for (const type of KNOWLEDGE_TYPES) {
+    const dir = join(KNOWLEDGE_DIR, type);
+    if (!existsSync(dir)) continue;
+    try {
+      const files = readdirSync(dir).filter((f) => f.endsWith('.md') && !SKIP_FILES.has(f));
+      for (const f of files) {
+        const fp = join(dir, f);
+        try {
+          const raw = readFileSync(fp, 'utf-8');
+          const { fm, body } = parseFrontmatter(raw);
+          out.push({
+            filePath: fp,
+            type,
+            fm,
+            body,
+            mtime: statSync(fp).mtimeMs,
+          });
+        } catch {}
+      }
+    } catch {}
+  }
+  return out;
+}
+
+// ─── Subkommandon ───
+
+function cmdStatus(): void {
+  const notes = discoverAll();
+  console.log(`# KNOWLEDGE Status\n`);
+  console.log(`**Total noter:** ${notes.length}\n`);
+
+  const byType: Record<string, number> = {};
+  for (const n of notes) byType[n.type] = (byType[n.type] || 0) + 1;
+  console.log('## Per typ');
+  for (const t of KNOWLEDGE_TYPES) {
+    console.log(`- ${t}: ${byType[t] || 0}`);
+  }
+
+  const byStatus: Record<string, number> = {};
+  for (const n of notes) {
+    const s = (n.fm.status as string) || '(saknas)';
+    byStatus[s] = (byStatus[s] || 0) + 1;
+  }
+  console.log('\n## Per status');
+  for (const [s, c] of Object.entries(byStatus)) console.log(`- ${s}: ${c}`);
+
+  // Stale seedlings (>90 dagar)
+  const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+  const staleSeedlings = notes.filter((n) => n.fm.status === 'seedling' && n.mtime < cutoff);
+  console.log(`\n## Stale seedlings (>90 dagar): ${staleSeedlings.length}`);
+  for (const n of staleSeedlings.slice(0, 10)) {
+    console.log(`- ${n.fm.title || n.filePath.split('/').pop()} (${Math.round((Date.now() - n.mtime) / (24 * 60 * 60 * 1000))} dagar)`);
+  }
+}
+
+function cmdValidate(): void {
+  const notes = discoverAll();
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  for (const n of notes) {
+    const id = `${n.type}/${n.filePath.split('/').pop()}`;
+
+    // Required fields
+    if (!n.fm.title) errors.push(`${id}: saknar title`);
+    if (!n.fm.type) errors.push(`${id}: saknar type`);
+    if (!n.fm.slug) errors.push(`${id}: saknar slug`);
+    if (!n.fm.status) warnings.push(`${id}: saknar status`);
+
+    // Type matchar mapp?
+    if (n.fm.type && n.fm.type !== n.type) {
+      errors.push(`${id}: type=${n.fm.type} men ligger i mapp ${n.type}`);
+    }
+
+    // tags-fält ska INTE finnas (vault-konvention: bara status-tags i tags, men KNOWLEDGE har eget status-fält)
+    if (n.fm.tags) warnings.push(`${id}: tags-fält bör flyttas till Länkar (vault-konvention)`);
+
+    // Status valid?
+    const validStatus = ['seedling', 'budding', 'evergreen'];
+    if (n.fm.status && !validStatus.includes(n.fm.status as string)) {
+      warnings.push(`${id}: status=${n.fm.status} ej i {seedling, budding, evergreen}`);
+    }
+  }
+
+  console.log(`# KNOWLEDGE Validate\n`);
+  console.log(`**Noter:** ${notes.length} | **Errors:** ${errors.length} | **Warnings:** ${warnings.length}\n`);
+
+  if (errors.length > 0) {
+    console.log('## Errors');
+    errors.forEach((e) => console.log(`- ❌ ${e}`));
+  }
+  if (warnings.length > 0) {
+    console.log('\n## Warnings');
+    warnings.forEach((w) => console.log(`- ⚠️ ${w}`));
+  }
+  if (errors.length === 0 && warnings.length === 0) {
+    console.log('✓ Alla noder validerade utan problem.');
+  }
+}
+
+function cmdContradictions(): void {
+  const notes = discoverAll();
+  // Hitta noder med överlappande Länkar/tags + närbelägen typ men distinkt content
+  // Förenklad version: hitta noder med samma slug i olika typer
+  const slugMap = new Map<string, Note[]>();
+  for (const n of notes) {
+    const slug = (n.fm.slug as string) || n.filePath.split('/').pop()!.replace('.md', '');
+    if (!slugMap.has(slug)) slugMap.set(slug, []);
+    slugMap.get(slug)!.push(n);
+  }
+
+  console.log(`# Contradictions (förenklad detektion)\n`);
+  let found = 0;
+  for (const [slug, ns] of slugMap) {
+    if (ns.length > 1) {
+      console.log(`## Slug "${slug}" finns i ${ns.length} typer`);
+      for (const n of ns) console.log(`- ${n.type}/${n.filePath.split('/').pop()}`);
+      console.log('');
+      found++;
+    }
+  }
+  if (found === 0) console.log('✓ Inga slug-konflikter mellan typer.');
+}
+
+function cmdIndex(): void {
+  const notes = discoverAll();
+  const lines: string[] = [];
+  lines.push('# KNOWLEDGE Index');
+  lines.push('');
+  lines.push(`*Auto-genererad ${new Date().toISOString().split('T')[0]} av knowledge-harvest index*`);
+  lines.push('');
+  lines.push('## Översikt');
+  lines.push('');
+
+  const byType: Record<string, Note[]> = {};
+  for (const n of notes) {
+    if (!byType[n.type]) byType[n.type] = [];
+    byType[n.type].push(n);
+  }
+
+  for (const type of KNOWLEDGE_TYPES) {
+    const ns = byType[type] || [];
+    lines.push(`### ${type} (${ns.length})`);
+    lines.push('');
+    if (ns.length === 0) {
+      lines.push('*(tom)*');
+    } else {
+      const sorted = ns.sort((a, b) => b.mtime - a.mtime);
+      for (const n of sorted.slice(0, 20)) {
+        const title = (n.fm.title as string) || n.filePath.split('/').pop();
+        const status = (n.fm.status as string) || '?';
+        const slug = (n.fm.slug as string) || '';
+        lines.push(`- [${title}](${type}/${n.filePath.split('/').pop()}) [${status}]`);
+      }
+      if (ns.length > 20) lines.push(`- *... och ${ns.length - 20} till*`);
+    }
+    lines.push('');
+  }
+
+  const indexPath = join(KNOWLEDGE_DIR, '_index.md');
+  writeFileSync(indexPath, lines.join('\n'));
+  console.log(`✓ Skrev ${indexPath} (${notes.length} noter indexerade)`);
+}
+
+function cmdDevelop(): void {
+  const notes = discoverAll();
+  const seedlings = notes.filter((n) => n.fm.status === 'seedling');
+  console.log(`# Develop seedlings\n`);
+  console.log(`Total seedlings: ${seedlings.length}\n`);
+  if (seedlings.length === 0) {
+    console.log('Inga seedlings att utveckla.');
+    return;
+  }
+  console.log('## Förslag på utveckling (sortera efter recency)');
+  const sorted = seedlings.sort((a, b) => b.mtime - a.mtime);
+  for (const n of sorted.slice(0, 15)) {
+    const title = (n.fm.title as string) || n.filePath.split('/').pop();
+    const days = Math.round((Date.now() - n.mtime) / (24 * 60 * 60 * 1000));
+    console.log(`- **${title}** [${n.type}] — ${days} dagar gammal`);
+    console.log(`  - Fil: ${n.filePath}`);
+    if (n.body.length < 200) console.log(`  - Body endast ${n.body.length} chars — utveckla Background/Key Facts`);
+  }
+}
+
+// ─── Main ───
+
+const cmd = process.argv[2];
+if (!cmd) {
+  console.error('Usage: knowledge-harvest <status|validate|contradictions|index|develop>');
+  process.exit(1);
+}
+
+switch (cmd) {
+  case 'status': cmdStatus(); break;
+  case 'validate': cmdValidate(); break;
+  case 'contradictions': cmdContradictions(); break;
+  case 'index': cmdIndex(); break;
+  case 'develop': cmdDevelop(); break;
+  default:
+    console.error(`Okänt kommando: ${cmd}`);
+    process.exit(1);
+}

@@ -1,0 +1,191 @@
+#!/usr/bin/env bun
+/**
+ * call-cross-vendor — Parallell granskning via Gemini + OpenAI
+ *
+ * Sektion 4.4 i PAI 5.0-uppgradering. Implementerar Cato-mönstret för
+ * cross-vendor adversarial review utan codex exec CLI.
+ *
+ * USAGE:
+ *   bun call-cross-vendor --target path/to/text.md "Identifiera 3 svagheter i denna krönika."
+ *   echo "text" | bun call-cross-vendor --stdin "Vad missar argumentet?"
+ *
+ * BETEENDE:
+ * 1. Bygger prompt: instruction + target-content
+ * 2. Anropar BÅDE Gemini Pro 2.5 och GPT-5 PARALLELLT
+ * 3. Sammanställer cross-vendor-perspektiv
+ * 4. Loggar till ~/.claude/memory/learnings/cato-findings.jsonl
+ * 5. Returnerar konsoliderat output
+ *
+ * SÄKERHETSPOLICY (från AGENTS.md):
+ *   ANVÄND INTE för sjukvårdsberedskap, NATO-relaterat eller känsliga personuppgifter.
+ *   Cross-vendor skickar data till tredje part.
+ *
+ * EXIT CODES:
+ *   0 = success
+ *   1 = någon API-fel (output ändå)
+ *   2 = config-fel (saknad nyckel)
+ */
+
+import { readFileSync, appendFileSync, mkdirSync, existsSync } from 'fs';
+import { spawnSync } from 'child_process';
+import { join } from 'path';
+import { homedir } from 'os';
+
+const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
+const FINDINGS_FILE = join(PAI_DIR, 'memory', 'learnings', 'cato-findings.jsonl');
+
+function usage(): never {
+  console.error(`Usage: call-cross-vendor [--target FILE] [--stdin] [INSTRUCTION]`);
+  console.error(`  --target FILE   Append fil-content till granskning`);
+  console.error(`  --stdin         Read content från stdin`);
+  console.error(`  INSTRUCTION     Granskningsinstruktion (default: "Identifiera 3 svagheter")`);
+  process.exit(2);
+}
+
+async function main(): Promise<void> {
+  if (!process.env.GOOGLE_API_KEY || !process.env.OPENAI_API_KEY) {
+    console.error('call-cross-vendor: GOOGLE_API_KEY + OPENAI_API_KEY krävs båda i miljö.');
+    process.exit(2);
+  }
+
+  const args = process.argv.slice(2);
+  let targetFile: string | null = null;
+  let useStdin = false;
+  const instructionParts: string[] = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--target') targetFile = args[++i];
+    else if (a === '--stdin') useStdin = true;
+    else if (a === '--help' || a === '-h') usage();
+    else instructionParts.push(a);
+  }
+
+  let instruction = instructionParts.join(' ').trim();
+  if (!instruction) {
+    instruction = 'Identifiera 3 svagheter eller blinda fläckar i nedanstående text. Var konkret och specifik. Svara på svenska.';
+  }
+
+  let content = '';
+  if (targetFile) {
+    try {
+      content = readFileSync(targetFile, 'utf-8');
+    } catch (e) {
+      console.error(`call-cross-vendor: kunde inte läsa ${targetFile}: ${e}`);
+      process.exit(2);
+    }
+  }
+  if (useStdin) {
+    content = (content + '\n\n' + (await Bun.stdin.text())).trim();
+  }
+
+  if (!content) {
+    console.error('call-cross-vendor: ingen target-content (--target eller --stdin krävs)');
+    process.exit(2);
+  }
+
+  const fullPrompt = `${instruction}\n\n--- TEXT ATT GRANSKA ---\n${content}\n--- SLUT ---`;
+
+  // Emit invocation event
+  try {
+    const { appendEvent } = await import(`${process.env.HOME}/.claude/hooks/utils/observability-transport`);
+    appendEvent('agent.invoked', {
+      tool: 'script',
+      name: 'call-cross-vendor',
+      target: targetFile || '(stdin)',
+      content_length: content.length,
+    }, 'call-cross-vendor');
+  } catch {}
+
+  // Anropa båda parallellt via spawnSync (Bun-spawn är simplare för text-input)
+  console.error('🔄 Anropar Gemini och OpenAI parallellt...');
+
+  const [geminiResult, openaiResult] = await Promise.all([
+    callViaScript('call-gemini', fullPrompt),
+    callViaScript('call-openai', fullPrompt),
+  ]);
+
+  // Sammanställ output
+  const output = `# Cross-vendor granskning
+
+**Instruktion:** ${instruction}
+
+**Target:** ${targetFile || 'stdin'} (${content.length} chars)
+
+---
+
+## Gemini Pro 2.5
+
+${geminiResult.ok ? geminiResult.text : `[ERROR: ${geminiResult.error}]`}
+
+---
+
+## GPT-5
+
+${openaiResult.ok ? openaiResult.text : `[ERROR: ${openaiResult.error}]`}
+
+---
+
+## Tvärvendor-observation
+
+Båda modeller har lästs parallellt med samma instruktion. Jämför ovan för att hitta:
+- **Överlappande feedback** (sannolikt valid — båda vendors flaggar samma)
+- **Unika observationer** (kan vara blind-fläck-detection)
+- **Motstridiga bedömningar** (Carl avgör)
+`;
+
+  console.log(output);
+
+  // Logga till JSONL
+  try {
+    if (!existsSync(join(PAI_DIR, 'memory', 'learnings'))) {
+      mkdirSync(join(PAI_DIR, 'memory', 'learnings'), { recursive: true });
+    }
+    const finding = {
+      timestamp: new Date().toISOString(),
+      target: targetFile || 'stdin',
+      instruction,
+      content_length: content.length,
+      gemini_ok: geminiResult.ok,
+      openai_ok: openaiResult.ok,
+      gemini_length: geminiResult.text.length,
+      openai_length: openaiResult.text.length,
+    };
+    appendFileSync(FINDINGS_FILE, JSON.stringify(finding) + '\n');
+  } catch {
+    // Tyst
+  }
+
+  // Exit-code: 0 om båda OK, 1 om någon fail (men output skrev redan)
+  if (!geminiResult.ok || !openaiResult.ok) process.exit(1);
+  process.exit(0);
+}
+
+interface CallResult {
+  ok: boolean;
+  text: string;
+  error?: string;
+}
+
+function callViaScript(scriptName: string, prompt: string): Promise<CallResult> {
+  return new Promise((resolve) => {
+    const scriptPath = join(PAI_DIR, 'scripts', scriptName);
+    const result = spawnSync(scriptPath, ['--stdin'], {
+      input: prompt,
+      encoding: 'utf-8',
+      timeout: 120000, // 2 min
+    });
+
+    if (result.status === 0) {
+      resolve({ ok: true, text: result.stdout.trim() });
+    } else {
+      resolve({
+        ok: false,
+        text: '',
+        error: result.stderr || `exit ${result.status}`,
+      });
+    }
+  });
+}
+
+main();

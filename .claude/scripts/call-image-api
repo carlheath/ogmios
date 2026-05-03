@@ -1,0 +1,191 @@
+#!/usr/bin/env bun
+/**
+ * call-image-api — Bild-generering via Gemini Nano Banana Pro eller GPT-Image-1
+ *
+ * Carl-version utan Google/OpenAI SDK. Använder direkta API-anrop.
+ * Output staged till `~/.claude/memory/RESEARCH/images/YYYY-MM/`.
+ *
+ * MODELLER:
+ *   --model nano-banana    (default) Gemini gemini-2.5-flash-image-preview
+ *   --model gpt-image       OpenAI gpt-image-1
+ *
+ * USAGE:
+ *   bun call-image-api "En stilren mermaid-flowchart för demokratiprocesser"
+ *   bun call-image-api --model gpt-image --output mybild.png "Prompt här"
+ *   bun call-image-api --aspect 16:9 --size 2K "Header för bloggpost"
+ *
+ * EXIT CODES:
+ *   0 = success (filsökväg på stdout)
+ *   1 = API-fel
+ *   2 = config-fel
+ */
+
+import { writeFileSync, mkdirSync, existsSync } from 'fs';
+import { join } from 'path';
+import { homedir } from 'os';
+
+const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
+const IMAGE_DIR_BASE = join(PAI_DIR, 'memory', 'RESEARCH', 'images');
+
+function usage(): never {
+  console.error(`Usage: call-image-api [--model nano-banana|gpt-image] [--output FILE] [--aspect 16:9] [--size 1K|2K|4K] PROMPT`);
+  process.exit(2);
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  let model: 'nano-banana' | 'gpt-image' = 'nano-banana';
+  let outputFile: string | null = null;
+  let aspect = '16:9';
+  let size = '2K';
+  const promptParts: string[] = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--model') {
+      const m = args[++i];
+      if (m !== 'nano-banana' && m !== 'gpt-image') {
+        console.error(`Okänd model: ${m}`);
+        process.exit(2);
+      }
+      model = m;
+    } else if (a === '--output') outputFile = args[++i];
+    else if (a === '--aspect') aspect = args[++i];
+    else if (a === '--size') size = args[++i];
+    else if (a === '--help' || a === '-h') usage();
+    else promptParts.push(a);
+  }
+
+  const prompt = promptParts.join(' ').trim();
+  if (!prompt) {
+    console.error('call-image-api: ingen prompt given');
+    process.exit(2);
+  }
+
+  // Bygg output-sökväg
+  const now = new Date();
+  const yearMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  const outputDir = join(IMAGE_DIR_BASE, yearMonth);
+  if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
+
+  const fileName =
+    outputFile ||
+    `${now.toISOString().replace(/[:.]/g, '-').slice(0, 19)}_${model}.png`;
+  const outputPath = outputFile && outputFile.includes('/') ? outputFile : join(outputDir, fileName);
+
+  // Emit invocation event
+  try {
+    const { appendEvent } = await import(`${process.env.HOME}/.claude/hooks/utils/observability-transport`);
+    appendEvent('agent.invoked', {
+      tool: 'script',
+      name: 'call-image-api',
+      model,
+      prompt_length: prompt.length,
+    }, 'call-image-api');
+  } catch {}
+
+  if (model === 'nano-banana') {
+    await callGemini(prompt, outputPath);
+  } else {
+    await callOpenAI(prompt, outputPath, size);
+  }
+
+  console.log(outputPath);
+}
+
+async function callGemini(prompt: string, outputPath: string): Promise<void> {
+  const apiKey = process.env.GOOGLE_API_KEY;
+  if (!apiKey) {
+    console.error('call-image-api: GOOGLE_API_KEY saknas');
+    process.exit(2);
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;
+  const body = {
+    contents: [{ parts: [{ text: prompt }] }],
+  };
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error(`Gemini image API ${res.status}\n${errText}`);
+      process.exit(1);
+    }
+
+    const data = await res.json();
+    const inlineData = data?.candidates?.[0]?.content?.parts?.find(
+      (p: any) => p.inlineData?.data
+    )?.inlineData;
+
+    if (!inlineData) {
+      console.error('Gemini returnerade ingen bild-data:', JSON.stringify(data).slice(0, 500));
+      process.exit(1);
+    }
+
+    const buffer = Buffer.from(inlineData.data, 'base64');
+    writeFileSync(outputPath, buffer);
+  } catch (e) {
+    console.error(`Gemini fetch: ${e}`);
+    process.exit(1);
+  }
+}
+
+async function callOpenAI(prompt: string, outputPath: string, size: string): Promise<void> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    console.error('call-image-api: OPENAI_API_KEY saknas');
+    process.exit(2);
+  }
+
+  // GPT-Image-1 sizes: 1024x1024, 1024x1536 (portrait), 1536x1024 (landscape)
+  const sizeMap: Record<string, string> = {
+    '1K': '1024x1024',
+    '2K': '1536x1024',
+    '4K': '1536x1024',
+  };
+  const apiSize = sizeMap[size] || '1024x1024';
+
+  try {
+    const res = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: 'gpt-image-1',
+        prompt,
+        n: 1,
+        size: apiSize,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error(`OpenAI image API ${res.status}\n${errText}`);
+      process.exit(1);
+    }
+
+    const data = await res.json();
+    const b64 = data?.data?.[0]?.b64_json;
+
+    if (!b64) {
+      console.error('OpenAI returnerade ingen b64-data:', JSON.stringify(data).slice(0, 500));
+      process.exit(1);
+    }
+
+    const buffer = Buffer.from(b64, 'base64');
+    writeFileSync(outputPath, buffer);
+  } catch (e) {
+    console.error(`OpenAI fetch: ${e}`);
+    process.exit(1);
+  }
+}
+
+main();

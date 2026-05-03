@@ -1,0 +1,309 @@
+#!/usr/bin/env bun
+/**
+ * graph — In-memory graph-traversal över Ogmios KNOWLEDGE
+ *
+ * Carl-port av Miessler KnowledgeGraph.ts (Sektion 2.5). Bygger graph
+ * från frontmatter (related[], Länkar) + body-wikilinks. Computed
+ * fresh per query, ingen persistent storage.
+ *
+ * 4 edge-typer: tag, wikilink, related, arkivet-link (Carl-tillägg).
+ *
+ * COMMANDS:
+ *   graph traverse <slug>             BFS från slug, default 2 hops
+ *   graph traverse <slug> --hops 3    Konfigurerad djup
+ *   graph related <slug>              1-hop direkta grannar
+ *   graph stats                       Nodes, edges, hubs-summary
+ *   graph hubs                        Top 10 mest-connected
+ *   graph find <tag>                  Alla noder med tag/Länkar-värde
+ */
+
+import { readFileSync, readdirSync, existsSync, statSync } from 'fs';
+import { join, basename } from 'path';
+import { homedir } from 'os';
+
+const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
+const KNOWLEDGE_DIR = join(PAI_DIR, 'memory', 'KNOWLEDGE');
+const KNOWLEDGE_TYPES = ['Personer', 'Organisationer', 'Platser', 'Händelser', 'Koncept', 'Källor', 'Forskning'];
+const SKIP_FILES = new Set(['_schema.md', '_inbox.md', '_harvest-queue.md', '_index.md', 'README.md']);
+
+interface GraphNode {
+  slug: string;
+  type: string;
+  title: string;
+  tags: string[];
+  filePath: string;
+}
+
+interface GraphEdge {
+  from: string;
+  to: string;
+  edgeType: 'tag' | 'wikilink' | 'related' | 'arkivet-link';
+  label?: string;
+}
+
+// ─── Frontmatter parser (samma som recall) ───
+
+function parseFrontmatter(content: string): { fm: Record<string, any>; body: string } {
+  const m = content.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { fm: {}, body: content };
+  const fm: Record<string, any> = {};
+  let inRelated = false;
+  let currentRelated: any = {};
+  const relatedList: any[] = [];
+
+  for (const line of m[1].split('\n')) {
+    if (line.startsWith('related:')) {
+      inRelated = true;
+      continue;
+    }
+    if (inRelated) {
+      if (line.startsWith('  - slug:')) {
+        if (currentRelated.slug) relatedList.push(currentRelated);
+        currentRelated = { slug: line.replace('  - slug:', '').trim() };
+      } else if (line.startsWith('    type:')) {
+        currentRelated.type = line.replace('    type:', '').trim();
+      } else if (!line.startsWith(' ') && line.trim()) {
+        // exit related-block
+        if (currentRelated.slug) relatedList.push(currentRelated);
+        inRelated = false;
+        currentRelated = {};
+      }
+    }
+    if (inRelated) continue;
+
+    const c = line.indexOf(':');
+    if (c <= 0) continue;
+    if (line.startsWith('  ') || line.startsWith('-')) continue;
+    const key = line.slice(0, c).trim();
+    let val: any = line.slice(c + 1).trim();
+    if (val.startsWith('[') && val.endsWith(']')) {
+      val = val.slice(1, -1).split(',').map((s: string) => s.trim().replace(/['"]/g, '')).filter(Boolean);
+    } else if (val.startsWith('"') && val.endsWith('"')) {
+      val = val.slice(1, -1);
+    }
+    fm[key] = val;
+  }
+  if (currentRelated.slug) relatedList.push(currentRelated);
+  if (relatedList.length > 0) fm.related = relatedList;
+  return { fm, body: content.slice(m[0].length) };
+}
+
+function extractWikilinks(content: string): string[] {
+  // Strip frontmatter
+  const body = content.replace(/^---\n[\s\S]*?\n---\n*/, '');
+  const out: string[] = [];
+  const re = /\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    const raw = m[1].trim();
+    const slug = raw.includes('/') ? raw.split('/').pop()! : raw;
+    if (slug && !slug.startsWith('_')) out.push(slug);
+  }
+  return out;
+}
+
+function slugify(s: string): string {
+  return s.toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o').replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+}
+
+// ─── Build graph ───
+
+function buildGraph(): { nodes: Map<string, GraphNode>; edges: GraphEdge[]; adj: Map<string, GraphEdge[]> } {
+  const nodes = new Map<string, GraphNode>();
+  const edges: GraphEdge[] = [];
+
+  for (const type of KNOWLEDGE_TYPES) {
+    const dir = join(KNOWLEDGE_DIR, type);
+    if (!existsSync(dir)) continue;
+    try {
+      const files = readdirSync(dir).filter((f) => f.endsWith('.md') && !SKIP_FILES.has(f));
+      for (const f of files) {
+        const fp = join(dir, f);
+        try {
+          const raw = readFileSync(fp, 'utf-8');
+          const { fm } = parseFrontmatter(raw);
+          const slug = (fm.slug as string) || f.replace('.md', '');
+          const tags: string[] = [];
+          if (Array.isArray(fm.Länkar)) tags.push(...fm.Länkar.map((t: string) => slugify(t)));
+          if (Array.isArray(fm.tags)) tags.push(...fm.tags);
+
+          nodes.set(slug, {
+            slug,
+            type,
+            title: (fm.title as string) || slug,
+            tags,
+            filePath: fp,
+          });
+
+          // Edges från related
+          if (Array.isArray(fm.related)) {
+            for (const r of fm.related) {
+              if (typeof r === 'object' && r.slug) {
+                edges.push({ from: slug, to: r.slug, edgeType: 'related', label: r.type || 'related' });
+              }
+            }
+          }
+
+          // Edges från wikilinks i body
+          for (const wl of extractWikilinks(raw)) {
+            const wlSlug = slugify(wl);
+            edges.push({ from: slug, to: wlSlug, edgeType: 'wikilink' });
+          }
+
+          // Edges från tags
+          for (const tag of tags) {
+            edges.push({ from: slug, to: tag, edgeType: 'tag' });
+          }
+
+          // arkivet-link
+          if (fm.arkivet_link) {
+            const al = String(fm.arkivet_link).replace(/\[\[|\]\]/g, '');
+            edges.push({ from: slug, to: al, edgeType: 'arkivet-link' });
+          }
+        } catch {}
+      }
+    } catch {}
+  }
+
+  // Adjacency (för BFS)
+  const adj = new Map<string, GraphEdge[]>();
+  for (const e of edges) {
+    if (!adj.has(e.from)) adj.set(e.from, []);
+    adj.get(e.from)!.push(e);
+  }
+
+  return { nodes, edges, adj };
+}
+
+// ─── Commands ───
+
+function cmdStats(): void {
+  const { nodes, edges } = buildGraph();
+  const byType = new Map<string, number>();
+  for (const n of nodes.values()) byType.set(n.type, (byType.get(n.type) || 0) + 1);
+
+  const byEdgeType = new Map<string, number>();
+  for (const e of edges) byEdgeType.set(e.edgeType, (byEdgeType.get(e.edgeType) || 0) + 1);
+
+  console.log(`# Graph stats\n`);
+  console.log(`Nodes: ${nodes.size}`);
+  for (const [t, c] of byType) console.log(`  ${t}: ${c}`);
+  console.log(`\nEdges: ${edges.length}`);
+  for (const [t, c] of byEdgeType) console.log(`  ${t}: ${c}`);
+}
+
+function cmdHubs(): void {
+  const { nodes, edges } = buildGraph();
+  const degree = new Map<string, number>();
+  for (const e of edges) {
+    degree.set(e.from, (degree.get(e.from) || 0) + 1);
+    if (nodes.has(e.to)) degree.set(e.to, (degree.get(e.to) || 0) + 1);
+  }
+  const sorted = [...degree.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  console.log(`# Top 10 hubs\n`);
+  for (const [slug, deg] of sorted) {
+    const n = nodes.get(slug);
+    console.log(`- **${n?.title || slug}** (${deg} edges) — ${n?.type || '(external)'}`);
+  }
+}
+
+function cmdRelated(slug: string): void {
+  const { nodes, adj } = buildGraph();
+  const edges = adj.get(slug) || [];
+  if (edges.length === 0) {
+    console.log(`Inga grannar för "${slug}" (eller noden saknas)`);
+    return;
+  }
+  const node = nodes.get(slug);
+  console.log(`# Direkt-grannar till ${node?.title || slug}\n`);
+  for (const e of edges) {
+    const target = nodes.get(e.to);
+    console.log(`- **${target?.title || e.to}** [${e.edgeType}${e.label ? `:${e.label}` : ''}]`);
+  }
+}
+
+function cmdTraverse(slug: string, hops: number): void {
+  const { nodes, adj } = buildGraph();
+  if (!nodes.has(slug)) {
+    console.log(`Slug "${slug}" finns inte i graph`);
+    return;
+  }
+  const visited = new Set<string>([slug]);
+  const queue: Array<{ slug: string; hop: number; path: string[] }> = [{ slug, hop: 0, path: [slug] }];
+  const results: Array<{ slug: string; hop: number; via: string }> = [];
+
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    if (cur.hop >= hops) continue;
+    const edges = adj.get(cur.slug) || [];
+    for (const e of edges) {
+      if (visited.has(e.to)) continue;
+      visited.add(e.to);
+      results.push({ slug: e.to, hop: cur.hop + 1, via: `${cur.slug} → ${e.edgeType}` });
+      queue.push({ slug: e.to, hop: cur.hop + 1, path: [...cur.path, e.to] });
+    }
+  }
+
+  const startNode = nodes.get(slug);
+  console.log(`# BFS från ${startNode?.title || slug} (${hops} hops)\n`);
+  for (const r of results) {
+    const n = nodes.get(r.slug);
+    console.log(`- (${r.hop}) **${n?.title || r.slug}** ${n ? `[${n.type}]` : '(external)'} — via ${r.via}`);
+  }
+  console.log(`\nTotal: ${results.length} noder`);
+}
+
+function cmdFind(tag: string): void {
+  const { nodes } = buildGraph();
+  const tagLower = tag.toLowerCase();
+  const matches: GraphNode[] = [];
+  for (const n of nodes.values()) {
+    if (n.tags.some((t) => t.toLowerCase().includes(tagLower))) matches.push(n);
+  }
+  console.log(`# Noder med tag "${tag}"\n`);
+  for (const n of matches) console.log(`- **${n.title}** [${n.type}]`);
+  console.log(`\nTotal: ${matches.length}`);
+}
+
+// ─── Main ───
+
+function usage(): never {
+  console.error(`Usage:`);
+  console.error(`  graph stats`);
+  console.error(`  graph hubs`);
+  console.error(`  graph related <slug>`);
+  console.error(`  graph traverse <slug> [--hops N]`);
+  console.error(`  graph find <tag>`);
+  process.exit(1);
+}
+
+const args = process.argv.slice(2);
+const cmd = args[0];
+
+if (!cmd) usage();
+
+switch (cmd) {
+  case 'stats':
+    cmdStats();
+    break;
+  case 'hubs':
+    cmdHubs();
+    break;
+  case 'related':
+    if (!args[1]) usage();
+    cmdRelated(args[1]);
+    break;
+  case 'traverse':
+    if (!args[1]) usage();
+    let hops = 2;
+    const hopsIdx = args.indexOf('--hops');
+    if (hopsIdx > 0) hops = parseInt(args[hopsIdx + 1], 10) || 2;
+    cmdTraverse(args[1], hops);
+    break;
+  case 'find':
+    if (!args[1]) usage();
+    cmdFind(args[1]);
+    break;
+  default:
+    usage();
+}

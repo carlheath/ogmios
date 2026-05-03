@@ -1,0 +1,37 @@
+# Technical Stack
+
+> **TEMPLATE.** Rename to `STACK.md` and customise.
+
+## Primary work surface
+
+What's your main tool for thinking? (markdown vault? IDE? notebook?)
+
+## Principles
+
+1. (e.g. open source where possible)
+2. (e.g. interoperability across OS)
+3. (e.g. security first)
+
+## Daily tools
+
+| Tool | Use |
+|------|-----|
+| Obsidian | Notes / thinking |
+| ... | ... |
+
+## Infrastructure
+
+| System | Function |
+|--------|----------|
+| ... | ... |
+
+## Operating system
+
+(macOS / Linux / Windows / mixed)
+
+## Coding preferences
+
+- Languages:
+- Runtimes:
+- Linters:
+- Conventional commits: yes/no

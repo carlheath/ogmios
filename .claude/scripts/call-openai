@@ -1,0 +1,95 @@
+#!/usr/bin/env bun
+/**
+ * call-openai — Anropa OpenAI Chat Completions API direkt
+ *
+ * Skill-friend Carl-version utan codex CLI. Använder Bun.fetch direkt mot
+ * OpenAI API. Läser OPENAI_API_KEY från ~/.claude/.env.
+ *
+ * MODELL: Default gpt-5 (eller senaste). Override via --model.
+ *
+ * USAGE:
+ *   bun call-openai "Skriv en poem om hösten"
+ *   bun call-openai --model gpt-5-mini --system "Du är expert på svenska" "Förklara X"
+ *   echo "prompt" | bun call-openai --stdin
+ *
+ * EXIT CODES:
+ *   0 = success
+ *   1 = API-fel
+ *   2 = config-fel
+ */
+
+const API_KEY = process.env.OPENAI_API_KEY;
+const DEFAULT_MODEL = 'gpt-5';
+const API_URL = 'https://api.openai.com/v1/chat/completions';
+
+function usage(): never {
+  console.error(`Usage: call-openai [--model MODEL] [--system PROMPT] [--stdin] [PROMPT]`);
+  process.exit(2);
+}
+
+async function main(): Promise<void> {
+  if (!API_KEY) {
+    console.error('call-openai: OPENAI_API_KEY saknas i miljö.');
+    process.exit(2);
+  }
+
+  const args = process.argv.slice(2);
+  let model = DEFAULT_MODEL;
+  let useStdin = false;
+  let systemPrompt = '';
+  const promptParts: string[] = [];
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--model') model = args[++i];
+    else if (a === '--system') systemPrompt = args[++i];
+    else if (a === '--stdin') useStdin = true;
+    else if (a === '--help' || a === '-h') usage();
+    else promptParts.push(a);
+  }
+
+  let prompt = promptParts.join(' ').trim();
+  if (useStdin) {
+    const stdinContent = await Bun.stdin.text();
+    prompt = (prompt + '\n\n' + stdinContent).trim();
+  }
+  if (!prompt) {
+    console.error('call-openai: ingen prompt given');
+    process.exit(2);
+  }
+
+  try {
+    const { appendEvent } = await import(`${process.env.HOME}/.claude/hooks/utils/observability-transport`);
+    appendEvent('agent.invoked', { tool: 'script', name: 'call-openai', model, prompt_length: prompt.length }, 'call-openai');
+  } catch {}
+
+  const messages: Array<{ role: string; content: string }> = [];
+  if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+  messages.push({ role: 'user', content: prompt });
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${API_KEY}`,
+      },
+      body: JSON.stringify({ model, messages }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error(`call-openai: API ${res.status}\n${errText}`);
+      process.exit(1);
+    }
+
+    const data = await res.json();
+    const text = data?.choices?.[0]?.message?.content || JSON.stringify(data);
+    console.log(text);
+  } catch (e) {
+    console.error(`call-openai: ${e}`);
+    process.exit(1);
+  }
+}
+
+main();
