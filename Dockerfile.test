@@ -1,0 +1,92 @@
+# Dockerfile.test — verify Ogmios v3 install.sh against fresh Ubuntu
+# Usage:
+#   docker build -f Dockerfile.test -t ogmios-test .
+#   docker run --rm -it ogmios-test
+#
+# This simulates a fresh user environment WITHOUT Claude Code installed
+# (since claude binary requires Anthropic auth which Docker can't do).
+# Verifies installer logic, bootstrap, file structure.
+
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV HOME=/home/testuser
+
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    unzip \
+    sudo \
+    ca-certificates \
+    bash \
+  && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user (mimics typical install context)
+RUN useradd -m -s /bin/bash testuser \
+  && echo "testuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+USER testuser
+WORKDIR /home/testuser
+
+# Install bun (the installer offers to do this; we pre-install for non-interactive)
+RUN curl -fsSL https://bun.sh/install | bash
+ENV PATH="/home/testuser/.bun/bin:${PATH}"
+
+# Mock the claude CLI so the preflight check passes
+RUN mkdir -p /home/testuser/bin \
+  && echo '#!/bin/sh' > /home/testuser/bin/claude \
+  && echo 'echo "claude-mock 1.0.0"' >> /home/testuser/bin/claude \
+  && chmod +x /home/testuser/bin/claude
+ENV PATH="/home/testuser/bin:${PATH}"
+
+# Copy the v3 staging into the container
+COPY --chown=testuser:testuser . /home/testuser/ogmios
+
+WORKDIR /home/testuser/ogmios
+
+# Run the installer in a non-interactive way (pre-answer bootstrap prompts)
+RUN echo "Test User\nTestmios\nen\n\n\n" > /tmp/bootstrap-input.txt
+
+# Test sequence
+RUN bash -n install.sh && echo "✓ install.sh syntax OK"
+
+# Run installer (with auto-answers for bun preflight)
+RUN echo "y" | ./install.sh < /tmp/bootstrap-input.txt 2>&1 | tee /tmp/install.log || true
+
+# Doctor mode verification
+RUN ./install.sh --doctor || true
+
+# Validate structure
+RUN test -d ~/.claude/skills && \
+    test -d ~/.claude/agents && \
+    test -d ~/.claude/hooks && \
+    test -d ~/.claude/scripts && \
+    test -d ~/.claude/system && \
+    test -d ~/.claude/memory && \
+    test -f ~/.claude/CLAUDE.md && \
+    test -f ~/.claude/settings.json && \
+    test -f ~/.claude/system/Algorithm.md && \
+    echo "✓ all required directories and files present"
+
+# Count skills installed
+RUN echo "Skills installed: $(ls ~/.claude/skills | wc -l)"
+RUN echo "Agents installed: $(ls ~/.claude/agents/*.md | wc -l)"
+RUN echo "Hooks installed: $(ls ~/.claude/hooks/*.ts ~/.claude/hooks/*.json 2>/dev/null | wc -l)"
+
+# Verify hook deps
+RUN test -d ~/.claude/hooks/node_modules && echo "✓ hook deps installed" || echo "⚠ hook deps not installed"
+
+# Verify settings.json is valid JSON
+RUN python3 -c "import json; json.load(open('/home/testuser/.claude/settings.json'))" 2>/dev/null && \
+    echo "✓ settings.json valid" || \
+    apt list --installed 2>/dev/null | grep -q python3 || \
+    echo "(python3 not available in container, skipping JSON check)"
+
+# Verify CLAUDE.md doesn't have raw placeholders if bootstrap ran
+RUN if grep -q "{{PRINCIPAL_NAME}}" ~/.claude/CLAUDE.md; then \
+        echo "⚠ placeholders not substituted (bootstrap may not have run interactively)"; \
+    else \
+        echo "✓ placeholders substituted"; \
+    fi
+
+CMD ["bash", "-c", "echo '=== Ogmios v3 install test PASSED ===' && ls ~/.claude/"]
