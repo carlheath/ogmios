@@ -1,250 +1,217 @@
 # Ogmios — Personal AI Infrastructure for Claude Code
 
-Transform Claude Code into a specialized AI system with persistent memory, autonomous agents, structured thinking, and event-driven automation.
+Turn Claude Code into a structured thinking partner with persistent memory, specialized agents, and event-driven automation.
 
-**v2.0** — March 2026
+**v3.0** — May 2026
 
-## What's New in v2
+---
 
-- **The Algorithm**: 7-phase execution protocol with PRD-driven progress tracking
-- **Thinking Skills**: First principles, council deliberation, threat modeling, red team, scientific method
-- **Semantic Routing**: Intent-based skill activation via keyword/phrase triggers
-- **Learnings Pipeline**: Auto-extract patterns from sessions, promote validated insights
-- **Rules System**: Governance files for security, code style, and operational steering
-- **Richer Hook Pipeline**: 20+ hooks covering the full session lifecycle
-- **Context Compression**: Intelligent pre/post-compact hooks to preserve critical state
+## What this is
 
-## Features
+Ogmios is an opinionated personal-AI configuration for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). It composes memory, skills, agents, and hooks into a coherent system rather than a pile of prompts.
 
-- **25+ Domain Skills**: Engineering, research, security, academic writing, data analysis, and more
-- **Thinking Framework**: 5 structured reasoning skills (first principles, council, red team, threat model, scientific method)
-- **7 Autonomous Agents**: Independent research workers that gather while you synthesize
-- **The Algorithm**: 7-phase execution protocol for complex multi-step work
-- **Semantic Routing**: Automatic skill activation based on intent detection
-- **Memory System**: Tiered persistent context (hot/warm/cold loading)
-- **Learnings Pipeline**: Auto-extract and promote operational patterns
-- **20+ Automation Hooks**: Event-driven scripts across the full session lifecycle
-- **Voice System**: Optional voice notifications via ElevenLabs (configurable)
-- **Bilingual**: English and Swedish support (extensible to other languages)
+**It's for** researchers, writers, analysts, and knowledge workers who live in markdown and CLI.
 
-## Quick Start
+**It's not** a general chatbot wrapper or a SaaS product. It's a configuration that ships as files in `~/.claude/`.
+
+## What's new in v3
+
+- **62 domain skills** — chronicle, op-ed, policy-brief, intelligence pipeline, OSINT, Zettelkasten, thinking patterns, RCA, systems thinking, more
+- **16 specialised agents** — research workers, processing agents, cross-vendor agents (Gemini, GPT-5)
+- **The Algorithm v3.0** — 7-phase execution protocol with hard-floor capability enforcement and Deutsch's hard-to-vary criteria
+- **Capability audit** — every selected capability must be invoked via tool call, no phantoms
+- **SkillGuard / DelegationGuard / RatingCapture hooks** — enforcement and feedback at the harness level
+- **Dual-memory architecture** — project auto-memory inbox + curated global memory, with a promotion flow
+- **Cross-vendor support** — Gemini Pro 2.5 for long-context, GPT-5 for production code, parallel review via cato-auditor
+- **Idempotent installer** — `install.sh` with backup, doctor mode, and placeholder bootstrap
+
+## Philosophy
+
+1. **System > Model.** Architecture matters more than raw AI intelligence.
+2. **Code before prompts.** Determinism in code, orchestration in prompts.
+3. **Skills before search.** Domain expertise loaded as methodology, not Googled.
+4. **Delegate research, synthesize in main context.** Agents gather, you connect.
+5. **Lagom.** Solve the current problem; don't invent the next ten.
+6. **Local-first.** Your data, your filesystem, your terms.
+
+See [PHILOSOPHY.md](PHILOSOPHY.md) for the longer version.
+
+## Inspiration and lineage
+
+- **Daniel Miessler / Kai / PAI** — the architectural ancestor. Ogmios is a derivative port with its own choices. See [INSPIRATION.md](INSPIRATION.md) for credits.
+- **Anthropic / Claude Code** — the host platform; hooks API; subagents; skills.
+- **Obsidian** — markdown files as the primary substrate.
+- **Niklas Luhmann / Zettelkasten** — atomic notes, linking, emergent structure.
+- **Andy Matuschak / evergreen notes** — concept-orientation, dense linking.
+- **Toyota / Ishikawa / Reason / Google SRE** — root-cause-analysis tradition.
+- **Donella Meadows / Senge / Forrester** — systems-thinking lens.
+- **Gioia** — qualitative research methodology.
+
+## Quick start
 
 ### Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- [Bun](https://bun.sh) runtime for TypeScript hooks
 - macOS or Linux
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- [Bun](https://bun.sh) (the installer offers to install it if missing)
+- git
 
-### Installation
+### Install
 
 ```bash
-# Clone repository
+# Clone
 git clone https://github.com/carlheath/ogmios.git
 cd ogmios
 
-# Copy to home directory
-cp -r .claude/ ~/.claude/
+# Read the installer first (recommended)
+less install.sh
 
-# Install hook dependencies
-cd ~/.claude/hooks && bun install
-
-# Customize your AI identity
-# 1. Edit core identity
-nano ~/.claude/skills/CORE/SKILL.md
-
-# 2. Edit settings (replace <PLACEHOLDERS>)
-nano ~/.claude/settings.json
-
-# 3. Set up your memory
-nano ~/.claude/memory/USER/STACK.md
-nano ~/.claude/memory/USER/INTERACTION.md
-
-# Start Claude Code
-claude
+# Run it
+./install.sh
 ```
+
+The installer:
+1. Backs up any existing `~/.claude/` to `~/.claude.backup-{timestamp}`
+2. Copies the v3 files (preserving your `memory/USER/` if it exists)
+3. Runs `bun install` for hooks
+4. Runs `bootstrap.ts` to substitute placeholders (your name, AI name, language, vault path)
+5. Verifies the install
+
+### Verify
+
+```bash
+./install.sh --doctor
+```
+
+### Customise
+
+After install, configure your personal data:
+
+```bash
+$EDITOR ~/.claude/memory/USER/VOICE.md          # writing style
+$EDITOR ~/.claude/memory/USER/STACK.md          # tech stack
+$EDITOR ~/.claude/memory/USER/INTERACTION.md    # how you want the AI to behave
+$EDITOR ~/.claude/memory/USER/TELOS/NARRATIVES.md  # who you are
+```
+
+API keys (optional, for cross-vendor agents):
+
+```bash
+$EDITOR ~/.claude/.env
+# Add: ANTHROPIC_API_KEY=...
+# Add: OPENAI_API_KEY=...    (for forge-coder, cato-auditor, image-creator)
+# Add: GEMINI_API_KEY=...    (for gemini-researcher, image-creator)
+# Add: ELEVENLABS_API_KEY=...  (for voice / audio-pipeline)
+```
+
+## Documentation
+
+- [Getting started](docs/getting-started.md)
+- [The Algorithm](docs/algorithm.md)
+- [Skills](docs/skills.md)
+- [Agents](docs/agents.md)
+- [Hooks](docs/hooks.md)
+- [Memory](docs/memory.md)
+- [MCP integration](docs/mcp.md)
+- [Customisation](docs/customization.md)
+- [Obsidian integration](docs/obsidian-integration.md)
+- [Voice (optional)](docs/voice.md)
 
 ## Architecture
 
 ```
 ~/.claude/
-├── skills/              # Domain expertise (25+)
-│   ├── CORE/            # Identity + Algorithm
-│   │   ├── SKILL.md     # Your AI's personality & rules
-│   │   └── Algorithm.md # 7-phase execution protocol
-│   ├── engineering/     # Code implementation
-│   ├── thinking-*/      # 5 structured reasoning skills
+├── CLAUDE.md                     # Loaded every session
+├── settings.json                 # Hooks, permissions, env
+├── statusline-command.sh
+├── semantic-triggers.json        # Skill auto-discovery routing
+│
+├── system/
+│   ├── Algorithm.md              # 7-phase execution protocol
+│   └── Capabilities.md           # Closed enumeration of thinking-skills
+│
+├── rules/
+│   ├── behaviour.md              # Universal rules
+│   └── steering-rules-system.md  # Security + operational
+│
+├── skills/                       # 62 skills
+│   ├── SKILLS-INDEX.md
+│   ├── chronicle/SKILL.md
+│   ├── op-ed/SKILL.md
+│   ├── policy-brief/SKILL.md
+│   ├── intelligence-{signal,structure,context,synthesis}/
+│   ├── thinking-{firstprinciples,redteam,council,threatmodel,science}/
+│   ├── obsidian-{note,vault}/
+│   ├── atomize-zettel/, archive-to-vault/
+│   ├── osint-network/, person-osint/, financial-osint/
+│   ├── root-cause-analysis/, systems-thinking/, situation-analysis/
+│   └── ... (full list in skills/SKILLS-INDEX.md)
+│
+├── agents/                       # 16 agents
+│   ├── AGENTS.md
+│   ├── academic-researcher.md
+│   ├── chronicle-researcher.md
+│   ├── intelligence-researcher.md
+│   ├── person-researcher.md
+│   ├── meeting-processor.md
+│   ├── source-processor.md
+│   ├── project-processor.md
+│   ├── social-researcher.md
+│   ├── ml-researcher.md
+│   ├── ux-researcher.md
+│   ├── code-engineer.md          # explicit-only
+│   ├── security-engineer.md      # explicit-only
+│   ├── test-engineer.md          # explicit-only
+│   ├── gemini-researcher.md      # cross-vendor
+│   ├── cato-auditor.md           # cross-vendor
+│   ├── forge-coder.md            # cross-vendor
+│   └── image-creator.md          # cross-vendor
+│
+├── hooks/                        # 25+ event-driven scripts
+│   ├── prompt-processor.ts       # Mode/tier classification
+│   ├── semantic-router.ts        # Skill auto-discovery
+│   ├── SkillGuard.hook.ts        # Block phantom skills
+│   ├── DelegationGuard.hook.ts   # Specialist nudges
+│   ├── RatingCapture.hook.ts     # User feedback
+│   ├── CapabilityAudit.hook.ts   # Algorithm verification
+│   └── ... (all in hooks/PIPELINE.md)
+│
+├── scripts/                      # 20+ utility CLIs
+│   ├── say                       # Voice notifications
+│   ├── ogmios-health-check.ts
+│   ├── depersonalize-check.sh
 │   └── ...
-├── agents/              # Autonomous research workers (7)
-├── hooks/               # Event-driven automation (20+)
-│   └── utils/           # Shared hook utilities
-├── rules/               # Governance & steering
-├── memory/              # Persistent context
-│   ├── USER/            # About the human
-│   │   └── TELOS/       # Purpose, goals, projects
-│   ├── SYSTEM/          # About the AI
-│   ├── WORK/            # Active task PRDs
-│   └── learnings/       # Pattern extraction pipeline
-├── scripts/             # Maintenance utilities
-└── documentation/       # System docs
+│
+└── memory/
+    ├── USER/                     # Your personal data
+    ├── SYSTEM/                   # Technical patterns
+    ├── WORK/                     # PRDs from Algorithm
+    ├── learnings/                # Auto-extracted patterns
+    └── KNOWLEDGE/                # Optional structured store
 ```
-
-## Core Systems
-
-### The Algorithm (NEW in v2)
-
-A 7-phase execution protocol for complex tasks:
-
-```
-OBSERVE → THINK → PLAN → BUILD → EXECUTE → VERIFY → LEARN
-```
-
-Each phase produces artifacts in a PRD (Project Requirements Document) that serves as the single source of truth. Criteria are defined as ISC (Ideal State Criteria) — atomic, binary-testable checkpoints.
-
-See [documentation/algorithm.md](.claude/documentation/algorithm.md) for details.
-
-### Skills = Domain Expertise
-
-Skills are specialized personas with deep knowledge. They activate automatically via semantic routing or manually via `/skill-name`.
-
-| Category | Skills |
-|----------|--------|
-| **Engineering** | engineering, architecture, security, devops, design |
-| **Research** | research, academic, data-analysis, gioia-analysis |
-| **Thinking** | first-principles, council, red-team, threat-model, scientific-method |
-| **Writing** | technical-writing, academic, pm-policy |
-| **Meta** | skill-factory, document-factory, situation-analysis |
-| **Utilities** | pdf, docx, pptx, xlsx, mermaid, convert-doc, geolocation |
-
-### Agents = Autonomous Workers
-
-Agents run as subprocesses for research-heavy tasks. They gather; you synthesize.
-
-| Agent | Purpose |
-|-------|---------|
-| code-engineer | Code review and quality analysis |
-| security-engineer | OWASP-focused security audit |
-| test-engineer | Test coverage and automation |
-| academic-researcher | Literature review and source finding |
-| ml-researcher | ML model and paper research |
-| ux-researcher | Design patterns and accessibility |
-| person-researcher | Professional background research |
-
-### Hooks = Session Automation
-
-Event-driven TypeScript scripts that run at key lifecycle points:
-
-| Event | Hooks |
-|-------|-------|
-| **SessionStart** | Load identity, learnings, MCP registry |
-| **UserPromptSubmit** | Prompt processing, semantic routing, signal capture |
-| **PreToolUse** | Security validation, smart read interception |
-| **Stop** | Cleanup, voice notification |
-| **SessionEnd** | Summary capture, learning extraction, pattern promotion |
-| **PreCompact** | Context preservation before compression |
-| **PostCompact** | Validation after compression |
-
-### Memory = Persistent Context
-
-Three-tier loading system:
-
-| Tier | What | When |
-|------|------|------|
-| **Hot** | AI identity | Every session (SessionStart hook) |
-| **Warm** | User preferences, writing style | Via CLAUDE.md @imports |
-| **Cold** | Full context, archived knowledge | On-demand when needed |
-
-### Learnings Pipeline (NEW in v2)
-
-```
-signals.jsonl          → Raw feedback captured during sessions
-auto-extracted.md      → Patterns extracted from transcripts
-learning-usage.json    → Usage tracking per learning
-SYSTEM/PATTERNS.md     → Promoted (2+ uses), manually curated
-```
-
-### Semantic Routing (NEW in v2)
-
-`semantic-triggers.json` maps keywords and phrases to skills:
-
-```json
-{
-  "engineering": {
-    "taskType": "coding",
-    "phrases": ["implement this", "write code for", "build a"],
-    "keywords": ["code", "implement", "build", "debug", "fix"]
-  }
-}
-```
-
-The `semantic-router.ts` hook processes every prompt and suggests the best skill match.
-
-## Customization
-
-### 1. Define Your AI Identity
-
-Edit `~/.claude/skills/CORE/SKILL.md` — replace all `<PLACEHOLDERS>`:
-
-```yaml
----
-name: CORE
-description: |
-  <YOUR_AI_NAME> - Personal AI Infrastructure Core Identity
-
-  I am <YOUR_AI_NAME>, <YOUR_NAME>'s AI assistant.
-  <PERSONALITY_TRAITS>
----
-```
-
-### 2. Configure Execution Modes
-
-The CORE skill defines three modes your AI evaluates on every prompt:
-
-- **MINIMAL** — Greetings, acknowledgments, simple yes/no
-- **NATIVE** — Single-step tasks under 2 minutes
-- **ALGORITHM** — Everything else → 7-phase protocol
-
-### 3. Set Up Memory
-
-Populate your memory files:
-
-- `memory/USER/STACK.md` — Your tech preferences
-- `memory/USER/INTERACTION.md` — How you want the AI to behave
-- `memory/USER/TELOS/` — Your goals, projects, beliefs, challenges
-
-### 4. Configure Voice (Optional)
-
-Set voice IDs in `settings.json`:
-
-```json
-{
-  "env": {
-    "DA_VOICE_ID": "<YOUR_ELEVENLABS_VOICE_ID>",
-    "VOICE_SERVER_URL": "http://localhost:8888"
-  }
-}
-```
-
-## Philosophy
-
-1. **System > Model** — Architecture matters more than raw AI intelligence
-2. **Skills Before Search** — Load expertise first, don't search for "how to"
-3. **Delegate Research** — Agents gather, main context synthesizes
-4. **Code Before Prompts** — Write code to solve problems, use prompts to orchestrate
-5. **Balance** — Solve the current problem well, don't over-engineer
 
 ## Security
 
-- **Local-first**: All data stays on your machine
-- **No secrets in repo**: API keys go in `~/.claude/.env` (gitignored)
-- **Security hooks**: Pre-tool validation blocks dangerous operations
-- **Depersonalization**: Scripts to verify no personal data leaks before pushing
+- **Local-first.** All data in `~/.claude/`. Nothing leaves the machine in normal operation.
+- **No secrets in repo.** API keys live in `~/.claude/.env` (gitignored).
+- **Security hooks.** `security-validator.ts` blocks dangerous Bash patterns at the harness level.
+- **Cross-vendor data.** When you use Gemini or GPT-5 agents, that data goes to the respective vendor. Disable in `agents/AGENTS.md` if you don't want to.
+- **Depersonalisation script.** `scripts/depersonalize-check.sh` (with `depersonalize-config.sh` you customise) verifies no personal data leaked before pushing your fork.
+
+See [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+This is shared as inspiration, not a maintained product. PRs are welcome but I cannot guarantee response times. Fork freely.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
-**Inspired by**: [Daniel Miessler's Kai](https://github.com/danielmiessler/kai) and PAI architecture.
+Built with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) by Anthropic.
 
-**Built with**: [Claude Code](https://docs.anthropic.com/en/docs/claude-code) by Anthropic.
+Inspired by [Daniel Miessler's PAI](https://github.com/danielmiessler/PAI). Ogmios v3 ports the architectural pattern with its own opinions on multilingual context, qualitative research workflow, and Obsidian/Zettelkasten integration. See [INSPIRATION.md](INSPIRATION.md) for the full picture.
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT — see [LICENSE](LICENSE).
