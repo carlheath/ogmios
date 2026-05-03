@@ -2,7 +2,7 @@
 /**
  * security-validator.ts (v2 — pipeline-arkitektur)
  *
- * PreToolUse hook som kallar InspectorPipeline med PatternInspector.
+ * PreToolUse hook that calls InspectorPipeline with PatternInspector.
  * Refaktorerad 2026-05-01 i Sektion 6.1.A av PAI 5.0-uppgraderingen.
  *
  * BETEENDE BEVARAT IDENTISKT MED V1:
@@ -15,7 +15,7 @@
  *
  * NYA EGENSKAPER:
  * - Inspector-arkitekturen möjliggör tillägg av EgressInspector + RulesInspector i Sektion 6.1.B
- * - Coverage-utvidgning till Write/Edit/MultiEdit kommer i Sektion 6.1.C (denna refactor är bara Bash)
+ * - Coverage extension to Write/Edit/MultiEdit is a future task (this refactor handles Bash only)
  * - Logging via logSecurityEvent → security-events.jsonl + observability-bus
  *
  * Exit codes:
@@ -96,7 +96,7 @@ const pipeline = new InspectorPipeline([
   createRulesInspector(),
 ]);
 
-// Pipeline.run() är async men PatternInspector är sync — vi kan await direkt
+// Pipeline.run() is async but PatternInspector is sync — we can await directly
 pipeline
   .run(ctx)
   .then((result) => {
@@ -109,8 +109,8 @@ pipeline
         // PatternInspector skriver redan stderr själv vid warn — ingen extra output här
         process.exit(0);
       case 'require_approval':
-        // PatternInspector returnerar inte require_approval idag, men
-        // framtida inspectors (RulesInspector) kan göra det
+        // PatternInspector does not currently return require_approval, but
+        // future inspectors (RulesInspector) can do that
         process.stderr.write(`⚠️ ${result.reason} (approval required)\n`);
         process.exit(0);
       case 'allow':

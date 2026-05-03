@@ -3,17 +3,17 @@
  * session-harvest — Mining från CC-transcripts till learnings + KNOWLEDGE-kandidater
  *
  * Carl-port av Miessler SessionHarvester.ts (Sektion 2.6.3). Läser från
- * ~/.claude/projects/<cwd-slug>/*.jsonl-transcripts och extraherar:
+ * ~/.claude/projects/<cwd-slug>/*.jsonl transcripts and extracts:
  *
  * 9 pattern-grupper med svenska + engelska:
  * - CORRECTION (egentligen, vänta, no I meant, låt mig förklara)
  * - ERROR (error, failed, permission denied)
- * - INSIGHT (insåg att, lärde mig, viktig:)
+ * - INSIGHT (realised that, learned, key insight)
  * - DECISION (vi bestämde, valde X över Y)
  * - PREFERENCE (alltid, aldrig, föredrar)
  * - MILESTONE (deployed, skickade, publicerade)
- * - PROBLEM (buggen är, root cause)
- * - ENTITY (entity-mining för 7 KNOWLEDGE-typer)
+ * - PROBLEM (the bug is, root cause)
+ * - ENTITY (entity mining for 7 KNOWLEDGE types)
  *
  * USAGE:
  *   session-harvest --recent 5             # Senaste 5 sessioner

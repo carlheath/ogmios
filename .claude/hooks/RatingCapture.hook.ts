@@ -3,20 +3,20 @@
  * RatingCapture.hook.ts — Explicit rating capture + low-rating learning files
  *
  * Sprint 3 / H3 i 20260429 Systemgenomgang kritisk. Adresserar F6.7
- * (rules/steering-rules-user.md är tom) och G7+D3 (LEARN-fas producerar inget).
+ * (rules/steering-rules-user.md may be empty) and LEARN phase improvements.
  *
  * Adapted från Daniel Miessler PAI v4.0.3 RatingCapture.hook.ts. Carls variant:
- * - Heuristisk explicit-rating-detection (samma pattern som Miessler)
+ * - Heuristic explicit-rating detection (same pattern as Miessler)
  * - Skriver ratings.jsonl med strukturerat schema
  * - För låga ratings (<5): skapar detaljerad markdown i low-ratings/YYYY-MM/
  * - INGEN Haiku-inference i v1 (kräver Carls aktiva opt-in via ENABLE_HAIKU_SENTIMENT=1
- *   som inte är implementerat än — heuristik räcker för MVP)
+ *   which is not yet implemented — heuristic suffices for MVP)
  * - KOEXISTERAR med befintlig signal-capture.ts (additivt, ingen radering)
  *
  * Skillnaden mot signal-capture.ts:
- * - Detta är RATINGS specifikt (1-10 i ledningen av meddelandet)
- * - Genererar LEARN-konsumerbar markdown för låga ratings (det som saknades)
- * - Schema-aligned med Miessler för framtida automation
+ * - This handles RATINGS specifically (1-10 at the start of the message)
+ * - Generates LEARN-consumable markdown for low ratings
+ * - Schema-aligned with Miessler for future automation
  *
  * TRIGGER: UserPromptSubmit
  * KILL SWITCH: DISABLE_RATING_CAPTURE=1
@@ -133,14 +133,14 @@ ${prompt}
 
 ## Improvement notes
 
-Rating ${rating}/10 from Carl. Use this as improvement opportunity.
+Rating ${rating}/10 from user. Use this as improvement opportunity.
 
 Reading instructions:
 - Compare against ratings ≥7 to find what worked then but not now
 - Check whether prompt indicates a recurring pattern (search ratings.jsonl)
 - Consider whether a behaviour rule update in ~/.claude/rules/behaviour.md would prevent recurrence
 
-Manual triage by Carl recommended for ratings 1-3.
+Manual triage by user recommended for ratings 1-3.
 `;
 
   writeFileSync(filepath, content, 'utf-8');

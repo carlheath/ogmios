@@ -14,7 +14,7 @@
  *
  * This hook is the deterministic enforcement layer. Adapted from Daniel
  * Miessler PAI v4.0.3 SkillGuard.hook.ts (which targets the keybindings-help
- * position-bias bug). Carl's variant is broader: placeholder + registry check.
+ * position-bias bug). This variant is broader: placeholder + registry check.
  *
  * BEHAVIOUR
  * - Placeholder name → block with explicit reason

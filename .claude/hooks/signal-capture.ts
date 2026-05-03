@@ -8,7 +8,7 @@
  * Patterns detected:
  * - Numeric ratings: "8/10", "7 av 10", "betyg 9"
  * - Positive signals: "bra jobbat", "perfekt", "excellent", "spot on"
- * - Negative signals: "fel", "wrong", "nej", "inte vad jag bad om"
+ * - Negative signals: configurable per language (default supports en + sv)
  * - Explicit feedback: "bättre om", "nästa gång", "föredrar"
  *
  * Non-blocking: only logs, never blocks user input.
@@ -179,8 +179,8 @@ if (signals.length > 0) {
 
 // ─── ENTITY MINING (Sektion 2.6) ───
 // Detecta entity-omnämningar (Personer, Organisationer, Platser, Händelser, Källor, Forskning)
-// och skriv kandidater till KNOWLEDGE/_inbox.md för veckogenomgång.
-// Konservativ pattern-matching — bättre att missa kandidater än flagga falska.
+// and write candidates to KNOWLEDGE/_inbox.md for weekly review.
+// Conservative pattern matching — better to miss candidates than flag false positives.
 
 // Entity patterns: configure for your domain.
 // These regexes mine entities the user frequently references in conversation.

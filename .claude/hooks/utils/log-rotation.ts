@@ -2,7 +2,7 @@
  * log-rotation.ts — Roterar JSONL-loggar vid storlek-tröskel
  *
  * Förutsätts av observability-transport.ts (events.jsonl), security-events.jsonl
- * (Sektion 6.4) och eventuellt fler JSONL-filer.
+ * and additional JSONL files as needed.
  *
  * MEKANIK:
  * - Vid varje rotateIfNeeded-anrop, kontrollera fil-storlek
@@ -24,9 +24,9 @@ export const ROTATION_THRESHOLD_DEFAULT = 10 * 1024 * 1024; // 10MB
 
 /**
  * Roterar fil om den överstiger threshold-bytes.
- * Idempotent — säker att kalla från flera ställen.
+ * Idempotent — safe to call from multiple places.
  *
- * @param filePath        Absolut sökväg till fil att eventuellt rotera
+ * @param filePath        Absolute path to file to potentially rotate
  * @param thresholdBytes  Storlek över vilken rotation triggas (default 10MB)
  * @returns               true om rotation utfördes, false annars
  */
@@ -64,7 +64,7 @@ export function rotateIfNeeded(
 }
 
 /**
- * Rapporterar fil-storlek i MB. Utility för diagnostik.
+ * Reports file size in MB. Utility for diagnostics.
  */
 export function getFileSizeMB(filePath: string): number {
   try {
@@ -75,7 +75,7 @@ export function getFileSizeMB(filePath: string): number {
   }
 }
 
-// ─── CLI-mode (för debug + manuell rotation) ───
+// ─── CLI mode (for debug + manual rotation) ───
 
 if (import.meta.main) {
   const args = process.argv.slice(2);

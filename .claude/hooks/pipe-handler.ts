@@ -43,7 +43,7 @@ const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
 const PIPE_STATE_FILE = join(PAI_DIR, 'pipe-state.json');
 
 // Strict pipe patterns: require slash-prefixed skill tokens on at least one side
-// e.g., "/kronika → /granska" or "/kronika | granska"
+// e.g., "/chronicle → /fact-check" or "/kronika | granska"
 // Must NOT match markdown tables, prose arrows, or code
 const PIPE_PATTERNS = [
   /\/[\w-]+\s*→\s*\/?[\w-]+/,        // /skill → skill (requires leading /)
@@ -172,9 +172,9 @@ Execute skill: **${currentStep.skill}**${currentStep.args ? `\nWith input: "${cu
 
 \`\`\`
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Steg ${state.currentStep + 1}/${state.totalSteps} klart | Nasta: ${state.currentStep + 1 < state.totalSteps ? state.steps[state.currentStep + 1].skill : '(sista steget)'}
+Step ${state.currentStep + 1}/${state.totalSteps} done | Next: ${state.currentStep + 1 < state.totalSteps ? state.steps[state.currentStep + 1].skill : '(last step)'}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Skriv "continue" for att fortsatta (eller ge feedback forst)
+Type "continue" to proceed (or give feedback first)
 \`\`\`
 
 === END PIPE MODE ===
@@ -228,9 +228,9 @@ ${state.currentStep + 1 < state.totalSteps ? `
 
 \`\`\`
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Steg ${state.currentStep + 1}/${state.totalSteps} klart | Nasta: ${state.steps[state.currentStep + 1].skill}
+Step ${state.currentStep + 1}/${state.totalSteps} done | Next: ${state.steps[state.currentStep + 1].skill}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Skriv "continue" for att fortsatta (eller ge feedback forst)
+Type "continue" to proceed (or give feedback first)
 \`\`\`
 ` : `
 **This is the FINAL step. After completing, include:**
@@ -291,7 +291,7 @@ The user wants to modify something before continuing. Please:
 After addressing feedback, include:
 \`\`\`
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Feedback hanterad | Skriv "continue" for att ga vidare
+Feedback handled | Type "continue" to proceed
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 \`\`\`
 
@@ -350,7 +350,7 @@ async function main() {
         console.log(`<system-reminder>
 === PIPELINE AVBRUTEN ===
 Pipeline "${existingState.id}" har avbrutits.
-Du kan starta en ny pipeline nar du vill.
+You can start a new pipeline whenever ready.
 === END ===
 </system-reminder>`);
         process.exit(0);

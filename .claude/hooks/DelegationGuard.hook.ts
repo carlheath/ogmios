@@ -4,19 +4,19 @@
  *
  * PURPOSE
  * Adresserar F3.1 i 20260429 Systemgenomgang kritisk: 80% av Task-anrop
- * går till subagent_type="general-purpose" när specialiserade agenter
- * (kronika-researcher, omvarld-researcher, person-researcher, etc.) skulle
- * passa bättre. Detta är discovery-failure: agent-discovery via beskrivning
- * är probabilistisk, inte deterministisk.
+ * delegates to subagent_type="general-purpose" when specialised agents
+ * (chronicle-researcher, intelligence-researcher, person-researcher, etc.) skulle
+ * would fit better. This is a discovery failure: agent-discovery via description
+ * is probabilistic, not deterministic.
  *
- * Hooken är *advisory* (systemreminder, blockerar inte). När model väljer
- * general-purpose med en prompt som triggar specialagent, injiceras en
- * påminnelse om bättre val. Model kan ändå välja general-purpose om det
+ * The hook is *advisory* (system reminder, does not block). When the model picks
+ * general-purpose with a prompt that triggers a specialist, a reminder is
+ * injected about a better choice. The model may still choose general-purpose if
  * verkligen passar bäst.
  *
- * Inspirerad av Miessler PAI v4.0.3 AgentExecutionGuard.hook.ts (som handlar
+ * Inspired by Miessler PAI v4.0.3 AgentExecutionGuard.hook.ts (which handles
  * om background-execution-mönstret). Carls variant adresserar typ-routing
- * istället, eftersom det är hans dokumenterade kärnproblem.
+ * a different concern: subagent execution rules).
  *
  * BEHAVIOUR
  * - subagent_type missing → warn (ask for explicit type)
@@ -26,7 +26,7 @@
  *
  * SIDE EFFECT (C4 från Sprint 2)
  * Loggar varje Task-anrop till ~/.claude/memory/learnings/agent-delegations.jsonl
- * så att fördelning kan analyseras över 14d för att verifiera <50%-mål.
+ * so distribution can be analysed over 14d to verify <50% target.
  *
  * TRIGGER: PreToolUse (matcher: Task)
  * KILL SWITCH: DISABLE_DELEGATION_GUARD=1
@@ -55,16 +55,16 @@ interface HookInput {
 // Agent → trigger keywords. Source: ~/.claude/agents/*.md "Triggers:" lines.
 // Lowercase, partial-match. Order matters minimally (first hit wins).
 const AGENT_TRIGGERS: Array<[string, string[]]> = [
-  ['kronika-researcher', [
+  ['chronicle-researcher', [
     'krönika', 'kronika', 'chronicle', 'opinion piece', 'bloggtext',
   ]],
-  ['omvarld-researcher', [
+  ['intelligence-researcher', [
     'omvärld', 'omvarld', 'geopolitik', 'geopolitical', 'hybrid threat', 'hybridhot',
     'nordic', 'baltic', 'ryssland', 'russia', 'eu defense', 'totalförsvar',
     'säkerhetspolitik', 'security policy', 'nato',
   ]],
   ['person-researcher', [
-    'person research', 'vem är', 'who is', 'research person', 'förbered möte',
+    'person research', 'who is', 'research person', 'prepare meeting',
     'prepare meeting', 'bakgrund om', 'background on', 'personakt', 'personundersökning',
     'interview prep',
   ]],

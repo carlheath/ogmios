@@ -25,7 +25,7 @@ System-prompt enforcement is handled outside the skill system:
 - **MANDATORY RULES** (LANGUAGE / VOICE / ROUTING / DELEGATION / MODES) — injected per prompt by `~/.claude/hooks/prompt-processor.ts`
 - **Identity, philosophy, voice purpose, stack, voice mappings** — in `~/.claude/CLAUDE.md` (auto-loaded every session) plus `~/.claude/memory/USER/*`
 - **Algorithm protocol (7-phase)** — `~/.claude/system/Algorithm.md` (referenced by prompt-processor when ALGORITHM mode is selected)
-- **MCP registry, learnings, session-readback** — separate SessionStart hooks
+- **MCP registry, learnings** — separate SessionStart hooks
 
 ---
 

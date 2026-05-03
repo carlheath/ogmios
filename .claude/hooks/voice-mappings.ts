@@ -14,9 +14,9 @@ export const AGENT_VOICE_IDS: Record<string, string> = {
 
   // G5 (Sprint 5, 2026-04-30): Carls 7 faktiska researcher-agenter
   'academic-researcher': 'onwK4e9ZLuTAKqWW03F9', // Daniel - mature, academic gravitas
-  'kronika-researcher': 'XrExE9yKIg1WjnnlVkGX', // Matilda - mature writer voice
+  'chronicle-researcher': 'XrExE9yKIg1WjnnlVkGX', // Matilda - mature writer voice
   'ml-researcher': 'EXAVITQu4vr4xnSDxMaL', // Sarah - professional
-  'omvarld-researcher': 'onwK4e9ZLuTAKqWW03F9', // Daniel - mature, gravitas
+  'intelligence-researcher': 'onwK4e9ZLuTAKqWW03F9', // Daniel - mature, gravitas
   'person-researcher': 'EXAVITQu4vr4xnSDxMaL', // Sarah - professional
   'social-researcher': 'cgSgspJ2msm6clMCkdW9', // Jessica - young
   'ux-researcher': 'cgSgspJ2msm6clMCkdW9', // Jessica - young

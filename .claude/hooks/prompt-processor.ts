@@ -173,7 +173,7 @@ function outputOrchestrationReminder(message: string): void {
   // MINIMAL/trivial bypass — no orchestration overhead for greetings/confirmations
   if (level === 'trivial') {
     console.error(`[prompt-processor] Trivial task (score=${score}) - no orchestration reminder`);
-    // Emit event även för trivial så observability täcker hela spannet
+    // Emit event even for trivial so observability covers the full range
     emitClassificationEvent('trivial', score, 'MINIMAL', 'minimal');
     return;
   }
@@ -205,12 +205,12 @@ ${protocol}
 
   console.error(`[prompt-processor] ${level} task (score=${score}, effort=${effort}, mode=${suggestedMode}, tier=${tierName})`);
 
-  // Sektion 1.8: Emit både MODE och TIER till observability-bus.
+  // Emit both MODE and TIER to the observability bus.
   // Konsumeras av Algorithm OBSERVE-fas, CapabilityAudit, synthesize-learnings veckorapport.
   emitClassificationEvent(level, score, suggestedMode, tierName);
 }
 
-// Helper för observability-emission. Fail-safe — om bus saknas bryts inget.
+// Helper for observability emission. Fail-safe — if bus missing, nothing breaks.
 function emitClassificationEvent(
   level: string,
   score: number,
@@ -218,7 +218,7 @@ function emitClassificationEvent(
   tier: string
 ): void {
   try {
-    // Lazy import för att undvika startup-cost om bus inte används
+    // Lazy import to avoid startup cost if bus not used
     const { appendEvent } = require('./utils/observability-transport');
     appendEvent(
       'mode.classified',
@@ -259,8 +259,8 @@ function outputContextWarning(transcriptSize: number): void {
     // Direct output (not system-reminder) for urgent warnings
     console.log(`<system-reminder>
 ⚠️ CONTEXT BUDGET ~${pct}%. Kompaktering nära.
-Sammanfatta pågående arbete NU: vad är klart, vad återstår, vilka filer berördes.
-Om du är i Algorithm-mode, uppdatera PRD:n med aktuell status innan kompaktering sker.
+Summarise current work NOW: what is done, what remains, which files were touched.
+If you are in Algorithm mode, update the PRD with current status before compaction occurs.
 </system-reminder>`);
     console.error(`[prompt-processor] ⚠️ CONTEXT CRITICAL: ~${pct}% (${Math.round(transcriptSize/1024)}KB)`);
   } else if (transcriptSize >= CONTEXT_WARNING_THRESHOLD) {

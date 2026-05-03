@@ -1,23 +1,23 @@
 /**
- * observability-transport.ts — Event-bus för Ogmios hooks
+ * observability-transport.ts — Event bus for Ogmios hooks
  *
  * Strategisk första-implementation. Förutsätts av minst 4 andra sektioner:
  * - Sektion 1.4 CapabilityAudit-hook (loggar Skill+Task-anrop)
  * - Sektion 4.13 DelegationGuard-nudges (event-baserad rapport)
- * - Sektion 5.1 TELOS-relevans-injector (events.jsonl för read-tracking)
+ * - Event log for read-tracking (events.jsonl)
  * - Sektion 6.4 Audit-logg (security-events via samma bus)
  *
  * Inspirerad av Miesslers PAI v5.0.0 observability-transport.ts MEN anpassad:
- * - Ingen Cloudflare KV (Carl har Coolify, ej CF)
- * - Använder ~/.claude/state/ istället för ~/.claude/PAI/MEMORY/STATE/
- * - Carls `utils/` istället för Miesslers `lib/`
+ * - No Cloudflare KV by default (configurable per user)
+ * - Uses ~/.claude/state/ instead of ~/.claude/PAI/MEMORY/STATE/
+ * - Uses `utils/` instead of Miessler's `lib/`
  * - Enklare API: bara appendEvent() + writeSessionState() + readSessionState()
  *
  * EXPORTERAR:
  *   appendEvent(type, fields)      — append-only events.jsonl
  *   writeSessionState(sessionId, state)  — session-scoped JSON
  *   readSessionState(sessionId)    — läsa session-state
- *   getEventsPath() / getStateDir() — sökvägar (för andra hooks)
+ *   getEventsPath() / getStateDir() — paths (for other hooks)
  *
  * EVENT-FORMAT (line-delimited JSON):
  *   { timestamp, session_id, source, type, ...fields }
@@ -45,7 +45,7 @@
  *   telos.read              — TELOS-fil läst (Sektion 5)
  *
  * GRACEFUL FAILURE:
- *   Alla skriv-fel sväljs tyst. Event-stream ska aldrig avbryta hook-execution.
+ *   All write errors are swallowed silently. Event stream must never interrupt hook execution.
  */
 
 import { appendFileSync, writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs';
@@ -58,14 +58,14 @@ const PAI_DIR = process.env.PAI_DIR || join(homedir(), '.claude');
 const STATE_DIR = join(PAI_DIR, 'state');
 const EVENTS_FILE = join(STATE_DIR, 'events.jsonl');
 
-// Säkerställ att state-mappen finns. Idempotent.
+// Ensure the state directory exists. Idempotent.
 function ensureStateDir(): void {
   try {
     if (!existsSync(STATE_DIR)) {
       mkdirSync(STATE_DIR, { recursive: true });
     }
   } catch {
-    // Tyst — om vi inte kan skapa mappen, andra anrop kommer att fail-open
+    // Silent — if we cannot create the dir, other calls will fail-open
   }
 }
 
@@ -115,7 +115,7 @@ export function appendEvent(
 
 /**
  * Skriv session-scoped state till ~/.claude/state/{session-id}.json.
- * Används för cross-hook state-share inom session.
+ * Used for cross-hook state sharing within a session.
  *
  * @param sessionId  Session-id (oftast CLAUDE_SESSION_ID)
  * @param state      Stat-objekt. Slås ihop med eventuell befintlig state via shallow merge.
@@ -146,7 +146,7 @@ export function writeSessionState(
 
 /**
  * Läsa session-state från ~/.claude/state/{session-id}.json.
- * Returnerar {} om filen saknas eller är korrupt.
+ * Returns {} if file is missing or corrupt.
  */
 export function readSessionState(sessionId: string): Record<string, unknown> {
   try {
@@ -159,7 +159,7 @@ export function readSessionState(sessionId: string): Record<string, unknown> {
 }
 
 /**
- * Sökväg till events.jsonl. Används av andra hooks som behöver läsa stream.
+ * Path to events.jsonl. Used by other hooks that need to read the stream.
  */
 export function getEventsPath(): string {
   return EVENTS_FILE;
@@ -172,10 +172,10 @@ export function getStateDir(): string {
   return STATE_DIR;
 }
 
-// ─── CLI-mode (för debug) ───
+// ─── CLI mode (for debug) ───
 
 // När kallad direkt med `bun observability-transport.ts <type> [fält...]`,
-// skicka ett event. Användbart för manuell testning.
+// send an event. Useful for manual testing.
 if (import.meta.main) {
   const args = process.argv.slice(2);
   if (args.length === 0) {

@@ -177,7 +177,7 @@ echo -e "\n${GREEN}[6/10]${NC} Checking social media URLs..."
 
 check_regex "linkedin\.com/in/carl" "social media"
 check_regex "bsky\.app/profile/carl" "social media"
-check_regex "youtube\.com/@Carl" "social media"
+check_regex "youtube\.com/@${YOUTUBE_HANDLE:-PLACEHOLDER}" "social media"
 check_regex "mastodon.*@carl" "social media"
 
 echo -e "${GREEN}✓${NC} Social media check complete"

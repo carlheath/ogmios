@@ -113,7 +113,7 @@ function logVoiceIncident(reason: string): void {
 /**
  * Ensure voice server is reachable. If not, try to revive it via launchctl.
  * Returns true if server is healthy at exit, false otherwise.
- * Carl-visible warning written to stderr only on persistent failure.
+ * User-visible warning written to stderr only on persistent failure.
  */
 async function ensureVoiceServer(): Promise<boolean> {
   if (await probeHealth(600)) return true;

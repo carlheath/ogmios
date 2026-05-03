@@ -2,22 +2,22 @@
 /**
  * call-cross-vendor — Parallell granskning via Gemini + OpenAI
  *
- * Sektion 4.4 i PAI 5.0-uppgradering. Implementerar Cato-mönstret för
+ * Implements the Cato pattern for
  * cross-vendor adversarial review utan codex exec CLI.
  *
  * USAGE:
- *   bun call-cross-vendor --target path/to/text.md "Identifiera 3 svagheter i denna krönika."
+ *   bun call-cross-vendor --target path/to/text.md "Identify 3 weaknesses in this text."
  *   echo "text" | bun call-cross-vendor --stdin "Vad missar argumentet?"
  *
  * BETEENDE:
  * 1. Bygger prompt: instruction + target-content
- * 2. Anropar BÅDE Gemini Pro 2.5 och GPT-5 PARALLELLT
+ * 2. Calls BOTH Gemini Pro 2.5 and GPT-5 IN PARALLEL
  * 3. Sammanställer cross-vendor-perspektiv
  * 4. Loggar till ~/.claude/memory/learnings/cato-findings.jsonl
  * 5. Returnerar konsoliderat output
  *
  * SÄKERHETSPOLICY (från AGENTS.md):
- *   ANVÄND INTE för sjukvårdsberedskap, NATO-relaterat eller känsliga personuppgifter.
+ *   DO NOT use for sensitive operational material, NDA content, or non-public personal data.
  *   Cross-vendor skickar data till tredje part.
  *
  * EXIT CODES:
@@ -44,7 +44,7 @@ function usage(): never {
 
 async function main(): Promise<void> {
   if (!process.env.GOOGLE_API_KEY || !process.env.OPENAI_API_KEY) {
-    console.error('call-cross-vendor: GOOGLE_API_KEY + OPENAI_API_KEY krävs båda i miljö.');
+    console.error('call-cross-vendor: GOOGLE_API_KEY and OPENAI_API_KEY both required in env.');
     process.exit(2);
   }
 
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
 
   let instruction = instructionParts.join(' ').trim();
   if (!instruction) {
-    instruction = 'Identifiera 3 svagheter eller blinda fläckar i nedanstående text. Var konkret och specifik. Svara på svenska.';
+    instruction = 'Identify 3 weaknesses or blind spots in the text below. Be concrete and specific.';
   }
 
   let content = '';
@@ -71,7 +71,7 @@ async function main(): Promise<void> {
     try {
       content = readFileSync(targetFile, 'utf-8');
     } catch (e) {
-      console.error(`call-cross-vendor: kunde inte läsa ${targetFile}: ${e}`);
+      console.error(`call-cross-vendor: could not read ${targetFile}: ${e}`);
       process.exit(2);
     }
   }
@@ -80,7 +80,7 @@ async function main(): Promise<void> {
   }
 
   if (!content) {
-    console.error('call-cross-vendor: ingen target-content (--target eller --stdin krävs)');
+    console.error('call-cross-vendor: no target content (--target or --stdin required)');
     process.exit(2);
   }
 
@@ -97,8 +97,8 @@ async function main(): Promise<void> {
     }, 'call-cross-vendor');
   } catch {}
 
-  // Anropa båda parallellt via spawnSync (Bun-spawn är simplare för text-input)
-  console.error('🔄 Anropar Gemini och OpenAI parallellt...');
+  // Call both in parallel via spawnSync (Bun spawn is simpler for text input)
+  console.error('🔄 Calling Gemini and OpenAI in parallel...');
 
   const [geminiResult, openaiResult] = await Promise.all([
     callViaScript('call-gemini', fullPrompt),
@@ -128,9 +128,9 @@ ${openaiResult.ok ? openaiResult.text : `[ERROR: ${openaiResult.error}]`}
 
 ## Tvärvendor-observation
 
-Båda modeller har lästs parallellt med samma instruktion. Jämför ovan för att hitta:
+Both models read the same input in parallel with the same instruction. Compare above to find:
 - **Överlappande feedback** (sannolikt valid — båda vendors flaggar samma)
-- **Unika observationer** (kan vara blind-fläck-detection)
+- **Unique observations** (potential blind-spot detection)
 - **Motstridiga bedömningar** (Carl avgör)
 `;
 
