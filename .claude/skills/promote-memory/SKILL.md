@@ -134,7 +134,7 @@ Total reviewed: N+M+K
 
 ## Cadence
 
-Recommended: weekly. Use `/loop 7d /promote-memory` if Carl wants to schedule it.
+Recommended: weekly. Use `/loop 7d /promote-memory` if the user wants to schedule it.
 
 ## Anti-patterns
 
