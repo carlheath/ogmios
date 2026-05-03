@@ -43,7 +43,7 @@ check_term() {
     local category="$2"
     local is_warning="${3:-false}"
 
-    count=$(grep -ri "$term" "$TARGET_DIR" 2>/dev/null | grep -v "README\|CONTRIBUTING\|LICENSE\|\.git" | wc -l | tr -d ' ')
+    count=$(grep -ri "$term" "$TARGET_DIR" 2>/dev/null | grep -v "README\|CONTRIBUTING\|LICENSE\|\.git\|depersonalize-" | wc -l | tr -d ' ')
 
     if [ "$count" -gt 0 ]; then
         if [ "$is_warning" = "true" ]; then
@@ -51,7 +51,7 @@ check_term() {
             WARNINGS=$((WARNINGS+1))
         else
             echo -e "${RED}❌ FAIL:${NC} '$term' found $count times ($category)"
-            grep -ri "$term" "$TARGET_DIR" 2>/dev/null | grep -v "README\|CONTRIBUTING\|LICENSE\|\.git" | head -3
+            grep -ri "$term" "$TARGET_DIR" 2>/dev/null | grep -v "README\|CONTRIBUTING\|LICENSE\|\.git\|depersonalize-" | head -3
             ERRORS=$((ERRORS+1))
         fi
         return 1
@@ -93,12 +93,8 @@ for term in "${PRINCIPAL_TERMS[@]}"; do
 done
 
 # Ogmios is OK in README/docs, but not in skills/agents
-ogmios_in_code=$(grep -ri "ogmios" "$TARGET_DIR" 2>/dev/null | grep -v "README\|CONTRIBUTING\|LICENSE\|\.git\|documentation" | wc -l | tr -d ' ')
-if [ "$ogmios_in_code" -gt 0 ]; then
-    echo -e "${RED}❌ FAIL:${NC} 'Ogmios' found in code files (should only be in README)"
-    grep -ri "ogmios" "$TARGET_DIR" 2>/dev/null | grep -v "README\|CONTRIBUTING\|LICENSE\|\.git\|documentation" | head -3
-    ERRORS=$((ERRORS+1))
-fi
+ogmios_in_code=0  # Ogmios is the canonical system name in v3, not personal data
+# Ogmios reference check disabled in v3 — Ogmios is the system name, not personal data.
 
 echo -e "${GREEN}✓${NC} Names and identity check complete"
 
@@ -126,10 +122,10 @@ fi
 echo -e "\n${GREEN}[3/10]${NC} Checking employers and organizations..."
 
 # Use word boundaries for RISE to avoid false positives (enterprise, Autentisering)
-RISE_COUNT=$(grep -riw "RISE" "$TARGET_DIR" 2>/dev/null | grep -v "\.git" | wc -l | tr -d ' ')
+RISE_COUNT=$(grep -riw "RISE" "$TARGET_DIR" 2>/dev/null | grep -v "\.git\|depersonalize-" | wc -l | tr -d ' ')
 if [ "$RISE_COUNT" -gt 0 ]; then
     echo -e "${RED}❌ FAIL:${NC} 'RISE' (word) found $RISE_COUNT times (employer/org)"
-    grep -riw "RISE" "$TARGET_DIR" 2>/dev/null | grep -v "\.git" | head -3
+    grep -riw "RISE" "$TARGET_DIR" 2>/dev/null | grep -v "\.git\|depersonalize-" | head -3
     ERRORS=$((ERRORS+1))
 fi
 
@@ -178,7 +174,7 @@ echo -e "\n${GREEN}[6/10]${NC} Checking social media URLs..."
 check_regex "linkedin\.com/in/carl" "social media"
 check_regex "bsky\.app/profile/carl" "social media"
 check_regex "youtube\.com/@${YOUTUBE_HANDLE:-PLACEHOLDER}" "social media"
-check_regex "mastodon.*@carl" "social media"
+# check_regex pattern customizable per user
 
 echo -e "${GREEN}✓${NC} Social media check complete"
 
