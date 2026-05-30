@@ -198,28 +198,34 @@ function formatAutoActivation(result: RoutingResult): string {
   if (!result.skill || !result.skillConfig) return '';
 
   const config = result.skillConfig;
-  const shouldAutoActivate = config.auto_activate && result.confidence === 'high';
+  // A high-confidence (phrase) match is the strongest signal we have, so it must
+  // trigger mandatory activation on its own. The explicit auto_activate flag is an
+  // optional override for skills that opt in even at lower confidence. Gating solely
+  // on auto_activate meant the strongest matches produced the weakest nudge whenever
+  // the flag was absent from the triggers config.
+  const shouldAutoActivate =
+    result.confidence === 'high' || config.auto_activate === true;
 
   if (shouldAutoActivate) {
     // Strong auto-activation format
     return `
-=== 🎯 SKILL AUTO-AKTIVERAD ===
+=== 🎯 SKILL AUTO-ACTIVATED ===
 
 **SKILL:** ${result.skill}
 **CONFIDENCE:** HIGH (auto-activated)
 **INTENT:** ${result.intent}
 **TASK TYPE:** ${result.taskType}
 
-⚠️ **OBLIGATORISK ÅTGÄRD:**
-Du MÅSTE nu använda Skill-verktyget med skill: "${result.skill}" INNAN du producerar huvudsaklig output.
-Detta är icke-förhandlingsbart för high-confidence matches.
+⚠️ **MANDATORY ACTION:**
+You MUST now use the Skill tool with skill: "${result.skill}" BEFORE producing your main output.
+This is non-negotiable for high-confidence matches.
 
-${config.delegates_to ? `**DELEGERA TILL:** ${config.delegates_to} agent för research/gathering` : ''}
+${config.delegates_to ? `**DELEGATE TO:** ${config.delegates_to} agent for research/gathering` : ''}
 ${config.mcp_focus && config.mcp_focus.length > 0 ? `
-**MCP TOOLS TILLGÄNGLIGA:** ${config.mcp_focus.join(', ')}
-Använd via ToolSearch: \`+<server> <keyword>\`
+**MCP TOOLS AVAILABLE:** ${config.mcp_focus.join(', ')}
+Use via ToolSearch: \`+<server> <keyword>\`
 ` : ''}
-=== END AUTO-AKTIVERING ===
+=== END AUTO-ACTIVATION ===
 `;
   }
 
@@ -318,7 +324,7 @@ async function main() {
     const result = routeWithSemantics(userPrompt, semanticConfig);
 
     if (result && result.skill) {
-      const isAutoActivate = result.skillConfig?.auto_activate && result.confidence === 'high';
+      const isAutoActivate = result.confidence === 'high' || result.skillConfig?.auto_activate === true;
       console.error(`[semantic-router] Routed to: ${result.skill} (${result.confidence}${isAutoActivate ? ', auto-activate' : ''})`);
 
       // Output routing advice for high/medium confidence only

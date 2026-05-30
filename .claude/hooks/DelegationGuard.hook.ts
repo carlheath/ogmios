@@ -149,7 +149,9 @@ async function main(): Promise<void> {
     process.exit(0);
   }
 
-  if (data.tool_name !== 'Task') process.exit(0);
+  // The harness emits the subagent tool as 'Agent' (formerly 'Task'). Match both so
+  // the guard keeps firing on every delegation regardless of harness naming.
+  if (data.tool_name !== 'Task' && data.tool_name !== 'Agent') process.exit(0);
 
   const subagentType = (data.tool_input?.subagent_type ?? '').trim();
   const description = (data.tool_input?.description ?? '').trim();

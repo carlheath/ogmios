@@ -109,3 +109,6 @@ tmp/
 
 # IDE
 .zed/
+
+# Internal depersonalization migration manifest — working artifact, never publish
+INVENTORY.csv

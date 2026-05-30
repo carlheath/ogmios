@@ -47,16 +47,17 @@ try {
 const toolName = input.tool_name || '';
 const toolInput = input.tool_input || {};
 
-// Endast Skill + Task processas
-if (toolName !== 'Skill' && toolName !== 'Task') {
+// Only Skill + subagent (Task/Agent) calls are processed.
+// The harness emits the subagent tool as 'Agent' (formerly 'Task'); match both.
+if (toolName !== 'Skill' && toolName !== 'Task' && toolName !== 'Agent') {
   process.exit(0);
 }
 
-// Extrahera capability-namn baserat på tool
+// Extract capability name based on tool
 let capabilityName = '';
 if (toolName === 'Skill') {
   capabilityName = (toolInput.skill as string) || '(unknown)';
-} else if (toolName === 'Task') {
+} else if (toolName === 'Task' || toolName === 'Agent') {
   capabilityName = (toolInput.subagent_type as string) || '(unspecified)';
 }
 

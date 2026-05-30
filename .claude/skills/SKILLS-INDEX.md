@@ -1,6 +1,6 @@
 # Skills Registry
 
-**Ogmios v3.0 — Skills Available**
+**Ogmios v3.1 — Skills Available**
 
 ## Reading this index
 

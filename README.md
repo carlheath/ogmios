@@ -2,7 +2,7 @@
 
 Turn Claude Code into a structured thinking partner with persistent memory, specialized agents, and event-driven automation.
 
-**v3.0** — May 2026
+**v3.1** — May 2026
 
 ---
 

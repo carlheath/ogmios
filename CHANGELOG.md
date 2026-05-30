@@ -1,5 +1,32 @@
 # Changelog
 
+## v3.1.0 — 2026-05-30
+
+Maintenance release. Three latent bugs in the activation/telemetry path, found and
+fixed in the author's working configuration, ported here. No breaking changes.
+
+### Fixed
+- **Skill auto-activation never fired.** A high-confidence phrase match is the strongest
+  routing signal, but activation was gated solely on an `auto_activate` flag that the v3
+  triggers config does not carry. The mandatory-activation block was therefore dead code,
+  and the strongest matches fell through to the weakest "low confidence — verify intent"
+  nudge. Now activates on `confidence === 'high'` (with `auto_activate` as an optional
+  opt-in override). (`hooks/semantic-router.ts`)
+- **Delegation telemetry went blind.** The harness emits the subagent tool as `Agent`
+  (formerly `Task`). Hooks and matchers keyed only on `Task` silently stopped firing on
+  every delegation, so `DelegationGuard`'s specialist-routing nudge and `CapabilityAudit`'s
+  invocation log both went dark. All matchers and internal guards now accept `Task|Agent`.
+  (`settings.json`, `hooks/DelegationGuard.hook.ts`, `hooks/CapabilityAudit.hook.ts`)
+- Translated remaining Swedish strings in the auto-activation reminder block (never
+  surfaced before the activation fix above) and in the hook comments touched here.
+
+### Changed
+- Added `Agent(*)` to the permission allowlist for parity with the renamed subagent tool.
+
+### Removed
+- `INVENTORY.csv` — internal depersonalization migration manifest, a working artifact that
+  did not belong in the public tree. Now gitignored.
+
 ## v3.0.0 — 2026-05-03
 
 Major rewrite. Not backward-compatible with v2.

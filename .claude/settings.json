@@ -27,6 +27,7 @@
       "TodoWrite(*)",
       "ExitPlanMode(*)",
       "Task(*)",
+      "Agent(*)",
       "mcp__*"
     ],
     "deny": [
@@ -95,7 +96,7 @@
         ]
       },
       {
-        "matcher": "Task",
+        "matcher": "Task|Agent",
         "hooks": [
           { "type": "command", "command": "${PAI_DIR}/hooks/DelegationGuard.hook.ts" }
         ]
@@ -109,7 +110,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Skill|Task",
+        "matcher": "Skill|Task|Agent",
         "hooks": [
           { "type": "command", "command": "${PAI_DIR}/hooks/CapabilityAudit.hook.ts" }
         ]
