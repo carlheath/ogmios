@@ -54,7 +54,7 @@ System-prompt enforcement is handled outside the skill system:
 | **createcli** | new CLI tool, build script, command-line utility | Read, Write, Bash |
 | **scraping** | scrape, fetch URL, crawl, extract content | Read, Write, WebFetch, Bash |
 | **browser-automation** | playwright, browser, click, screenshot, fill form | Bash, Read, Write |
-| **apify** | platform-specific scrape, deep scrape, instagram/linkedin scrape | Bash, Read, Write |
+| **apify** | platform-specific scrape, X post research, X follower overlap | Bash, Read, WebFetch |
 
 ---
 

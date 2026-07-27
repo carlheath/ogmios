@@ -115,7 +115,15 @@
     },
     "apify": {
       "taskType": "research",
-      "phrases": ["scrape linkedin deep", "instagram scrape", "youtube comments"],
+      "phrases": [
+        "scrape linkedin deep",
+        "instagram scrape",
+        "youtube comments",
+        "research X posts",
+        "compare X followers",
+        "x tweet scraper",
+        "x follower scraper"
+      ],
       "keywords": ["apify"]
     },
 
