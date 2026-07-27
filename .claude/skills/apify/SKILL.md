@@ -70,9 +70,17 @@ Actor: `apify/facebook-pages-scraper`
 | Posts and engagement | `xquik/x-tweet-scraper` | [X Tweet Scraper](https://apify.com/xquik/x-tweet-scraper) |
 | Audiences and overlap | `xquik/x-follower-scraper` | [X Follower Scraper](https://apify.com/xquik/x-follower-scraper) |
 
+Tweet modes are `legacy`, `tweet`, `tweets`, `search`, `profileTweets`,
+`profileReplies`, `profileMedia`, `profileLikes`, `listTweets`, `article`,
+`replies`, `quotes`, `thread`, `retweeters`, and `favoriters`.
+
+Follower relations are `followers`, `following`, `verified_followers`,
+`list_members`, `list_followers`, and `community_members`.
+
 For post research, use `mode: search`, a bounded `maxItems`, and the `rich`
-output variant. For audience comparisons, use multiple `usernames`,
-`maxItemsPerTarget`, and `dedupeMode: merge`.
+output variant. For audience comparisons, use multiple `twitterHandles`,
+`maxItemsPerTarget`, and `dedupeMode: merge`. `maxItems` caps the whole run.
+Non-positive per-target caps are ignored.
 
 ## Usage
 
@@ -100,7 +108,9 @@ X post search:
   "maxItems": 10,
   "outputVariant": "rich",
   "fieldStyle": "camelCase",
-  "outputPreset": "nested"
+  "outputPreset": "nested",
+  "includeSearchTerms": true,
+  "includeUnavailableFields": true
 }
 ```
 
@@ -108,12 +118,14 @@ Follower overlap:
 
 ```json
 {
-  "usernames": ["account_one", "account_two"],
+  "twitterHandles": ["account_one", "account_two"],
   "relation": "followers",
   "maxItems": 20,
   "maxItemsPerTarget": 10,
   "dedupeMode": "merge",
-  "outputMode": "compact"
+  "outputMode": "compact",
+  "includeTargetMetadata": true,
+  "includeUnavailableUsers": true
 }
 ```
 
