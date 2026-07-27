@@ -26,7 +26,7 @@ import { join } from 'path';
 import { homedir } from 'os';
 
 interface SemanticTrigger {
-  intent: string;
+  intent?: string;
   taskType: string;
   phrases: string[];
   patterns: string[];
@@ -118,7 +118,7 @@ function routeWithSemantics(
       return {
         skill: skillName,
         confidence: 'high',
-        intent: trigger.intent,
+        intent: trigger.intent ?? trigger.taskType,
         taskType: trigger.taskType,
         matchedBy: 'phrase',
         skillConfig: trigger,
@@ -132,7 +132,7 @@ function routeWithSemantics(
       return {
         skill: skillName,
         confidence: 'medium',
-        intent: trigger.intent,
+        intent: trigger.intent ?? trigger.taskType,
         taskType: trigger.taskType,
         matchedBy: 'pattern',
         skillConfig: trigger,
@@ -146,7 +146,7 @@ function routeWithSemantics(
       return {
         skill: skillName,
         confidence: 'low',
-        intent: trigger.intent,
+        intent: trigger.intent ?? trigger.taskType,
         taskType: trigger.taskType,
         matchedBy: 'keyword',
         skillConfig: trigger,
